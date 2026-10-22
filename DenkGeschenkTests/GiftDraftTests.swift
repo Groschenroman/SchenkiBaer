@@ -69,7 +69,7 @@ struct GiftDraftTests {
     }
 
     @Test func draftRoundTripsThroughGift() {
-        let gift = Gift(title: "Buch", status: .bought)
+        let gift = Gift(title: "Buch", status: .inProgress)
         gift.notes = "Hardcover"
         gift.urlString = "www.example.com"
         gift.price = Decimal(string: "19.99")

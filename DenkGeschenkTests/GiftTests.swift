@@ -28,6 +28,12 @@ struct GiftTests {
         #expect(gift.status == .idea)
     }
 
+    @Test func oldBoughtStatusBecomesOrdered() {
+        let gift = Gift(title: "Buch")
+        gift.statusRaw = "bought"
+        #expect(gift.status == .ordered)
+    }
+
     @Test func occasionRoundTrips() {
         let gift = Gift(title: "Buch")
         #expect(gift.occasion == nil)

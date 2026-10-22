@@ -5,9 +5,9 @@ import Testing
 @MainActor
 struct GiftListTests {
     @Test func statusFilter() {
-        let gift = Gift(title: "Buch", status: .bought)
+        let gift = Gift(title: "Buch", status: .ordered)
         #expect(gift.matches(status: nil, searchText: ""))
-        #expect(gift.matches(status: .bought, searchText: ""))
+        #expect(gift.matches(status: .ordered, searchText: ""))
         #expect(!gift.matches(status: .idea, searchText: ""))
     }
 

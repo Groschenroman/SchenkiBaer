@@ -114,6 +114,16 @@
         }
       }
     },
+    "Bestellt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordered"
+          }
+        }
+      }
+    },
     "Bitte gib einen gültigen Preis ein, z. B. 24,90." : {
       "localizations" : {
         "en" : {
@@ -254,16 +264,6 @@
         }
       }
     },
-    "Gekauft" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bought"
-          }
-        }
-      }
-    },
     "Gemeinsam mit" : {
       "localizations" : {
         "en" : {
@@ -380,6 +380,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Idea"
+          }
+        }
+      }
+    },
+    "In Arbeit" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Progress"
           }
         }
       }

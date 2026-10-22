@@ -20,8 +20,8 @@ struct LocalizationTests {
     }
 
     @Test func statusTitles() {
-        #expect(GiftStatus.allCases.map { string($0.title, locale: german) } == ["Idee", "Gekauft", "Bereit", "Verschenkt"])
-        #expect(GiftStatus.allCases.map { string($0.title, locale: english) } == ["Idea", "Bought", "Ready", "Given"])
+        #expect(GiftStatus.allCases.map { string($0.title, locale: german) } == ["Idee", "Bestellt", "In Arbeit", "Bereit", "Verschenkt"])
+        #expect(GiftStatus.allCases.map { string($0.title, locale: english) } == ["Idea", "Ordered", "In Progress", "Ready", "Given"])
     }
 
     @Test func occasionTitles() {

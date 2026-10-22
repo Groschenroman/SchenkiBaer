@@ -47,7 +47,7 @@ enum PreviewData {
         scarf.occasion = .christmas
         scarf.giftDate = date(2025, 12, 24)
 
-        let concert = Gift(title: "Konzertkarten", status: .bought, recipient: ben)
+        let concert = Gift(title: "Konzertkarten", status: .ordered, recipient: ben)
         concert.price = 120
         concert.occasion = .birthday
         concert.contributors = [clara]

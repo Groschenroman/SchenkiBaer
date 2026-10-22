@@ -75,10 +75,10 @@ struct PersonTests {
         let anna = Person(name: "Anna")
         context.insert(anna)
         context.insert(Gift(title: "Idee", recipient: anna))
-        context.insert(Gift(title: "Gekauft", status: .bought, recipient: anna))
+        context.insert(Gift(title: "Bestellt", status: .ordered, recipient: anna))
         context.insert(Gift(title: "Verschenkt", status: .given, recipient: anna))
 
-        #expect(Set(anna.openGifts.map(\.title)) == ["Idee", "Gekauft"])
+        #expect(Set(anna.openGifts.map(\.title)) == ["Idee", "Bestellt"])
     }
 
     @Test func nextBirthdayLaterThisYear() {

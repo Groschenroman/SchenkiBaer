@@ -30,7 +30,7 @@ final class Gift {
     }
 
     var status: GiftStatus {
-        get { GiftStatus(rawValue: statusRaw) ?? .idea }
+        get { GiftStatus(storedValue: statusRaw) }
         set {
             statusRaw = newValue.rawValue
             if newValue == .given, giftDate == nil {
