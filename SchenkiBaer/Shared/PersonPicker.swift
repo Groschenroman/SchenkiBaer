@@ -52,7 +52,11 @@ struct PersonPicker: View {
         .warmListBackground()
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
-        .searchable(text: $searchText, prompt: "Personen durchsuchen")
+        .completingSearch(
+            text: $searchText,
+            prompt: "Personen durchsuchen",
+            candidates: people.filter { $0 != excluded }.map(\.name)
+        )
         .overlay {
             if people.isEmpty {
                 ContentUnavailableView("Noch keine Personen", systemImage: "person.2")

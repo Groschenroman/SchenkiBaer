@@ -43,7 +43,11 @@ struct PersonListView: View {
             .navigationDestination(for: Gift.self) { gift in
                 GiftDetailView(gift: gift)
             }
-            .searchable(text: $searchText, prompt: "Personen durchsuchen")
+            .completingSearch(
+                text: $searchText,
+                prompt: "Personen durchsuchen",
+                candidates: people.flatMap { [$0.name, $0.city] }.filter { !$0.isEmpty }
+            )
             .overlay { emptyState }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {

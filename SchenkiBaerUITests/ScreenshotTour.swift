@@ -39,6 +39,15 @@ final class ScreenshotTour: XCTestCase {
 
             app.buttons["Einstellungen"].tap()
             try shoot("6-settings")
+
+            app.buttons["Geschenke"].tap()
+            let search = app.searchFields.firstMatch
+            if !search.exists {
+                app.swipeDown()
+            }
+            search.tap()
+            search.typeText("ko")
+            try shoot("6b-search-suggestions")
             app.terminate()
 
             // Each status's animation on a gift without a photo. The tap times go to taps.txt, so frames can be

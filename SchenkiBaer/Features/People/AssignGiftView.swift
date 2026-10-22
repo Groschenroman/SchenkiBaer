@@ -27,7 +27,11 @@ struct AssignGiftView: View {
             .warmListBackground()
             .navigationTitle("Geschenk zuordnen")
             .navigationBarTitleDisplayMode(.inline)
-            .searchable(text: $searchText, prompt: "Geschenke durchsuchen")
+            .completingSearch(
+                text: $searchText,
+                prompt: "Geschenke durchsuchen",
+                candidates: Gift.assignable(to: person, from: gifts).map(\.title)
+            )
             .overlay {
                 if candidates.isEmpty, !searchText.isEmpty {
                     ContentUnavailableView.search(text: searchText)
