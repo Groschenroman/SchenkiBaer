@@ -16,11 +16,11 @@ struct GiftThumbnail: View {
                     .font(.title3)
                     .foregroundStyle(.tint)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(.tint.opacity(0.12))
+                    .background(FurBackground())
             }
         }
         .frame(width: size, height: size)
-        .clipShape(RoundedRectangle(cornerRadius: 8))
+        .clipShape(RoundedRectangle(cornerRadius: 10))
         // Decorative: the row next to it already reads out the title and status.
         .accessibilityHidden(true)
     }

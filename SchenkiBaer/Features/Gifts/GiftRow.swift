@@ -24,11 +24,18 @@ struct GiftRow: View {
                         .lineLimit(1)
                         .accessibilityLabel(details.replacingOccurrences(of: " · ", with: ", "))
                 }
-                // The thumbnail already shows the status icon when there's no photo.
-                Text(gift.status.title)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
+                // Without a photo the thumbnail shows the status icon; with one, it goes next to the status.
+                HStack(spacing: 4) {
+                    if gift.photoData != nil {
+                        Image(systemName: gift.status.systemImage)
+                            .foregroundStyle(.tint)
+                            .accessibilityHidden(true)
+                    }
+                    Text(gift.status.title)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+                .font(.caption)
                 if dynamicTypeSize.isAccessibilitySize {
                     // At very large text sizes the price would squeeze the title, so it moves below.
                     price

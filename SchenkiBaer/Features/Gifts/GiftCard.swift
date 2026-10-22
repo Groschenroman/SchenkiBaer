@@ -1,59 +1,16 @@
 import SwiftData
 import SwiftUI
 
-/// A gift in the gift list: its photo on top, or a shimmering fur-colored header with the status icon.
+/// A gift in the gift list: the row with its photo or status icon, on a card of its own.
 struct GiftCard: View {
     let gift: Gift
-    /// Single-line texts, for when the status buttons squeeze the card.
+    /// Single-line texts and no price, for when the status buttons squeeze the card.
     var isCompact = false
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            GiftHeader(gift: gift)
-                .frame(height: 140)
-
-            VStack(alignment: .leading, spacing: 6) {
-                Text(gift.title)
-                    .font(.title3.bold())
-                    .lineLimit(isCompact ? 1 : 2)
-                if let details {
-                    Text(details)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                        .accessibilityLabel(details.replacingOccurrences(of: " · ", with: ", "))
-                }
-                // At very large text sizes the price would squeeze the status, so it moves below.
-                if dynamicTypeSize.isAccessibilitySize {
-                    StatusChip(status: gift.status)
-                    price
-                } else {
-                    HStack {
-                        StatusChip(status: gift.status)
-                        Spacer(minLength: 8)
-                        price
-                    }
-                }
-            }
-            .padding(14)
-        }
-        .background(Color.cardBackground)
-        .clipShape(.rect(cornerRadius: 22, style: .continuous))
-    }
-
-    @ViewBuilder
-    private var price: some View {
-        if let price = gift.price {
-            Text(price, format: .currency(code: "EUR"))
-                .font(.headline)
-                .monospacedDigit()
-        }
-    }
-
-    private var details: String? {
-        let parts = [gift.recipient?.name, gift.occasionText].compactMap(\.self)
-        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+        GiftRow(gift: gift, isCompact: isCompact)
+            .padding(12)
+            .background(Color.cardBackground, in: .rect(cornerRadius: 18, style: .continuous))
     }
 }
 
@@ -129,29 +86,9 @@ struct FurBackground: View {
     }
 }
 
-/// The status as a small tinted capsule.
-struct StatusChip: View {
-    let status: GiftStatus
-
-    var body: some View {
-        Label {
-            Text(status.title)
-        } icon: {
-            Image(systemName: status.systemImage)
-        }
-        .font(.caption.weight(.semibold))
-        .foregroundStyle(.tint)
-        .padding(.horizontal, 10)
-        .padding(.vertical, 5)
-        .background(.tint.opacity(0.14), in: .capsule)
-        .contentTransition(.interpolate)
-        .animation(.snappy, value: status)
-    }
-}
-
 #Preview {
     ScrollView {
-        VStack(spacing: 16) {
+        VStack(spacing: 10) {
             ForEach(PreviewData.gifts) { GiftCard(gift: $0) }
         }
         .padding()
