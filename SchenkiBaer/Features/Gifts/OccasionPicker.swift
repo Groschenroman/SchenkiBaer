@@ -53,6 +53,7 @@ struct OccasionPicker: View {
         .tint(.primary)
         .alert("Eigener Anlass", isPresented: $isAdding) {
             TextField("Name", text: $newName)
+                .autocorrectionDisabled()
             Button("Abbrechen", role: .cancel) {}
             Button("Hinzufügen", action: addOccasion)
         } message: {

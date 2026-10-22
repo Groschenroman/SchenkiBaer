@@ -93,6 +93,7 @@ struct OccasionsView: View {
             }
             .alert("Eigener Anlass", isPresented: $isAdding) {
                 TextField("Name", text: $newName)
+                    .autocorrectionDisabled()
                 Button("Abbrechen", role: .cancel) {}
                 Button("Hinzufügen") {
                     _ = OccasionChoice.findOrAdd(named: newName, among: customOccasions, in: modelContext)
@@ -102,6 +103,7 @@ struct OccasionsView: View {
             }
             .alert("Anlass umbenennen", isPresented: isRenaming) {
                 TextField("Name", text: $newName)
+                    .autocorrectionDisabled()
                 Button("Abbrechen", role: .cancel) {}
                 Button("Sichern", action: rename)
             }

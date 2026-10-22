@@ -75,6 +75,8 @@ struct PersonEditView: View {
                         .lineLimit(3...)
                 }
             }
+            // Names, titles and notes are often brand names or personal words autocorrect would mangle.
+            .autocorrectionDisabled()
             .warmListBackground()
             .navigationTitle(person == nil ? "Neue Person" : "Bearbeiten")
             .navigationBarTitleDisplayMode(.inline)

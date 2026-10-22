@@ -83,7 +83,6 @@ struct GiftEditView: View {
                         .keyboardType(.URL)
                         .textContentType(.URL)
                         .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
                 } footer: {
                     if !draft.isPriceValid {
                         Text("Bitte gib einen gültigen Preis ein, z. B. 24,90.")
@@ -96,6 +95,8 @@ struct GiftEditView: View {
                         .lineLimit(3...)
                 }
             }
+            // Names, titles and notes are often brand names or personal words autocorrect would mangle.
+            .autocorrectionDisabled()
             .warmListBackground()
             .navigationTitle(gift == nil ? "Neues Geschenk" : "Bearbeiten")
             .navigationBarTitleDisplayMode(.inline)
