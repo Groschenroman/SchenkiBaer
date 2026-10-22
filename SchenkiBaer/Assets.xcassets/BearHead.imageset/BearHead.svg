@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 40 724 1090" width="724" height="1090"><g transform="translate(512 40) scale(0.62) translate(-512 0)">
+    <!-- ears behind the head -->
+    <circle cx="220" cy="180" r="140" fill="#76594A"/>
+    <circle cx="804" cy="180" r="140" fill="#76594A"/>
+    <ellipse cx="240" cy="200" rx="78" ry="72" fill="#45322A"/>
+    <ellipse cx="784" cy="200" rx="78" ry="72" fill="#45322A"/>
+    <!-- head with fur tufts at the cheeks -->
+    <path d="M512 90 C760 90 930 200 960 420 C985 600 940 760 860 840 L905 880 L830 878 L852 935 L770 905
+             C700 960 600 985 512 985 C424 985 324 960 254 905 L172 935 L194 878 L119 880 L164 840
+             C84 760 39 600 64 420 C94 200 264 90 512 90 Z" fill="#76594A"/>
+    <path d="M960 420 C985 600 940 760 860 840 L905 880 L830 878 L852 935 L770 905 C850 800 920 640 948 360 C955 380 958 400 960 420 Z" fill="#5F4639"/>
+  </g>
+</svg>

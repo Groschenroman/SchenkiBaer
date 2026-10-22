@@ -1,10 +1,11 @@
 """Draws the SchenkiBär bear as SVG, in a flat style: organic shapes, flat shade planes, no outlines.
-Prints one of: bear (the whole bear holding a present, transparent, the empty screens' "Bear" image),
+Prints one of: bear (the whole bear holding a present, for previewing), birthday (its head with a party hat),
 icon (the app icon: the bear's face fills the square, ears in the top corners, paws coming up from below
-holding a present) or icon-dark (the same in darker tones).
+holding a present) or icon-dark (the same in darker tones). "layers <asset catalog>" writes the bears'
+parts as separate images, which the app stacks and animates (BearFigure.swift, BirthdayBear.swift).
 
 Regenerate the assets from the repository root:
-    python3 Design/make_bear.py bear > SchenkiBaer/Assets.xcassets/Bear.imageset/Bear.svg
+    python3 Design/make_bear.py layers SchenkiBaer/Assets.xcassets
     swiftc -O Design/svg2png.swift -o /tmp/svg2png
     python3 Design/make_bear.py icon > /tmp/icon.svg
     python3 Design/make_bear.py icon-dark > /tmp/icon-dark.svg
@@ -34,17 +35,28 @@ HONEY_DARK = "#C98A22"
 
 def face(c):
     """Eyes, brows, muzzle, nose, mouth and chin tuft, centered on x = 512 in a 1024 box."""
-    return f"""
+    return "".join(face_parts(c).values())
+
+
+def face_parts(c):
+    """The face as separately movable parts, in drawing order: brows, eyes, cheeks (the fur that narrows
+    the eyes from below) and muzzle (with nose, mouth and chin tuft)."""
+    parts = {}
+    parts["Brows"] = f"""
     <!-- brows, raised high in amazement -->
     <path d="M316 368 C334 318 396 300 434 330 C398 326 352 340 316 368 Z" fill="{c['shade']}"/>
-    <path d="M708 368 C690 318 628 300 590 330 C626 326 672 340 708 368 Z" fill="{c['shade']}"/>
-    <!-- eyes, narrowed from below by the cheeks of a happy smile -->
+    <path d="M708 368 C690 318 628 300 590 330 C626 326 672 340 708 368 Z" fill="{c['shade']}"/>"""
+    parts["Eyes"] = f"""
+    <!-- eyes, with their highlights -->
     <ellipse cx="372" cy="430" rx="29" ry="34" fill="{EYE}"/>
     <ellipse cx="652" cy="430" rx="29" ry="34" fill="{EYE}"/>
-    <ellipse cx="372" cy="474" rx="46" ry="30" fill="{c['fur']}"/>
-    <ellipse cx="652" cy="474" rx="46" ry="30" fill="{c['fur']}"/>
     <circle cx="362" cy="417" r="10" fill="#FFFFFF" opacity="0.9"/>
-    <circle cx="642" cy="417" r="10" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="642" cy="417" r="10" fill="#FFFFFF" opacity="0.9"/>"""
+    parts["Cheeks"] = f"""
+    <!-- cheeks narrowing the eyes from below, as in a happy smile -->
+    <ellipse cx="372" cy="474" rx="46" ry="30" fill="{c['fur']}"/>
+    <ellipse cx="652" cy="474" rx="46" ry="30" fill="{c['fur']}"/>"""
+    parts["Muzzle"] = f"""
     <!-- muzzle and its shaded underside -->
     <path d="M512 440 C604 440 664 500 684 562 C704 630 684 702 602 728 C562 740 462 740 422 728
              C340 702 320 630 340 562 C360 500 420 440 512 440 Z" fill="{MUZZLE}"/>
@@ -59,6 +71,7 @@ def face(c):
     <!-- chin tuft -->
     <path d="M428 736 L448 774 L470 748 L490 790 L512 754 L534 790 L554 748 L576 774 L596 736
              C566 744 458 744 428 736 Z" fill="{c['shade']}"/>"""
+    return parts
 
 
 def present(x, y, width, height):
@@ -117,10 +130,14 @@ def icon(c):
 </svg>"""
 
 
-def bear():
-    """The whole bear sitting and holding a present, for the empty screens."""
-    c = LIGHT
-    head = f"""
+# The whole bear's canvas, and the transform that places its head (drawn in a 1024 box) on it.
+BEAR_VIEWBOX = "150 40 724 1090"
+BEAR_HEAD = "translate(512 40) scale(0.62) translate(-512 0)"
+
+
+def head(c):
+    """Ears and head with fur tufts at the cheeks, in a 1024 box."""
+    return f"""
     <!-- ears behind the head -->
     <circle cx="220" cy="180" r="140" fill="{c['fur']}"/>
     <circle cx="804" cy="180" r="140" fill="{c['fur']}"/>
@@ -130,9 +147,15 @@ def bear():
     <path d="M512 90 C760 90 930 200 960 420 C985 600 940 760 860 840 L905 880 L830 878 L852 935 L770 905
              C700 960 600 985 512 985 C424 985 324 960 254 905 L172 935 L194 878 L119 880 L164 840
              C84 760 39 600 64 420 C94 200 264 90 512 90 Z" fill="{c['fur']}"/>
-    <path d="M960 420 C985 600 940 760 860 840 L905 880 L830 878 L852 935 L770 905 C850 800 920 640 948 360 C955 380 958 400 960 420 Z" fill="{c['shade']}"/>
-    {face(c)}"""
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 40 724 1090" width="724" height="1090">
+    <path d="M960 420 C985 600 940 760 860 840 L905 880 L830 878 L852 935 L770 905 C850 800 920 640 948 360 C955 380 958 400 960 420 Z" fill="{c['shade']}"/>"""
+
+
+def bear_parts():
+    """The whole bear sitting and holding a present, as separately movable parts in drawing order.
+    The app stacks them (BearFigure.swift) to animate the bear; the parts share one canvas."""
+    c = LIGHT
+    parts = {}
+    parts["Body"] = f"""
   <!-- feet -->
   <path d="M250 1040 C250 990 300 965 370 965 C440 965 480 995 480 1040 C480 1080 440 1100 365 1100 C290 1100 250 1080 250 1040 Z" fill="{c['shade']}"/>
   <path d="M774 1040 C774 990 724 965 654 965 C584 965 544 995 544 1040 C544 1080 584 1100 659 1100 C734 1100 774 1080 774 1040 Z" fill="{c['shade']}"/>
@@ -140,8 +163,12 @@ def bear():
         fill="none" stroke="{CLAW}" stroke-width="12" stroke-linecap="round"/>
   <!-- body -->
   <path d="M512 560 C700 560 822 700 832 870 C842 1000 760 1060 512 1060 C264 1060 182 1000 192 870 C202 700 324 560 512 560 Z" fill="{c['fur']}"/>
-  <path d="M832 870 C842 1000 760 1060 512 1060 C640 1030 760 960 790 700 C818 750 828 810 832 870 Z" fill="{c['shade']}"/>
-  {present(372, 790, 280, 210)}
+  <path d="M832 870 C842 1000 760 1060 512 1060 C640 1030 760 960 790 700 C818 750 828 810 832 870 Z" fill="{c['shade']}"/>"""
+    parts["Head"] = f'<g transform="{BEAR_HEAD}">{head(c)}\n  </g>'
+    for name, fragment in face_parts(c).items():
+        parts[name] = f'<g transform="{BEAR_HEAD}">{fragment}\n  </g>'
+    parts["Present"] = present(372, 790, 280, 210)
+    parts["Paws"] = f"""
   <!-- paws gripping the present's sides -->
   <path d="M250 880 C240 820 280 770 340 770 C392 770 420 810 418 860 C416 910 390 950 340 955 C290 958 258 930 250 880 Z" transform="translate(0 14)" fill="{c['deep']}" opacity="0.55"/>
   <path d="M774 880 C784 820 744 770 684 770 C632 770 604 810 606 860 C608 910 634 950 684 955 C734 958 766 930 774 880 Z" transform="translate(0 14)" fill="{c['deep']}" opacity="0.55"/>
@@ -149,14 +176,62 @@ def bear():
   <path d="M774 880 C784 820 744 770 684 770 C632 770 604 810 606 860 C608 910 634 950 684 955 C734 958 766 930 774 880 Z" fill="{c['fur']}"/>
   <path d="M376 800 C400 812 412 832 414 852 M384 846 C404 858 414 878 412 898 M376 890 C394 902 400 922 396 940
            M648 800 C624 812 612 832 610 852 M640 846 C620 858 610 878 612 898 M648 890 C630 902 624 922 628 940"
-        fill="none" stroke="{CLAW}" stroke-width="11" stroke-linecap="round"/>
-  <g transform="translate(512 40) scale(0.62) translate(-512 0)">{head}
-  </g>
-</svg>"""
+        fill="none" stroke="{CLAW}" stroke-width="11" stroke-linecap="round"/>"""
+    return parts
+
+
+# The birthday bear: the head alone with a party hat, on a canvas with room above the ears for the hat.
+BIRTHDAY_VIEWBOX = "40 -220 944 1210"
+
+
+def birthday_parts():
+    c = LIGHT
+    return {
+        "Head": head(c) + face(c),
+        "Hat": f"""
+  <!-- party hat, tilted a little, its base resting between the ears -->
+  <path d="M392 168 L560 -150 L652 128 C580 150 470 162 392 168 Z" fill="{VIOLET}"/>
+  <path d="M560 -150 L652 128 C620 138 590 144 560 148 Z" fill="{VIOLET_DARK}"/>
+  <circle cx="500" cy="60" r="20" fill="{HONEY}"/>
+  <circle cx="574" cy="20" r="17" fill="{HONEY}"/>
+  <circle cx="540" cy="-60" r="15" fill="{HONEY}"/>
+  <circle cx="460" cy="130" r="16" fill="{HONEY}"/>
+  <circle cx="600" cy="110" r="16" fill="{HONEY}"/>
+  <path d="M384 172 C470 166 580 150 660 126 L664 146 C584 172 470 188 388 192 Z" fill="{HONEY}"/>
+  <circle cx="560" cy="-160" r="36" fill="{HONEY}"/>
+  <circle cx="548" cy="-172" r="12" fill="#FFFFFF" opacity="0.5"/>""",
+    }
+
+
+def svg(viewbox, body):
+    width, height = viewbox.split()[2:]
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{viewbox}" width="{width}" height="{height}">{body}\n</svg>'
+
+
+def write_layers(catalog):
+    """Writes each part as its own vector image set, named Bear<Part> and BirthdayBear<Part>."""
+    import json, os
+    layers = [("Bear" + name, svg(BEAR_VIEWBOX, part)) for name, part in bear_parts().items()]
+    layers += [("BirthdayBear" + name, svg(BIRTHDAY_VIEWBOX, part)) for name, part in birthday_parts().items()]
+    for name, content in layers:
+        folder = os.path.join(catalog, name + ".imageset")
+        os.makedirs(folder, exist_ok=True)
+        with open(os.path.join(folder, name + ".svg"), "w") as f:
+            f.write(content + "\n")
+        contents = {"images": [{"filename": name + ".svg", "idiom": "universal"}],
+                    "info": {"author": "xcode", "version": 1},
+                    "properties": {"preserves-vector-representation": True}}
+        with open(os.path.join(folder, "Contents.json"), "w") as f:
+            json.dump(contents, f, indent=2)
+            f.write("\n")
 
 
 if out == "bear":
-    print(bear())
+    print(svg(BEAR_VIEWBOX, "".join(bear_parts().values())))
+elif out == "birthday":
+    print(svg(BIRTHDAY_VIEWBOX, "".join(birthday_parts().values())))
+elif out == "layers":
+    write_layers(sys.argv[2])
 elif out == "icon":
     print(icon(LIGHT))
 elif out == "icon-dark":

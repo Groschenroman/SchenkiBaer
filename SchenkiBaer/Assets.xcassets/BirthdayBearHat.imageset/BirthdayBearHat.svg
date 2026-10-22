@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 -220 944 1210" width="944" height="1210">
+  <!-- party hat, tilted a little, its base resting between the ears -->
+  <path d="M392 168 L560 -150 L652 128 C580 150 470 162 392 168 Z" fill="#6E3FA3"/>
+  <path d="M560 -150 L652 128 C620 138 590 144 560 148 Z" fill="#56308A"/>
+  <circle cx="500" cy="60" r="20" fill="#E8A93C"/>
+  <circle cx="574" cy="20" r="17" fill="#E8A93C"/>
+  <circle cx="540" cy="-60" r="15" fill="#E8A93C"/>
+  <circle cx="460" cy="130" r="16" fill="#E8A93C"/>
+  <circle cx="600" cy="110" r="16" fill="#E8A93C"/>
+  <path d="M384 172 C470 166 580 150 660 126 L664 146 C584 172 470 188 388 192 Z" fill="#E8A93C"/>
+  <circle cx="560" cy="-160" r="36" fill="#E8A93C"/>
+  <circle cx="548" cy="-172" r="12" fill="#FFFFFF" opacity="0.5"/>
+</svg>

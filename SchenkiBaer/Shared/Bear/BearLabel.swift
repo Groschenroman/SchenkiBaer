@@ -7,12 +7,9 @@ struct BearLabel: View {
 
     var body: some View {
         VStack(spacing: 16) {
-            Image(.bear)
-                .resizable()
-                .scaledToFit()
+            BearFigure()
                 // Smaller at very large text sizes, so the text and button still fit.
                 .frame(height: dynamicTypeSize.isAccessibilitySize ? 110 : 180)
-                .accessibilityHidden(true)
             title
                 .font(.title2.bold())
         }
