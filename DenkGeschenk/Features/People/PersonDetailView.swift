@@ -7,6 +7,8 @@ struct PersonDetailView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var isEditing = false
     @State private var isConfirmingDelete = false
+    @State private var isAddingGift = false
+    @State private var isAssigningGift = false
 
     var body: some View {
         // A deleted person can still be on screen while the view pops, so don't touch their data then.
@@ -42,6 +44,8 @@ struct PersonDetailView: View {
                 }
             }
 
+            giftSections
+
             if !person.formattedAddress.isEmpty {
                 Section("Adresse") {
                     Text(person.formattedAddress)
@@ -75,6 +79,12 @@ struct PersonDetailView: View {
         .sheet(isPresented: $isEditing) {
             PersonEditView(person: person)
         }
+        .sheet(isPresented: $isAddingGift) {
+            GiftEditView(recipient: person)
+        }
+        .sheet(isPresented: $isAssigningGift) {
+            AssignGiftView(person: person)
+        }
         .confirmationDialog("„\(person.name)“ löschen?", isPresented: $isConfirmingDelete, titleVisibility: .visible) {
             Button("Löschen", role: .destructive) {
                 dismiss()
@@ -82,6 +92,46 @@ struct PersonDetailView: View {
             }
         } message: {
             Text("Die Geschenke dieser Person bleiben erhalten.")
+        }
+    }
+
+    @ViewBuilder
+    private var giftSections: some View {
+        Section("Geschenkideen") {
+            ForEach(person.openGifts) { gift in
+                giftLink(gift)
+            }
+            Button("Geschenkidee hinzufügen", systemImage: "plus") {
+                isAddingGift = true
+            }
+            Button("Bestehendes Geschenk zuordnen", systemImage: "link") {
+                isAssigningGift = true
+            }
+        }
+
+        ForEach(person.givenGiftsByYear, id: \.year) { group in
+            // `String(year)` so the year isn't formatted as "2.025".
+            Section("Verschenkt \(String(group.year))") {
+                ForEach(group.gifts) { gift in
+                    giftLink(gift)
+                }
+            }
+        }
+
+        if let contributed = person.contributedGifts, !contributed.isEmpty {
+            Section("Schenkt mit") {
+                ForEach(contributed.sorted { $0.createdAt > $1.createdAt }) { gift in
+                    NavigationLink(value: gift) {
+                        GiftRow(gift: gift)
+                    }
+                }
+            }
+        }
+    }
+
+    private func giftLink(_ gift: Gift) -> some View {
+        NavigationLink(value: gift) {
+            GiftRow(gift: gift, showsRecipient: false)
         }
     }
 

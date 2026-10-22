@@ -51,4 +51,17 @@ struct GiftListTests {
         gift.occasionNote = "Einweihungsfeier"
         #expect(gift.occasionText == "Einweihungsfeier")
     }
+
+    @Test func assignableGiftsExcludeThePersonsOwnAndListUnassignedFirst() throws {
+        let context = try makeContext()
+        let anna = Person(name: "Anna")
+        let ben = Person(name: "Ben")
+        let forAnna = Gift(title: "Schal", recipient: anna)
+        let forBen = Gift(title: "Konzertkarten", recipient: ben)
+        let unassigned = Gift(title: "Buch")
+        [forAnna, forBen, unassigned].forEach(context.insert)
+
+        let result = Gift.assignable(to: anna, from: [forAnna, forBen, unassigned])
+        #expect(result.map(\.title) == ["Buch", "Konzertkarten"])
+    }
 }

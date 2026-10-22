@@ -3,6 +3,8 @@ import SwiftUI
 
 struct GiftRow: View {
     let gift: Gift
+    /// Off on a person's page, where the recipient is obvious.
+    var showsRecipient = true
 
     var body: some View {
         HStack(spacing: 12) {
@@ -34,7 +36,7 @@ struct GiftRow: View {
     }
 
     private var details: String? {
-        let parts = [gift.recipient?.name, gift.occasionText].compactMap(\.self)
+        let parts = [showsRecipient ? gift.recipient?.name : nil, gift.occasionText].compactMap(\.self)
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 }

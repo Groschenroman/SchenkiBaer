@@ -1,0 +1,55 @@
+import SwiftData
+import SwiftUI
+
+/// Lets the user pick an existing gift and make `person` its recipient.
+struct AssignGiftView: View {
+    let person: Person
+    @Query(sort: \Gift.createdAt, order: .reverse) private var gifts: [Gift]
+    @Environment(\.dismiss) private var dismiss
+    @State private var searchText = ""
+
+    private var candidates: [Gift] {
+        Gift.assignable(to: person, from: gifts).filter { $0.matches(status: nil, searchText: searchText) }
+    }
+
+    var body: some View {
+        NavigationStack {
+            List(candidates) { gift in
+                Button {
+                    gift.recipient = person
+                    dismiss()
+                } label: {
+                    GiftRow(gift: gift)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+            .navigationTitle("Geschenk zuordnen")
+            .navigationBarTitleDisplayMode(.inline)
+            .searchable(text: $searchText, prompt: "Geschenke durchsuchen")
+            .overlay {
+                if candidates.isEmpty, !searchText.isEmpty {
+                    ContentUnavailableView.search(text: searchText)
+                } else if candidates.isEmpty {
+                    ContentUnavailableView(
+                        "Keine Geschenke zum Zuordnen",
+                        systemImage: "gift",
+                        description: Text("Lege zuerst Geschenke an, die noch niemandem gehören.")
+                    )
+                }
+            }
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Abbrechen") {
+                        dismiss()
+                    }
+                }
+            }
+        }
+    }
+}
+
+#Preview {
+    AssignGiftView(person: PreviewData.people[2])
+        .modelContainer(PreviewData.container)
+}

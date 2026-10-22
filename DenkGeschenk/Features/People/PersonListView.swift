@@ -26,6 +26,9 @@ struct PersonListView: View {
             .navigationDestination(for: Person.self) { person in
                 PersonDetailView(person: person)
             }
+            .navigationDestination(for: Gift.self) { gift in
+                GiftDetailView(gift: gift)
+            }
             .searchable(text: $searchText, prompt: "Personen durchsuchen")
             .overlay { emptyState }
             .toolbar {

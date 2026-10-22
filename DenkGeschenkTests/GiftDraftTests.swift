@@ -91,4 +91,48 @@ struct GiftDraftTests {
         #expect(copy.giftDate == gift.giftDate)
         #expect(GiftDraft(gift: copy, locale: german) == draft)
     }
+
+    @Test func newDraftCanStartWithRecipient() {
+        let anna = Person(name: "Anna")
+        #expect(GiftDraft(recipient: anna).recipient === anna)
+    }
+
+    @Test func applySetsRecipientAndContributors() throws {
+        let context = try makeContext()
+        let anna = Person(name: "Anna")
+        let ben = Person(name: "Ben")
+        let clara = Person(name: "Clara")
+        [anna, ben, clara].forEach(context.insert)
+
+        var draft = GiftDraft(recipient: anna)
+        draft.title = "Konzertkarten"
+        draft.contributors = [ben, clara]
+        let gift = Gift(title: "")
+        context.insert(gift)
+        draft.apply(to: gift)
+
+        #expect(gift.recipient === anna)
+        #expect(Set(gift.contributors ?? []) == [ben, clara])
+        #expect(anna.receivedGifts?.contains(gift) == true)
+        #expect(ben.contributedGifts?.contains(gift) == true)
+        let reloaded = GiftDraft(gift: gift)
+        #expect(reloaded.recipient === anna)
+        #expect(reloaded.contributors == [ben, clara])
+    }
+
+    @Test func recipientIsNotAlsoAContributor() throws {
+        let context = try makeContext()
+        let anna = Person(name: "Anna")
+        let ben = Person(name: "Ben")
+        [anna, ben].forEach(context.insert)
+
+        var draft = GiftDraft(recipient: anna)
+        draft.title = "Buch"
+        draft.contributors = [anna, ben]
+        let gift = Gift(title: "")
+        context.insert(gift)
+        draft.apply(to: gift)
+
+        #expect(gift.contributors == [ben])
+    }
 }

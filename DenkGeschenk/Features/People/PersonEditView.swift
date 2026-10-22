@@ -5,14 +5,17 @@ import SwiftUI
 /// The form for a new person, or for editing `person` when one is passed in.
 struct PersonEditView: View {
     let person: Person?
+    var onSave: ((Person) -> Void)?
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @State private var draft: PersonDraft
     @State private var isPickingContact = false
     private let originalDraft: PersonDraft
 
-    init(person: Person? = nil) {
+    /// `onSave` receives the saved person, e.g. to select a newly added person in a picker.
+    init(person: Person? = nil, onSave: ((Person) -> Void)? = nil) {
         self.person = person
+        self.onSave = onSave
         let draft = person.map { PersonDraft(person: $0) } ?? PersonDraft()
         _draft = State(initialValue: draft)
         originalDraft = draft
@@ -101,6 +104,7 @@ struct PersonEditView: View {
             modelContext.insert(target)
         }
         draft.apply(to: target)
+        onSave?(target)
         dismiss()
     }
 }

@@ -50,7 +50,9 @@ struct GiftDetailView: View {
                     }
                 }
                 if let recipient = gift.recipient {
-                    LabeledContent("Für", value: recipient.name)
+                    NavigationLink(value: recipient) {
+                        LabeledContent("Für", value: recipient.name)
+                    }
                 }
                 if let contributors = gift.contributorNames {
                     LabeledContent("Gemeinsam mit", value: contributors)

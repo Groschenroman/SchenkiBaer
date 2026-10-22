@@ -12,8 +12,12 @@ struct GiftDraft: Equatable {
     var occasionNote = ""
     var hasGiftDate = false
     var giftDate = Date.now
+    var recipient: Person?
+    var contributors: Set<Person> = []
 
-    init() {}
+    init(recipient: Person? = nil) {
+        self.recipient = recipient
+    }
 
     init(gift: Gift, locale: Locale = .current) {
         title = gift.title
@@ -26,6 +30,8 @@ struct GiftDraft: Equatable {
         occasionNote = gift.occasionNote ?? ""
         hasGiftDate = gift.giftDate != nil
         giftDate = gift.giftDate ?? .now
+        recipient = gift.recipient
+        contributors = Set(gift.contributors ?? [])
     }
 
     var trimmedTitle: String {
@@ -51,6 +57,9 @@ struct GiftDraft: Equatable {
         let note = occasionNote.trimmingCharacters(in: .whitespacesAndNewlines)
         gift.occasionNote = occasion == nil || note.isEmpty ? nil : note
         gift.giftDate = hasGiftDate ? giftDate : nil
+        gift.recipient = recipient
+        // The recipient doesn't chip in for their own gift.
+        gift.contributors = contributors.filter { $0 != recipient }
         // Set last, so marking a gift "Verschenkt" without a date fills in today.
         gift.status = status
     }

@@ -9,9 +9,10 @@ struct GiftEditView: View {
     @State private var draft: GiftDraft
     private let originalDraft: GiftDraft
 
-    init(gift: Gift? = nil) {
+    /// Pass `recipient` to pre-fill it for a new gift.
+    init(gift: Gift? = nil, recipient: Person? = nil) {
         self.gift = gift
-        let draft = gift.map { GiftDraft(gift: $0) } ?? GiftDraft()
+        let draft = gift.map { GiftDraft(gift: $0) } ?? GiftDraft(recipient: recipient)
         _draft = State(initialValue: draft)
         originalDraft = draft
     }
@@ -44,6 +45,28 @@ struct GiftEditView: View {
                     Toggle("Datum festlegen", isOn: $draft.hasGiftDate.animation())
                     if draft.hasGiftDate {
                         DatePicker("Datum", selection: $draft.giftDate, displayedComponents: .date)
+                    }
+                }
+
+                Section("Personen") {
+                    NavigationLink {
+                        PersonPicker(title: "Für", selection: recipientSelection)
+                    } label: {
+                        LabeledContent("Für") {
+                            Text(draft.recipient?.name ?? String(localized: "Niemand"))
+                        }
+                    }
+                    NavigationLink {
+                        PersonPicker(
+                            title: "Gemeinsam mit",
+                            selection: $draft.contributors,
+                            allowsMultiple: true,
+                            excluded: draft.recipient
+                        )
+                    } label: {
+                        LabeledContent("Gemeinsam mit") {
+                            Text(contributorNames ?? String(localized: "Niemand"))
+                        }
                     }
                 }
 
@@ -89,6 +112,20 @@ struct GiftEditView: View {
                 }
             }
         }
+    }
+
+    /// The recipient as a selection of at most one person, for `PersonPicker`.
+    private var recipientSelection: Binding<Set<Person>> {
+        Binding {
+            Set([draft.recipient].compactMap(\.self))
+        } set: {
+            draft.recipient = $0.first
+        }
+    }
+
+    private var contributorNames: String? {
+        let names = Person.sorted(draft.contributors.filter { $0 != draft.recipient }, by: .name).map(\.name)
+        return names.isEmpty ? nil : names.formatted(.list(type: .and))
     }
 
     private func save() {

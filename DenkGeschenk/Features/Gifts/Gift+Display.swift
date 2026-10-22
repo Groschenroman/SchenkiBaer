@@ -24,6 +24,14 @@ extension Gift {
     }
 }
 
+extension Gift {
+    /// Gifts that can be assigned to `person`: all gifts not already theirs, unassigned ones first.
+    static func assignable(to person: Person, from gifts: [Gift]) -> [Gift] {
+        let candidates = gifts.filter { $0.recipient != person }
+        return candidates.filter { $0.recipient == nil } + candidates.filter { $0.recipient != nil }
+    }
+}
+
 extension GiftStatus {
     var label: some View {
         Label {
