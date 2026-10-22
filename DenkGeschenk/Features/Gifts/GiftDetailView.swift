@@ -36,13 +36,20 @@ struct GiftDetailView: View {
                         status.label.tag(status)
                     }
                 }
+                Picker("Anlass", selection: $gift.occasion) {
+                    Text("Kein Anlass").tag(Occasion?.none)
+                    ForEach(Occasion.allCases) { occasion in
+                        Text(occasion.title).tag(Optional(occasion))
+                    }
+                }
+                // The note is kept when the occasion changes, so show it on its own.
+                if gift.occasion != nil, let note = gift.occasionNote, !note.isEmpty {
+                    LabeledContent(gift.occasion == .other ? "Was" : "Details", value: note)
+                }
                 if let price = gift.price {
                     LabeledContent("Preis") {
                         Text(price, format: .currency(code: "EUR"))
                     }
-                }
-                if let occasion = gift.occasionText {
-                    LabeledContent("Anlass", value: occasion)
                 }
                 if let giftDate = gift.giftDate {
                     LabeledContent(gift.status == .given ? "Verschenkt am" : "Datum") {

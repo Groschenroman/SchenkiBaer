@@ -164,6 +164,16 @@
         }
       }
     },
+    "Details" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Details"
+          }
+        }
+      }
+    },
     "Details (optional)" : {
       "localizations" : {
         "en" : {
@@ -750,6 +760,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Given On"
+          }
+        }
+      }
+    },
+    "Was" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What"
           }
         }
       }
