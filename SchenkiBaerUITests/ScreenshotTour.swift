@@ -21,6 +21,9 @@ final class ScreenshotTour: XCTestCase {
             }
 
             try shoot("1-gifts")
+            app.cells.element(boundBy: 1).swipeRight()
+            try shoot("1b-status-buttons")
+            app.cells.element(boundBy: 1).staticTexts.firstMatch.tap()
             app.cells.firstMatch.tap()
             try shoot("2-gift-detail")
             app.navigationBars.buttons.firstMatch.tap()

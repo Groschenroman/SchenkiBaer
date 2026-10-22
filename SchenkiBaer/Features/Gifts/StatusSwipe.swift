@@ -63,13 +63,13 @@ struct StatusSwipeGesture: UIGestureRecognizerRepresentable {
     }
 }
 
-/// One round button per status other than `current`.
+/// One round button per status other than `current`, stacked next to the gift card.
 struct StatusSwipeButtons: View {
     let current: GiftStatus
     let onSelect: (GiftStatus) -> Void
 
     var body: some View {
-        HStack(spacing: 6) {
+        VStack(spacing: 6) {
             ForEach(GiftStatus.allCases.filter { $0 != current }) { status in
                 Button {
                     onSelect(status)

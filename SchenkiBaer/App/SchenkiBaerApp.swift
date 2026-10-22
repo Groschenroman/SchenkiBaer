@@ -40,7 +40,7 @@ struct SchenkiBaerApp: App {
 }
 
 final class AppDelegate: NSObject, UIApplicationDelegate {
-    // UIKit styling has to wait until launch: set in the app's `init`, it stops the asset catalog colors from loading.
+    // UIKit work has to wait until launch: done earlier, e.g. in the app's `init`, it stops the accent color from loading.
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         Typography.useRoundedNavigationTitles()
         return true

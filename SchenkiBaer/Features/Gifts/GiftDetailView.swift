@@ -19,17 +19,22 @@ struct GiftDetailView: View {
 
     private var content: some View {
         List {
-            if let image = gift.photoData.flatMap(UIImage.init(data:)) {
-                Section {
+            // The same header as on the gift's card, so the card seems to grow into this page.
+            Section {
+                if let image = gift.photoData.flatMap(UIImage.init(data:)) {
                     Image(uiImage: image)
                         .resizable()
                         .scaledToFit()
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                        .clipShape(.rect(cornerRadius: 22, style: .continuous))
                         .accessibilityLabel(Text("Foto"))
+                } else {
+                    GiftHeader(gift: gift)
+                        .frame(height: 160)
+                        .clipShape(.rect(cornerRadius: 22, style: .continuous))
                 }
-                .listRowInsets(EdgeInsets())
-                .listRowBackground(Color.clear)
             }
+            .listRowInsets(EdgeInsets())
+            .listRowBackground(Color.clear)
 
             Section {
                 Picker("Status", selection: $gift.status) {

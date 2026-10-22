@@ -11,6 +11,8 @@ struct GiftListView: View {
     /// The gift whose status buttons are showing, if any.
     @State private var revealedGift: Gift?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// Lets a tapped card grow into the gift's page.
+    @Namespace private var cardTransition
 
     private var filteredGifts: [Gift] {
         gifts.filter { $0.matches(status: statusFilter, searchText: searchText) }
@@ -23,6 +25,7 @@ struct GiftListView: View {
                     row(for: gift)
                 }
             }
+            .listStyle(.plain)
             // Any tap in the list or any scrolling puts a revealed row back. The tap gesture is only
             // active while a row is revealed: otherwise it would swallow the taps that open a gift.
             .simultaneousGesture(
@@ -40,6 +43,7 @@ struct GiftListView: View {
             .navigationTitle("Geschenke")
             .navigationDestination(for: Gift.self) { gift in
                 GiftDetailView(gift: gift)
+                    .navigationTransition(.zoom(sourceID: gift.persistentModelID, in: cardTransition))
             }
             .navigationDestination(for: Person.self) { person in
                 PersonDetailView(person: person)
@@ -85,8 +89,11 @@ struct GiftListView: View {
                 .transition(reduceMotion ? .opacity : .move(edge: .leading).combined(with: .opacity))
             }
             NavigationLink(value: gift) {
-                GiftRow(gift: gift, isCompact: isRevealed)
+                GiftCard(gift: gift, isCompact: isRevealed)
+                    .matchedTransitionSource(id: gift.persistentModelID, in: cardTransition)
             }
+            // The card speaks for itself, without an arrow next to it.
+            .navigationLinkIndicatorVisibility(.hidden)
             .overlay {
                 // While the buttons show, tapping the gift puts the row back instead of opening it.
                 if isRevealed {
@@ -96,6 +103,10 @@ struct GiftListView: View {
                 }
             }
         }
+        // The card brings its own background, so the row itself stays see-through.
+        .listRowBackground(Color.clear)
+        .listRowSeparator(.hidden)
+        .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
         .gesture(
             StatusSwipeGesture(isRevealed: isRevealed) { action in
                 switch action {

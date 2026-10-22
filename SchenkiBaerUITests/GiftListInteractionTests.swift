@@ -20,10 +20,21 @@ final class GiftListInteractionTests: XCTestCase {
         app.cells.containing(.staticText, identifier: "Kochbuch „Levante“").firstMatch
     }
 
+    /// The cookbook is the last card, below the visible part of the list at first.
+    @MainActor
+    private func scrollToCookbook(in app: XCUIApplication) -> XCUIElement {
+        let cell = cookbook(in: app)
+        _ = cell.waitForExistence(timeout: 2)
+        for _ in 0..<4 where !(cell.exists && cell.isHittable) {
+            app.swipeUp()
+        }
+        return cell
+    }
+
     @MainActor
     func testSwipingRightShowsTheOtherStatusesAndAppliesOne() throws {
         let app = launch()
-        let cell = cookbook(in: app)
+        let cell = scrollToCookbook(in: app)
         XCTAssertTrue(cell.waitForExistence(timeout: 5))
 
         cell.swipeRight()
@@ -44,7 +55,7 @@ final class GiftListInteractionTests: XCTestCase {
     @MainActor
     func testTappingElsewhereHidesTheStatusButtons() {
         let app = launch()
-        let cell = cookbook(in: app)
+        let cell = scrollToCookbook(in: app)
         XCTAssertTrue(cell.waitForExistence(timeout: 5))
 
         cell.swipeRight()
@@ -59,7 +70,7 @@ final class GiftListInteractionTests: XCTestCase {
     @MainActor
     func testSwipingLeftAsksBeforeDeleting() {
         let app = launch()
-        let cell = cookbook(in: app)
+        let cell = scrollToCookbook(in: app)
         XCTAssertTrue(cell.waitForExistence(timeout: 5))
         let count = app.cells.count
 
