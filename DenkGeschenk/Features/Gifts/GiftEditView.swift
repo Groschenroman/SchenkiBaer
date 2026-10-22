@@ -7,6 +7,7 @@ struct GiftEditView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @State private var draft: GiftDraft
+    @FocusState private var isTitleFocused: Bool
     private let originalDraft: GiftDraft
 
     /// Pass `recipient` to pre-fill it for a new gift.
@@ -22,6 +23,7 @@ struct GiftEditView: View {
             Form {
                 Section {
                     TextField("Titel", text: $draft.title)
+                        .focused($isTitleFocused)
                     PhotoField(photoData: $draft.photoData)
                 }
 
@@ -95,6 +97,12 @@ struct GiftEditView: View {
             .navigationTitle(gift == nil ? "Neues Geschenk" : "Bearbeiten")
             .navigationBarTitleDisplayMode(.inline)
             .interactiveDismissDisabled(draft != originalDraft)
+            .onAppear {
+                // A new gift starts with typing its title.
+                if gift == nil {
+                    isTitleFocused = true
+                }
+            }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Abbrechen") {
