@@ -8,6 +8,7 @@ struct GiftListView: View {
     @State private var searchText = ""
     @State private var isAddingGift = false
     @State private var giftToDelete: Gift?
+    @State private var giftToChangeStatus: Gift?
 
     private var filteredGifts: [Gift] {
         gifts.filter { $0.matches(status: statusFilter, searchText: searchText) }
@@ -26,6 +27,12 @@ struct GiftListView: View {
                             giftToDelete = gift
                         }
                         .tint(.red)
+                    }
+                    .swipeActions(edge: .leading) {
+                        Button("Status ändern", systemImage: "arrow.triangle.2.circlepath") {
+                            giftToChangeStatus = gift
+                        }
+                        .tint(.indigo)
                     }
                 }
             }
@@ -59,6 +66,22 @@ struct GiftListView: View {
             ) { gift in
                 Button("Löschen", role: .destructive) {
                     modelContext.delete(gift)
+                }
+            }
+            .confirmationDialog(
+                "Status von „\(giftToChangeStatus?.title ?? "")“",
+                isPresented: isChangingStatus,
+                titleVisibility: .visible,
+                presenting: giftToChangeStatus
+            ) { gift in
+                ForEach(GiftStatus.allCases.filter { $0 != gift.status }) { status in
+                    Button {
+                        withAnimation {
+                            gift.status = status
+                        }
+                    } label: {
+                        Text(status.title)
+                    }
                 }
             }
         }
@@ -105,6 +128,14 @@ struct GiftListView: View {
                     statusFilter = nil
                 }
             }
+        }
+    }
+
+    private var isChangingStatus: Binding<Bool> {
+        Binding {
+            giftToChangeStatus != nil
+        } set: {
+            if !$0 { giftToChangeStatus = nil }
         }
     }
 

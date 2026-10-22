@@ -1045,6 +1045,26 @@
         }
       }
     },
+    "Status von „%@“" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status of “%@”"
+          }
+        }
+      }
+    },
+    "Status ändern" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change Status"
+          }
+        }
+      }
+    },
     "Straße und Hausnummer" : {
       "localizations" : {
         "en" : {
