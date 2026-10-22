@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import DenkGeschenk
+@testable import Schenkibaer
 
 @MainActor
 struct GiftDraftTests {

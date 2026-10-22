@@ -1,6 +1,6 @@
 import SwiftUI
 import Testing
-@testable import DenkGeschenk
+@testable import Schenkibaer
 
 @MainActor
 struct AppearanceTests {

@@ -1,6 +1,6 @@
 import Testing
 import UIKit
-@testable import DenkGeschenk
+@testable import Schenkibaer
 
 @MainActor
 struct ImageDownscalerTests {

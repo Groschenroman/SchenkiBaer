@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "D6000000000000000000B001"
-               BuildableName = "DenkGeschenk.app"
-               BlueprintName = "DenkGeschenk"
-               ReferencedContainer = "container:DenkGeschenk.xcodeproj">
+               BuildableName = "Schenkibaer.app"
+               BlueprintName = "Schenkibaer"
+               ReferencedContainer = "container:Schenkibaer.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -33,9 +33,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "D6000000000000000000B002"
-               BuildableName = "DenkGeschenkTests.xctest"
-               BlueprintName = "DenkGeschenkTests"
-               ReferencedContainer = "container:DenkGeschenk.xcodeproj">
+               BuildableName = "SchenkibaerTests.xctest"
+               BlueprintName = "SchenkibaerTests"
+               ReferencedContainer = "container:Schenkibaer.xcodeproj">
             </BuildableReference>
          </TestableReference>
          <TestableReference
@@ -43,9 +43,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "D6000000000000000000B003"
-               BuildableName = "DenkGeschenkUITests.xctest"
-               BlueprintName = "DenkGeschenkUITests"
-               ReferencedContainer = "container:DenkGeschenk.xcodeproj">
+               BuildableName = "SchenkibaerUITests.xctest"
+               BlueprintName = "SchenkibaerUITests"
+               ReferencedContainer = "container:Schenkibaer.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -65,9 +65,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "D6000000000000000000B001"
-            BuildableName = "DenkGeschenk.app"
-            BlueprintName = "DenkGeschenk"
-            ReferencedContainer = "container:DenkGeschenk.xcodeproj">
+            BuildableName = "Schenkibaer.app"
+            BlueprintName = "Schenkibaer"
+            ReferencedContainer = "container:Schenkibaer.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -82,9 +82,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "D6000000000000000000B001"
-            BuildableName = "DenkGeschenk.app"
-            BlueprintName = "DenkGeschenk"
-            ReferencedContainer = "container:DenkGeschenk.xcodeproj">
+            BuildableName = "Schenkibaer.app"
+            BlueprintName = "Schenkibaer"
+            ReferencedContainer = "container:Schenkibaer.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

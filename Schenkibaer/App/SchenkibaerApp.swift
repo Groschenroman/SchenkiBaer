@@ -2,7 +2,7 @@ import SwiftData
 import SwiftUI
 
 @main
-struct DenkGeschenkApp: App {
+struct SchenkibaerApp: App {
     @AppStorage(Appearance.storageKey) private var appearance = Appearance.default
 
     let container: ModelContainer = {
