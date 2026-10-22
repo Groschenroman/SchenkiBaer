@@ -7,6 +7,7 @@ struct GiftListView: View {
     @State private var statusFilter: GiftStatus?
     @State private var searchText = ""
     @State private var isAddingGift = false
+    @State private var giftToDelete: Gift?
 
     private var filteredGifts: [Gift] {
         gifts.filter { $0.matches(status: statusFilter, searchText: searchText) }
@@ -19,8 +20,14 @@ struct GiftListView: View {
                     NavigationLink(value: gift) {
                         GiftRow(gift: gift)
                     }
+                    .swipeActions {
+                        // No destructive role: that would remove the row before the user confirms.
+                        Button("Löschen", systemImage: "trash") {
+                            giftToDelete = gift
+                        }
+                        .tint(.red)
+                    }
                 }
-                .onDelete(perform: deleteGifts)
             }
             .navigationTitle("Geschenke")
             .navigationDestination(for: Gift.self) { gift in
@@ -43,6 +50,16 @@ struct GiftListView: View {
             }
             .sheet(isPresented: $isAddingGift) {
                 GiftEditView()
+            }
+            .confirmationDialog(
+                "„\(giftToDelete?.title ?? "")“ löschen?",
+                isPresented: isConfirmingDelete,
+                titleVisibility: .visible,
+                presenting: giftToDelete
+            ) { gift in
+                Button("Löschen", role: .destructive) {
+                    modelContext.delete(gift)
+                }
             }
         }
     }
@@ -91,10 +108,11 @@ struct GiftListView: View {
         }
     }
 
-    private func deleteGifts(at offsets: IndexSet) {
-        let gifts = filteredGifts
-        for index in offsets {
-            modelContext.delete(gifts[index])
+    private var isConfirmingDelete: Binding<Bool> {
+        Binding {
+            giftToDelete != nil
+        } set: {
+            if !$0 { giftToDelete = nil }
         }
     }
 }
