@@ -24,6 +24,8 @@ MUZZLE_SHADE = "#C4976E"
 NOSE = "#2A211D"
 NOSE_SHINE = "#4F433E"
 EYE = "#211A16"
+MOUTH = "#3B1F1A"
+TONGUE = "#D9786A"
 CLAW = "#33251E"
 VIOLET = "#6E3FA3"
 VIOLET_LIGHT = "#8A5CC2"
@@ -35,14 +37,16 @@ HONEY_DARK = "#C98A22"
 def face(c):
     """Eyes, brows, muzzle, nose, mouth and chin tuft, centered on x = 512 in a 1024 box."""
     return f"""
-    <!-- brows -->
-    <path d="M318 392 C340 360 400 352 430 372 C400 372 352 380 318 392 Z" fill="{c['shade']}"/>
-    <path d="M706 392 C684 360 624 352 594 372 C624 372 672 380 706 392 Z" fill="{c['shade']}"/>
-    <!-- eyes -->
-    <ellipse cx="372" cy="432" rx="25" ry="29" fill="{EYE}"/>
-    <ellipse cx="652" cy="432" rx="25" ry="29" fill="{EYE}"/>
-    <circle cx="364" cy="422" r="7" fill="#FFFFFF" opacity="0.8"/>
-    <circle cx="644" cy="422" r="7" fill="#FFFFFF" opacity="0.8"/>
+    <!-- brows, raised high in amazement -->
+    <path d="M316 368 C334 318 396 300 434 330 C398 326 352 340 316 368 Z" fill="{c['shade']}"/>
+    <path d="M708 368 C690 318 628 300 590 330 C626 326 672 340 708 368 Z" fill="{c['shade']}"/>
+    <!-- eyes, wide open and sparkling -->
+    <ellipse cx="372" cy="430" rx="29" ry="34" fill="{EYE}"/>
+    <ellipse cx="652" cy="430" rx="29" ry="34" fill="{EYE}"/>
+    <circle cx="362" cy="417" r="10" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="642" cy="417" r="10" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="382" cy="444" r="4.5" fill="#FFFFFF" opacity="0.7"/>
+    <circle cx="662" cy="444" r="4.5" fill="#FFFFFF" opacity="0.7"/>
     <!-- muzzle and its shaded underside -->
     <path d="M512 440 C604 440 664 500 684 562 C704 630 684 702 602 728 C562 740 462 740 422 728
              C340 702 320 630 340 562 C360 500 420 440 512 440 Z" fill="{MUZZLE}"/>
@@ -51,9 +55,12 @@ def face(c):
     <!-- nose -->
     <path d="M436 522 C436 486 588 486 588 522 C588 562 548 594 512 598 C476 594 436 562 436 522 Z" fill="{NOSE}"/>
     <ellipse cx="488" cy="510" rx="30" ry="11" fill="{NOSE_SHINE}"/>
-    <!-- mouth -->
-    <path d="M512 598 V630 C512 652 482 664 460 650 M512 630 C512 652 542 664 564 650"
-          fill="none" stroke="{NOSE}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- mouth: open in a delighted smile, with the tongue showing -->
+    <path d="M512 598 V616" fill="none" stroke="{NOSE}" stroke-width="12" stroke-linecap="round"/>
+    <path d="M446 614 C458 618 490 622 512 622 C534 622 566 618 578 614 C574 664 546 690 512 690
+             C478 690 450 664 446 614 Z" fill="{MOUTH}"/>
+    <path d="M478 676 C484 656 500 650 512 656 C524 650 540 656 546 676 C536 686 524 690 512 690
+             C500 690 488 686 478 676 Z" fill="{TONGUE}"/>
     <!-- chin tuft -->
     <path d="M428 736 L448 774 L470 748 L490 790 L512 754 L534 790 L554 748 L576 774 L596 736
              C566 744 458 744 428 736 Z" fill="{c['shade']}"/>"""
