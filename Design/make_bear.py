@@ -1,6 +1,7 @@
-"""Draws the SchenkiBär bear as SVG. Prints one of: bear (the whole bear, transparent, the empty screens'
-"Bear" image), icon (the app icon: the bear's face fills the square, ears in the top corners, paws coming up
-from below holding a present) or icon-dark (the same in darker tones).
+"""Draws the SchenkiBär bear as SVG, in a flat style: organic shapes, flat light and shade planes, no outlines.
+Prints one of: bear (the whole bear holding a present, transparent, the empty screens' "Bear" image),
+icon (the app icon: the bear's face fills the square, ears in the top corners, paws coming up from below
+holding a present) or icon-dark (the same in darker tones).
 
 Regenerate the assets from the repository root:
     python3 Design/make_bear.py bear > SchenkiBaer/Assets.xcassets/Bear.imageset/Bear.svg
@@ -14,126 +15,148 @@ import sys
 
 out = sys.argv[1]
 
-FUR = "#8A5A3B"
-FUR_DARK = "#6B4029"
-FUR_LIGHT = "#D9B48E"
-INK = "#3A2217"
+# Grizzly fur: a mid tone, a lit plane with a hint of violet (the fur's shimmer), shade and deep shade.
+LIGHT = dict(fur="#76594A", shine="#8B6E6E", shade="#5F4639", deep="#45322A")
+DARK = dict(fur="#5E4639", shine="#715759", shade="#4A362C", deep="#35251E")
+
+MUZZLE = "#DDB58C"
+MUZZLE_SHADE = "#C4976E"
+NOSE = "#2A211D"
+NOSE_SHINE = "#4F433E"
+EYE = "#211A16"
+CLAW = "#33251E"
 VIOLET = "#6E3FA3"
 VIOLET_LIGHT = "#8A5CC2"
+VIOLET_DARK = "#56308A"
 HONEY = "#E8A93C"
 HONEY_DARK = "#C98A22"
-CHEEK = "#E9967F"
-
-defs = f"""
-  <defs>
-    <radialGradient id="shimmer" cx="0.32" cy="0.25" r="0.75">
-      <stop offset="0" stop-color="#C9B0FF" stop-opacity="0.55"/>
-      <stop offset="0.45" stop-color="#B89CF2" stop-opacity="0.18"/>
-      <stop offset="1" stop-color="#B89CF2" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="box" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="{VIOLET_LIGHT}"/>
-      <stop offset="1" stop-color="{VIOLET}"/>
-    </linearGradient>
-    <linearGradient id="iconBackground" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FBF5EC"/>
-      <stop offset="1" stop-color="#EBDCC8"/>
-    </linearGradient>
-  </defs>"""
-
-# The bear, drawn in a 1024 x 1060 box: ears, head, body, feet, then the present held by both paws.
-bear = f"""
-  <g id="bear">
-    <!-- feet -->
-    <ellipse cx="365" cy="985" rx="88" ry="56" fill="{FUR_DARK}"/>
-    <ellipse cx="659" cy="985" rx="88" ry="56" fill="{FUR_DARK}"/>
-    <ellipse cx="365" cy="992" rx="46" ry="30" fill="{FUR_LIGHT}"/>
-    <ellipse cx="659" cy="992" rx="46" ry="30" fill="{FUR_LIGHT}"/>
-    <!-- body -->
-    <ellipse cx="512" cy="790" rx="285" ry="230" fill="{FUR}"/>
-    <ellipse cx="512" cy="815" rx="185" ry="165" fill="{FUR_LIGHT}" opacity="0.55"/>
-    <!-- ears -->
-    <circle cx="322" cy="225" r="88" fill="{FUR}"/>
-    <circle cx="702" cy="225" r="88" fill="{FUR}"/>
-    <circle cx="326" cy="231" r="48" fill="{FUR_LIGHT}"/>
-    <circle cx="698" cy="231" r="48" fill="{FUR_LIGHT}"/>
-    <!-- head -->
-    <ellipse cx="512" cy="420" rx="245" ry="225" fill="{FUR}"/>
-    <ellipse cx="512" cy="420" rx="245" ry="225" fill="url(#shimmer)"/>
-    <!-- muzzle, nose, mouth -->
-    <ellipse cx="512" cy="505" rx="112" ry="84" fill="{FUR_LIGHT}"/>
-    <ellipse cx="512" cy="466" rx="40" ry="28" fill="{INK}"/>
-    <ellipse cx="499" cy="457" rx="12" ry="7" fill="#FFFFFF" opacity="0.55"/>
-    <path d="M512 494 V520 M512 520 q-26 26 -54 8 M512 520 q26 26 54 8"
-          fill="none" stroke="{INK}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-    <!-- eyes and cheeks -->
-    <circle cx="425" cy="392" r="24" fill="{INK}"/>
-    <circle cx="599" cy="392" r="24" fill="{INK}"/>
-    <circle cx="417" cy="383" r="8" fill="#FFFFFF"/>
-    <circle cx="591" cy="383" r="8" fill="#FFFFFF"/>
-    <ellipse cx="380" cy="470" rx="34" ry="20" fill="{CHEEK}" opacity="0.45"/>
-    <ellipse cx="644" cy="470" rx="34" ry="20" fill="{CHEEK}" opacity="0.45"/>
-    <!-- present -->
-    <rect x="377" y="668" width="270" height="215" rx="20" fill="url(#box)"/>
-    <rect x="357" y="632" width="310" height="66" rx="16" fill="{VIOLET_LIGHT}"/>
-    <rect x="357" y="684" width="310" height="14" fill="#000000" opacity="0.12"/>
-    <rect x="492" y="632" width="40" height="251" fill="{HONEY}"/>
-    <!-- bow -->
-    <path d="M512 632 C455 545 368 560 400 628 C418 660 470 650 512 632 Z" fill="{HONEY}" stroke="{HONEY_DARK}" stroke-width="9" stroke-linejoin="round"/>
-    <path d="M512 632 C569 545 656 560 624 628 C606 660 554 650 512 632 Z" fill="{HONEY}" stroke="{HONEY_DARK}" stroke-width="9" stroke-linejoin="round"/>
-    <ellipse cx="512" cy="632" rx="26" ry="22" fill="{HONEY_DARK}"/>
-    <!-- paws holding the present -->
-    <ellipse cx="375" cy="760" rx="62" ry="70" fill="{FUR_DARK}"/>
-    <ellipse cx="649" cy="760" rx="62" ry="70" fill="{FUR_DARK}"/>
-    <ellipse cx="375" cy="760" rx="62" ry="70" fill="url(#shimmer)" opacity="0.6"/>
-    <ellipse cx="649" cy="760" rx="62" ry="70" fill="url(#shimmer)" opacity="0.6"/>
-    <path d="M352 806 v20 M375 810 v22 M398 806 v20 M626 806 v20 M649 810 v22 M672 806 v20"
-          fill="none" stroke="{INK}" stroke-opacity="0.35" stroke-width="7" stroke-linecap="round"/>
-  </g>"""
 
 
-def face(fur, fur_dark, shimmer_opacity):
+def face(c):
+    """Eyes, brows, muzzle, nose, mouth and chin tuft, centered on x = 512 in a 1024 box."""
+    return f"""
+    <!-- brows -->
+    <path d="M318 392 C340 360 400 352 430 372 C400 372 352 380 318 392 Z" fill="{c['shade']}"/>
+    <path d="M706 392 C684 360 624 352 594 372 C624 372 672 380 706 392 Z" fill="{c['shade']}"/>
+    <!-- eyes -->
+    <ellipse cx="372" cy="432" rx="25" ry="29" fill="{EYE}"/>
+    <ellipse cx="652" cy="432" rx="25" ry="29" fill="{EYE}"/>
+    <circle cx="364" cy="422" r="7" fill="#FFFFFF" opacity="0.8"/>
+    <circle cx="644" cy="422" r="7" fill="#FFFFFF" opacity="0.8"/>
+    <!-- muzzle and its shaded underside -->
+    <path d="M512 440 C604 440 664 500 684 562 C704 630 684 702 602 728 C562 740 462 740 422 728
+             C340 702 320 630 340 562 C360 500 420 440 512 440 Z" fill="{MUZZLE}"/>
+    <path d="M346 640 C366 700 438 738 512 738 C586 738 658 700 678 640
+             C646 692 584 708 512 708 C440 708 378 692 346 640 Z" fill="{MUZZLE_SHADE}"/>
+    <!-- nose -->
+    <path d="M436 522 C436 486 588 486 588 522 C588 562 548 594 512 598 C476 594 436 562 436 522 Z" fill="{NOSE}"/>
+    <ellipse cx="488" cy="510" rx="30" ry="11" fill="{NOSE_SHINE}"/>
+    <!-- mouth -->
+    <path d="M512 598 V630 C512 652 482 664 460 650 M512 630 C512 652 542 664 564 650"
+          fill="none" stroke="{NOSE}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- chin tuft -->
+    <path d="M428 736 L448 774 L470 748 L490 790 L512 754 L534 790 L554 748 L576 774 L596 736
+             C566 744 458 744 428 736 Z" fill="{c['shade']}"/>"""
+
+
+def present(x, y, width, height):
+    """A violet present with a honey ribbon and bow; (x, y) is the top left of the box below the lid."""
+    lid_x, lid_w, lid_h = x - width * 0.07, width * 1.14, height * 0.3
+    lid_y = y - lid_h * 0.55
+    mid = x + width / 2
+    ribbon = width * 0.14
+    bow = width * 0.32
+    return f"""
+    <rect x="{x}" y="{y}" width="{width}" height="{height}" rx="{width * 0.06}" fill="{VIOLET}"/>
+    <rect x="{x + width * 0.68}" y="{y}" width="{width * 0.32}" height="{height}" rx="{width * 0.06}" fill="{VIOLET_DARK}"/>
+    <rect x="{lid_x}" y="{lid_y}" width="{lid_w}" height="{lid_h}" rx="{width * 0.05}" fill="{VIOLET_LIGHT}"/>
+    <rect x="{mid - ribbon / 2}" y="{lid_y}" width="{ribbon}" height="{y + height - lid_y}" fill="{HONEY}"/>
+    <path d="M{mid} {lid_y + 4} C{mid - bow * 0.55} {lid_y - bow * 0.95} {mid - bow * 1.35} {lid_y - bow * 0.75}
+             {mid - bow * 1.05} {lid_y - 2} C{mid - bow * 0.8} {lid_y + bow * 0.3} {mid - bow * 0.35} {lid_y + bow * 0.15} {mid} {lid_y + 4} Z" fill="{HONEY}"/>
+    <path d="M{mid} {lid_y + 4} C{mid + bow * 0.55} {lid_y - bow * 0.95} {mid + bow * 1.35} {lid_y - bow * 0.75}
+             {mid + bow * 1.05} {lid_y - 2} C{mid + bow * 0.8} {lid_y + bow * 0.3} {mid + bow * 0.35} {lid_y + bow * 0.15} {mid} {lid_y + 4} Z" fill="{HONEY}"/>
+    <path d="M{mid} {lid_y + 4} C{mid - bow * 0.4} {lid_y - bow * 0.35} {mid - bow * 0.8} {lid_y - bow * 0.3} {mid - bow * 0.95} {lid_y - 2}
+             C{mid - bow * 0.6} {lid_y + bow * 0.1} {mid - bow * 0.3} {lid_y + bow * 0.1} {mid} {lid_y + 4} Z" fill="{HONEY_DARK}"/>
+    <path d="M{mid} {lid_y + 4} C{mid + bow * 0.4} {lid_y - bow * 0.35} {mid + bow * 0.8} {lid_y - bow * 0.3} {mid + bow * 0.95} {lid_y - 2}
+             C{mid + bow * 0.6} {lid_y + bow * 0.1} {mid + bow * 0.3} {lid_y + bow * 0.1} {mid} {lid_y + 4} Z" fill="{HONEY_DARK}"/>
+    <ellipse cx="{mid}" cy="{lid_y + 4}" rx="{bow * 0.2}" ry="{bow * 0.17}" fill="{HONEY_DARK}"/>"""
+
+
+def paw(c, mirrored):
+    """A paw reaching up from below the bottom edge of a 1024 box, gripping from the left (or the right)."""
+    outline = "M50 1060 C40 940 110 840 220 815 C310 796 392 830 408 892 C420 940 410 1000 396 1060 Z"
+    shape = f"""
+      <path d="{outline}" transform="translate(10 -16)" fill="{c['deep']}" opacity="0.55"/>
+      <path d="{outline}" fill="{c['shine']}"/>
+      <path d="M50 1060 C40 940 110 840 220 815 C170 870 140 960 150 1060 Z" fill="{c['shade']}"/>
+      <path d="M250 846 C282 858 300 882 304 908 M302 866 C330 882 344 906 346 932 M342 904 C362 920 370 944 368 968"
+            fill="none" stroke="{CLAW}" stroke-width="13" stroke-linecap="round"/>"""
+    return f'<g transform="translate(1024 0) scale(-1 1)">{shape}</g>' if mirrored else shape
+
+
+def icon(c):
     """The app icon, 1024 x 1024: the whole square is the bear's face."""
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">{defs}
-  <!-- face, with the violet shimmer of the fur -->
-  <rect width="1024" height="1024" fill="{fur}"/>
-  <rect width="1024" height="1024" fill="url(#shimmer)" opacity="{shimmer_opacity}"/>
-  <!-- ears in the top corners -->
-  <circle cx="150" cy="150" r="185" fill="{fur_dark}"/>
-  <circle cx="874" cy="150" r="185" fill="{fur_dark}"/>
-  <circle cx="170" cy="170" r="105" fill="{FUR_LIGHT}"/>
-  <circle cx="854" cy="170" r="105" fill="{FUR_LIGHT}"/>
-  <!-- eyes and cheeks -->
-  <circle cx="352" cy="430" r="44" fill="{INK}"/>
-  <circle cx="672" cy="430" r="44" fill="{INK}"/>
-  <circle cx="337" cy="414" r="15" fill="#FFFFFF"/>
-  <circle cx="657" cy="414" r="15" fill="#FFFFFF"/>
-  <ellipse cx="262" cy="575" rx="62" ry="36" fill="{CHEEK}" opacity="0.5"/>
-  <ellipse cx="762" cy="575" rx="62" ry="36" fill="{CHEEK}" opacity="0.5"/>
-  <!-- muzzle, nose, mouth -->
-  <ellipse cx="512" cy="580" rx="185" ry="135" fill="{FUR_LIGHT}"/>
-  <ellipse cx="512" cy="515" rx="68" ry="46" fill="{INK}"/>
-  <ellipse cx="490" cy="500" rx="20" ry="11" fill="#FFFFFF" opacity="0.55"/>
-  <path d="M512 560 V600 M512 600 q-40 42 -86 12 M512 600 q40 42 86 12"
-        fill="none" stroke="{INK}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- present, coming up from below -->
-  <rect x="362" y="822" width="300" height="240" rx="24" fill="url(#box)"/>
-  <rect x="340" y="782" width="344" height="74" rx="18" fill="{VIOLET_LIGHT}"/>
-  <rect x="340" y="842" width="344" height="14" fill="#000000" opacity="0.12"/>
-  <rect x="490" y="782" width="44" height="260" fill="{HONEY}"/>
-  <path d="M512 784 C452 690 360 708 394 780 C414 816 470 804 512 784 Z" fill="{HONEY}" stroke="{HONEY_DARK}" stroke-width="10" stroke-linejoin="round"/>
-  <path d="M512 784 C572 690 664 708 630 780 C610 816 554 804 512 784 Z" fill="{HONEY}" stroke="{HONEY_DARK}" stroke-width="10" stroke-linejoin="round"/>
-  <ellipse cx="512" cy="784" rx="30" ry="25" fill="{HONEY_DARK}"/>
-  <!-- paws in the bottom corners, reaching up from below the edge to hold the present -->
-  <ellipse cx="250" cy="985" rx="150" ry="165" fill="{fur_dark}"/>
-  <ellipse cx="774" cy="985" rx="150" ry="165" fill="{fur_dark}"/>
-  <path d="M300 866 v28 M340 888 v28 M372 924 v24 M724 866 v28 M684 888 v28 M652 924 v24"
-        fill="none" stroke="{INK}" stroke-opacity="0.35" stroke-width="12" stroke-linecap="round"/>
-</svg>'''
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect width="1024" height="1024" fill="{c['fur']}"/>
+  <!-- the lit plane of the forehead and the shaded lower cheeks -->
+  <path d="M0 330 C140 250 300 170 470 110 C580 70 680 30 780 0 H0 Z" fill="{c['shine']}"/>
+  <path d="M1024 470 C930 560 880 690 770 790 L1024 820 Z" fill="{c['shade']}"/>
+  <path d="M0 640 C80 700 150 760 200 810 L0 830 Z" fill="{c['shade']}"/>
+  <!-- ears in the top corners, each casting a shadow on the head -->
+  <circle cx="168" cy="158" r="178" fill="{c['deep']}" opacity="0.55"/>
+  <circle cx="856" cy="158" r="178" fill="{c['deep']}" opacity="0.55"/>
+  <circle cx="140" cy="128" r="178" fill="{c['fur']}"/>
+  <circle cx="884" cy="128" r="178" fill="{c['shade']}"/>
+  <ellipse cx="170" cy="160" rx="96" ry="88" fill="{c['deep']}"/>
+  <ellipse cx="854" cy="160" rx="96" ry="88" fill="{c['deep']}"/>
+  {face(c)}
+  {present(362, 846, 300, 220)}
+  {paw(c, False)}
+  {paw(c, True)}
+</svg>"""
+
+
+def bear():
+    """The whole bear sitting and holding a present, for the empty screens."""
+    c = LIGHT
+    head = f"""
+    <!-- ears behind the head -->
+    <circle cx="220" cy="180" r="140" fill="{c['fur']}"/>
+    <circle cx="804" cy="180" r="140" fill="{c['shade']}"/>
+    <ellipse cx="240" cy="200" rx="78" ry="72" fill="{c['deep']}"/>
+    <ellipse cx="784" cy="200" rx="78" ry="72" fill="{c['deep']}"/>
+    <!-- head with fur tufts at the cheeks -->
+    <path d="M512 90 C760 90 930 200 960 420 C985 600 940 760 860 840 L905 880 L830 878 L852 935 L770 905
+             C700 960 600 985 512 985 C424 985 324 960 254 905 L172 935 L194 878 L119 880 L164 840
+             C84 760 39 600 64 420 C94 200 264 90 512 90 Z" fill="{c['fur']}"/>
+    <path d="M64 420 C94 200 264 90 512 90 C580 90 640 98 690 112 C500 140 330 230 220 340 C160 400 110 440 66 490 C62 466 62 442 64 420 Z" fill="{c['shine']}"/>
+    <path d="M960 420 C985 600 940 760 860 840 L905 880 L830 878 L852 935 L770 905 C850 800 920 640 948 360 C955 380 958 400 960 420 Z" fill="{c['shade']}"/>
+    {face(c)}"""
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 40 724 1090" width="724" height="1090">
+  <!-- feet -->
+  <path d="M250 1040 C250 990 300 965 370 965 C440 965 480 995 480 1040 C480 1080 440 1100 365 1100 C290 1100 250 1080 250 1040 Z" fill="{c['shade']}"/>
+  <path d="M774 1040 C774 990 724 965 654 965 C584 965 544 995 544 1040 C544 1080 584 1100 659 1100 C734 1100 774 1080 774 1040 Z" fill="{c['shade']}"/>
+  <path d="M290 1000 v26 M330 990 v28 M370 996 v26 M734 1000 v26 M694 990 v28 M654 996 v26"
+        fill="none" stroke="{CLAW}" stroke-width="12" stroke-linecap="round"/>
+  <!-- body -->
+  <path d="M512 560 C700 560 822 700 832 870 C842 1000 760 1060 512 1060 C264 1060 182 1000 192 870 C202 700 324 560 512 560 Z" fill="{c['fur']}"/>
+  <path d="M192 870 C202 700 324 560 512 560 C430 620 330 720 300 1040 C220 1010 186 950 192 870 Z" fill="{c['shine']}"/>
+  <path d="M832 870 C842 1000 760 1060 512 1060 C640 1030 760 960 790 700 C818 750 828 810 832 870 Z" fill="{c['shade']}"/>
+  {present(372, 790, 280, 210)}
+  <!-- paws gripping the present's sides -->
+  <path d="M250 880 C240 820 280 770 340 770 C392 770 420 810 418 860 C416 910 390 950 340 955 C290 958 258 930 250 880 Z" fill="{c['fur']}"/>
+  <path d="M774 880 C784 820 744 770 684 770 C632 770 604 810 606 860 C608 910 634 950 684 955 C734 958 766 930 774 880 Z" fill="{c['shade']}"/>
+  <path d="M376 800 C400 812 412 832 414 852 M384 846 C404 858 414 878 412 898 M376 890 C394 902 400 922 396 940
+           M648 800 C624 812 612 832 610 852 M640 846 C620 858 610 878 612 898 M648 890 C630 902 624 922 628 940"
+        fill="none" stroke="{CLAW}" stroke-width="11" stroke-linecap="round"/>
+  <g transform="translate(512 40) scale(0.62) translate(-512 0)">{head}
+  </g>
+</svg>"""
+
 
 if out == "bear":
-    print(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="220 120 584 940" width="584" height="940">{defs}{bear}\n</svg>')
+    print(bear())
 elif out == "icon":
-    print(face(FUR, FUR_DARK, 1))
+    print(icon(LIGHT))
 elif out == "icon-dark":
-    print(face("#6A4430", "#4E2F1F", 0.6))
+    print(icon(DARK))
