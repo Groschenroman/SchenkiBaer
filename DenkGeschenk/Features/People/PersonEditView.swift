@@ -10,6 +10,7 @@ struct PersonEditView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var draft: PersonDraft
     @State private var isPickingContact = false
+    @FocusState private var isNameFocused: Bool
     private let originalDraft: PersonDraft
 
     /// `onSave` receives the saved person, e.g. to select a newly added person in a picker.
@@ -38,6 +39,7 @@ struct PersonEditView: View {
                 Section {
                     TextField("Name", text: $draft.name)
                         .textContentType(.name)
+                        .focused($isNameFocused)
                     PhotoField(photoData: $draft.photoData)
                 }
 
@@ -75,6 +77,12 @@ struct PersonEditView: View {
             .navigationTitle(person == nil ? "Neue Person" : "Bearbeiten")
             .navigationBarTitleDisplayMode(.inline)
             .interactiveDismissDisabled(draft != originalDraft)
+            .onAppear {
+                // A new person starts with typing their name.
+                if person == nil {
+                    isNameFocused = true
+                }
+            }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Abbrechen") {
