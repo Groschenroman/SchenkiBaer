@@ -10,6 +10,9 @@ struct ContentView: View {
             Tab("Personen", systemImage: "person.2") {
                 PersonListView()
             }
+            Tab("Einstellungen", systemImage: "gearshape") {
+                SettingsView()
+            }
         }
     }
 }

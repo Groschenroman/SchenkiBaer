@@ -3,6 +3,8 @@ import SwiftUI
 
 @main
 struct DenkGeschenkApp: App {
+    @AppStorage(Appearance.storageKey) private var appearance = Appearance.default
+
     let container: ModelContainer = {
         let container = try! ModelContainer(for: Schema(AppSchema.models))
         #if DEBUG
@@ -18,6 +20,7 @@ struct DenkGeschenkApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .preferredColorScheme(appearance.colorScheme)
         }
         .modelContainer(container)
     }
