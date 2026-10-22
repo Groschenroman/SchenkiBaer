@@ -7,6 +7,7 @@ struct PersonListView: View {
     @State private var sortOrder = PersonSortOrder.name
     @State private var searchText = ""
     @State private var isAddingPerson = false
+    @State private var personToDelete: Person?
 
     private var visiblePeople: [Person] {
         Person.sorted(people.filter { $0.matches(searchText: searchText) }, by: sortOrder)
@@ -19,8 +20,14 @@ struct PersonListView: View {
                     NavigationLink(value: person) {
                         PersonRow(person: person)
                     }
+                    .swipeActions {
+                        // No destructive role: that would remove the row before the user confirms.
+                        Button("Löschen", systemImage: "trash") {
+                            personToDelete = person
+                        }
+                        .tint(.red)
+                    }
                 }
-                .onDelete(perform: deletePeople)
             }
             .navigationTitle("Personen")
             .navigationDestination(for: Person.self) { person in
@@ -52,6 +59,18 @@ struct PersonListView: View {
             .sheet(isPresented: $isAddingPerson) {
                 PersonEditView()
             }
+            .confirmationDialog(
+                "„\(personToDelete?.name ?? "")“ löschen?",
+                isPresented: isConfirmingDelete,
+                titleVisibility: .visible,
+                presenting: personToDelete
+            ) { person in
+                Button("Löschen", role: .destructive) {
+                    modelContext.delete(person)
+                }
+            } message: { _ in
+                Text("Die Geschenke dieser Person bleiben erhalten.")
+            }
         }
     }
 
@@ -73,10 +92,11 @@ struct PersonListView: View {
         }
     }
 
-    private func deletePeople(at offsets: IndexSet) {
-        let people = visiblePeople
-        for index in offsets {
-            modelContext.delete(people[index])
+    private var isConfirmingDelete: Binding<Bool> {
+        Binding {
+            personToDelete != nil
+        } set: {
+            if !$0 { personToDelete = nil }
         }
     }
 }
