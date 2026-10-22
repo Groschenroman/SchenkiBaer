@@ -12,6 +12,8 @@ final class Gift {
     var price: Decimal?
     var statusRaw: String = GiftStatus.idea.rawValue
     var occasionRaw: String?
+    /// Set instead of `occasionRaw` when the occasion is one the user added. Use `occasionChoice` to keep the two apart.
+    var customOccasion: CustomOccasion?
     /// Free text for the occasion, e.g. "Abschied" when the occasion is `.other`.
     var occasionNote: String?
     /// When the gift was or will be given. Used to sort received gifts by year.
@@ -42,6 +44,27 @@ final class Gift {
     var occasion: Occasion? {
         get { occasionRaw.flatMap(Occasion.init(rawValue:)) }
         set { occasionRaw = newValue?.rawValue }
+    }
+
+    /// The built-in or custom occasion. Setting it clears the other kind.
+    var occasionChoice: OccasionChoice? {
+        get {
+            if let customOccasion { return .custom(customOccasion) }
+            return occasion.map(OccasionChoice.builtIn)
+        }
+        set {
+            switch newValue {
+            case .builtIn(let builtIn):
+                occasion = builtIn
+                customOccasion = nil
+            case .custom(let custom):
+                occasion = nil
+                customOccasion = custom
+            case nil:
+                occasion = nil
+                customOccasion = nil
+            }
+        }
     }
 
     /// The website as a URL. Adds `https://` when the user typed only a domain.

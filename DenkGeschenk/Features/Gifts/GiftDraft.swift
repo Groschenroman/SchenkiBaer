@@ -8,7 +8,7 @@ struct GiftDraft: Equatable {
     var urlString = ""
     var priceText = ""
     var status: GiftStatus = .idea
-    var occasion: Occasion?
+    var occasion: OccasionChoice?
     var occasionNote = ""
     var hasGiftDate = false
     var giftDate = Date.now
@@ -26,7 +26,7 @@ struct GiftDraft: Equatable {
         urlString = gift.urlString ?? ""
         priceText = gift.price.map { Self.priceText(for: $0, locale: locale) } ?? ""
         status = gift.status
-        occasion = gift.occasion
+        occasion = gift.occasionChoice
         occasionNote = gift.occasionNote ?? ""
         hasGiftDate = gift.giftDate != nil
         giftDate = gift.giftDate ?? .now
@@ -53,7 +53,7 @@ struct GiftDraft: Equatable {
         let url = urlString.trimmingCharacters(in: .whitespacesAndNewlines)
         gift.urlString = url.isEmpty ? nil : url
         gift.price = Self.parsePrice(priceText, locale: locale)
-        gift.occasion = occasion
+        gift.occasionChoice = occasion
         let note = occasionNote.trimmingCharacters(in: .whitespacesAndNewlines)
         gift.occasionNote = occasion == nil || note.isEmpty ? nil : note
         gift.giftDate = hasGiftDate ? giftDate : nil

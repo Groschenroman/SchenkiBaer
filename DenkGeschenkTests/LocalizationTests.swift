@@ -29,7 +29,7 @@ struct LocalizationTests {
             Occasion.allCases.map { string($0.title, locale: english) }
                 == [
                     "Birthday", "Wedding", "Anniversary", "Housewarming", "Bar/Bat Mitzvah",
-                    "Christmas", "Hanukkah", "Purim", "Eid al-Fitr", "Eid al-Adha", "Newroz", "Other",
+                    "Christmas", "Easter", "Hanukkah", "Purim", "Eid al-Fitr", "Eid al-Adha", "Newroz", "Other",
                 ]
         )
     }

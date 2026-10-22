@@ -106,5 +106,5 @@ struct GiftListView: View {
 
 #Preview("Leer") {
     GiftListView()
-        .modelContainer(for: [Gift.self, Person.self], inMemory: true)
+        .modelContainer(for: AppSchema.models, inMemory: true)
 }

@@ -4,6 +4,46 @@
     "%@ %@ · %@" : {
       "shouldTranslate" : false
     },
+    "%lld Geschenke" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Geschenk"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Geschenke"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld gift"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld gifts"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "0,00" : {
       "localizations" : {
         "en" : {
@@ -70,6 +110,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Occasion"
+          }
+        }
+      }
+    },
+    "Anlass umbenennen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename Occasion"
           }
         }
       }
@@ -224,6 +274,56 @@
         }
       }
     },
+    "Eigene" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Custom"
+          }
+        }
+      }
+    },
+    "Eigene Anlässe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Custom Occasions"
+          }
+        }
+      }
+    },
+    "Eigene Anlässe verwalten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manage Custom Occasions"
+          }
+        }
+      }
+    },
+    "Eigener Anlass" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Custom Occasion"
+          }
+        }
+      }
+    },
+    "Eigener Anlass …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Custom Occasion …"
+          }
+        }
+      }
+    },
     "Einzug" : {
       "localizations" : {
         "en" : {
@@ -250,6 +350,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fields that are filled in on the contact will be overwritten."
+          }
+        }
+      }
+    },
+    "Fertig" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
           }
         }
       }
@@ -410,6 +520,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Today"
+          }
+        }
+      }
+    },
+    "Hinzufügen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add"
           }
         }
       }
@@ -614,6 +734,16 @@
         }
       }
     },
+    "Noch keine eigenen Anlässe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Custom Occasions Yet"
+          }
+        }
+      }
+    },
     "Notizen" : {
       "localizations" : {
         "en" : {
@@ -650,6 +780,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "City"
+          }
+        }
+      }
+    },
+    "Ostern" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Easter"
           }
         }
       }
@@ -804,6 +944,16 @@
         }
       }
     },
+    "Tippe auf einen Anlass, um ihn umzubenennen. Geschenke mit einem gelöschten Anlass haben danach keinen Anlass mehr." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap an occasion to rename it. Gifts with a deleted occasion will no longer have an occasion."
+          }
+        }
+      }
+    },
     "Titel" : {
       "localizations" : {
         "en" : {
@@ -950,6 +1100,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "e.g. favorite color, hobbies, sizes"
+          }
+        }
+      }
+    },
+    "z. B. Schulanfang oder Diwali" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "e.g. First Day of School or Diwali"
           }
         }
       }

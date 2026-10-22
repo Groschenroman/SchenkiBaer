@@ -36,12 +36,10 @@ struct GiftDetailView: View {
                         status.label.tag(status)
                     }
                 }
-                Picker("Anlass", selection: $gift.occasion) {
-                    OccasionOptions()
-                }
+                OccasionPicker(selection: $gift.occasionChoice)
                 // The note is kept when the occasion changes, so show it on its own.
-                if gift.occasion != nil, let note = gift.occasionNote, !note.isEmpty {
-                    LabeledContent(gift.occasion == .other ? "Was" : "Details", value: note)
+                if gift.occasionChoice != nil, let note = gift.occasionNote, !note.isEmpty {
+                    LabeledContent(gift.occasionChoice == .builtIn(.other) ? "Was" : "Details", value: note)
                 }
                 if let price = gift.price {
                     LabeledContent("Preis") {

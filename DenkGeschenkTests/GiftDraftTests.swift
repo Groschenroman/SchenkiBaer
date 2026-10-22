@@ -86,7 +86,7 @@ struct GiftDraftTests {
         #expect(copy.urlString == gift.urlString)
         #expect(copy.price == gift.price)
         #expect(copy.status == gift.status)
-        #expect(copy.occasion == gift.occasion)
+        #expect(copy.occasionChoice == gift.occasionChoice)
         #expect(copy.occasionNote == gift.occasionNote)
         #expect(copy.giftDate == gift.giftDate)
         #expect(GiftDraft(gift: copy, locale: german) == draft)

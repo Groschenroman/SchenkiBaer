@@ -5,7 +5,7 @@ import SwiftData
 enum PreviewData {
     static let container: ModelContainer = {
         let container = try! ModelContainer(
-            for: Gift.self, Person.self,
+            for: Schema(AppSchema.models),
             configurations: ModelConfiguration(isStoredInMemoryOnly: true)
         )
         insertSamples(into: container.mainContext)

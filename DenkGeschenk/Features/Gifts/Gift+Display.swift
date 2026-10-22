@@ -3,10 +3,9 @@ import SwiftUI
 extension Gift {
     /// The occasion with its free-text note, e.g. "Geburtstag · 40." or just "Abschied" for `.other`.
     var occasionText: String? {
-        guard let occasion else { return nil }
-        let title = String(localized: occasion.title)
-        guard let note = occasionNote, !note.isEmpty else { return title }
-        return occasion == .other ? note : "\(title) · \(note)"
+        guard let choice = occasionChoice else { return nil }
+        guard let note = occasionNote, !note.isEmpty else { return choice.title }
+        return choice == .builtIn(.other) ? note : "\(choice.title) · \(note)"
     }
 
     var contributorNames: String? {

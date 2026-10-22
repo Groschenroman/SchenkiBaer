@@ -1,0 +1,109 @@
+import SwiftData
+import SwiftUI
+
+/// A form row for choosing a gift's occasion. Its menu also lets the user add and manage their own occasions.
+struct OccasionPicker: View {
+    @Binding var selection: OccasionChoice?
+    @Environment(\.modelContext) private var modelContext
+    @Query(sort: \CustomOccasion.name) private var customOccasions: [CustomOccasion]
+    @State private var isAdding = false
+    @State private var newName = ""
+    @State private var isManaging = false
+
+    var body: some View {
+        Menu {
+            option(nil, title: String(localized: "Kein Anlass"))
+            Section("Persönlich") {
+                builtInOptions(in: .personal)
+            }
+            Section("Feiertage") {
+                builtInOptions(in: .holiday)
+            }
+            if !customOccasions.isEmpty {
+                Section("Eigene") {
+                    ForEach(customOccasions) { occasion in
+                        option(.custom(occasion), title: occasion.name)
+                    }
+                }
+            }
+            Section {
+                builtInOptions(in: .other)
+            }
+            Section {
+                Button("Eigener Anlass …", systemImage: "plus") {
+                    newName = ""
+                    isAdding = true
+                }
+                if !customOccasions.isEmpty {
+                    Button("Eigene Anlässe verwalten", systemImage: "pencil") {
+                        isManaging = true
+                    }
+                }
+            }
+        } label: {
+            LabeledContent("Anlass") {
+                HStack(spacing: 4) {
+                    Text(selection?.title ?? String(localized: "Kein Anlass"))
+                    Image(systemName: "chevron.up.chevron.down")
+                        .imageScale(.small)
+                }
+                .foregroundStyle(.secondary)
+            }
+        }
+        .tint(.primary)
+        .alert("Eigener Anlass", isPresented: $isAdding) {
+            TextField("Name", text: $newName)
+            Button("Abbrechen", role: .cancel) {}
+            Button("Hinzufügen", action: addOccasion)
+        } message: {
+            Text("z. B. Schulanfang oder Diwali")
+        }
+        .sheet(isPresented: $isManaging) {
+            CustomOccasionsView()
+        }
+        .onChange(of: customOccasions) {
+            // The selected custom occasion was deleted in the manager.
+            if case .custom(let occasion) = selection, !customOccasions.contains(occasion) {
+                selection = nil
+            }
+        }
+    }
+
+    private func builtInOptions(in category: Occasion.Category) -> some View {
+        ForEach(Occasion.allCases.filter { $0.category == category }) { occasion in
+            option(.builtIn(occasion), title: String(localized: occasion.title))
+        }
+    }
+
+    private func option(_ choice: OccasionChoice?, title: String) -> some View {
+        Button {
+            selection = choice
+        } label: {
+            if selection == choice {
+                Label(title, systemImage: "checkmark")
+            } else {
+                Text(title)
+            }
+        }
+    }
+
+    private func addOccasion() {
+        let name = newName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty else { return }
+        if let existing = OccasionChoice.existing(named: name, among: customOccasions) {
+            selection = existing
+            return
+        }
+        let occasion = CustomOccasion(name: name)
+        modelContext.insert(occasion)
+        selection = .custom(occasion)
+    }
+}
+
+#Preview {
+    @Previewable @State var selection: OccasionChoice? = .builtIn(.birthday)
+    Form {
+        OccasionPicker(selection: $selection)
+    }
+    .modelContainer(PreviewData.container)
+}

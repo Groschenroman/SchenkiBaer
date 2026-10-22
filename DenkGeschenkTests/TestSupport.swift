@@ -5,7 +5,7 @@ import SwiftData
 @MainActor
 func makeContext() throws -> ModelContext {
     let container = try ModelContainer(
-        for: Gift.self, Person.self,
+        for: Schema(AppSchema.models),
         configurations: ModelConfiguration(isStoredInMemoryOnly: true)
     )
     return ModelContext(container)

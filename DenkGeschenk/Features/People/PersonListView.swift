@@ -88,5 +88,5 @@ struct PersonListView: View {
 
 #Preview("Leer") {
     PersonListView()
-        .modelContainer(for: [Gift.self, Person.self], inMemory: true)
+        .modelContainer(for: AppSchema.models, inMemory: true)
 }

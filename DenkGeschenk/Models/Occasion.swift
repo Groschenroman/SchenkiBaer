@@ -11,6 +11,7 @@ nonisolated enum Occasion: String, CaseIterable, Identifiable, Codable {
     case barBatMitzvah
     // Holidays
     case christmas
+    case easter
     case hanukkah
     case purim
     case eidAlFitr
@@ -36,6 +37,7 @@ nonisolated enum Occasion: String, CaseIterable, Identifiable, Codable {
         case .housewarming: "Einzug"
         case .barBatMitzvah: "Bar/Bat Mizwa"
         case .christmas: "Weihnachten"
+        case .easter: "Ostern"
         case .hanukkah: "Chanukka"
         case .purim: "Purim"
         case .eidAlFitr: "Zuckerfest"
@@ -48,7 +50,7 @@ nonisolated enum Occasion: String, CaseIterable, Identifiable, Codable {
     var category: Category {
         switch self {
         case .birthday, .wedding, .anniversary, .housewarming, .barBatMitzvah: .personal
-        case .christmas, .hanukkah, .purim, .eidAlFitr, .eidAlAdha, .newroz: .holiday
+        case .christmas, .easter, .hanukkah, .purim, .eidAlFitr, .eidAlAdha, .newroz: .holiday
         case .other: .other
         }
     }
