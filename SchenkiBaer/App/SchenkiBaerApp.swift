@@ -3,6 +3,7 @@ import SwiftUI
 
 @main
 struct SchenkiBaerApp: App {
+    @UIApplicationDelegateAdaptor private var appDelegate: AppDelegate
     @AppStorage(Appearance.storageKey) private var appearance = Appearance.default
 
     let container: ModelContainer = {
@@ -31,8 +32,17 @@ struct SchenkiBaerApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .fontDesign(.rounded)
                 .preferredColorScheme(appearance.colorScheme)
         }
         .modelContainer(container)
+    }
+}
+
+final class AppDelegate: NSObject, UIApplicationDelegate {
+    // UIKit styling has to wait until launch: set in the app's `init`, it stops the asset catalog colors from loading.
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        Typography.useRoundedNavigationTitles()
+        return true
     }
 }
