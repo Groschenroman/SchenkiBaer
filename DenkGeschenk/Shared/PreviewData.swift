@@ -12,6 +12,12 @@ enum PreviewData {
         return container
     }()
 
+    /// The sample gifts, newest first.
+    static var gifts: [Gift] {
+        let descriptor = FetchDescriptor<Gift>(sortBy: [SortDescriptor(\.createdAt, order: .reverse)])
+        return try! container.mainContext.fetch(descriptor)
+    }
+
     static func insertSamples(into context: ModelContext) {
         let calendar = Calendar.current
         func date(_ year: Int, _ month: Int, _ day: Int) -> Date {

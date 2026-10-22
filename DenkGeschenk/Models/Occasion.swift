@@ -1,7 +1,7 @@
 import Foundation
 
 /// The reason for a gift. Raw values are stored in the database, so never rename them.
-enum Occasion: String, CaseIterable, Identifiable, Codable {
+nonisolated enum Occasion: String, CaseIterable, Identifiable, Codable {
     case birthday
     case christmas
     case wedding

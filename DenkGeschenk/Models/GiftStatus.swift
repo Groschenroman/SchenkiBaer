@@ -1,7 +1,7 @@
 import Foundation
 
 /// Where a gift stands. Raw values are stored in the database, so never rename them.
-enum GiftStatus: String, CaseIterable, Identifiable, Codable {
+nonisolated enum GiftStatus: String, CaseIterable, Identifiable, Codable {
     case idea
     case bought
     case ready
