@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="150 40 724 1090" width="724" height="1090"><g transform="translate(512 40) scale(0.62) translate(-512 0)">
     <!-- cheeks narrowing the eyes from below, as in a happy smile -->
-    <ellipse cx="372" cy="474" rx="46" ry="30" fill="#76594A"/>
-    <ellipse cx="652" cy="474" rx="46" ry="30" fill="#76594A"/>
+    <ellipse cx="372" cy="490" rx="60" ry="38" fill="#76594A"/>
+    <ellipse cx="652" cy="490" rx="60" ry="38" fill="#76594A"/>
   </g>
 </svg>

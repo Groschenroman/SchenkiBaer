@@ -1,8 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="150 40 724 1090" width="724" height="1090"><g transform="translate(512 40) scale(0.62) translate(-512 0)">
     <!-- eyes, with their highlights -->
-    <ellipse cx="372" cy="430" rx="29" ry="34" fill="#211A16"/>
-    <ellipse cx="652" cy="430" rx="29" ry="34" fill="#211A16"/>
-    <circle cx="362" cy="417" r="10" fill="#FFFFFF" opacity="0.9"/>
-    <circle cx="642" cy="417" r="10" fill="#FFFFFF" opacity="0.9"/>
+    <ellipse cx="372" cy="428" rx="39" ry="45" fill="#211A16"/>
+    <ellipse cx="652" cy="428" rx="39" ry="45" fill="#211A16"/>
+    <circle cx="358" cy="410" r="14" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="638" cy="410" r="14" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="386" cy="440" r="6" fill="#FFFFFF" opacity="0.6"/>
+    <circle cx="666" cy="440" r="6" fill="#FFFFFF" opacity="0.6"/>
   </g>
 </svg>

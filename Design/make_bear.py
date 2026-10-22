@@ -33,6 +33,27 @@ HONEY = "#E8A93C"
 HONEY_DARK = "#C98A22"
 
 
+def tufts(c, points, size=26):
+    """Fur texture: little tufts of three hairs fanning upwards, in the shade tone. Each point is (x, y, lean),
+    lean tilting the tuft left (negative) or right."""
+    paths = []
+    for x, y, lean in points:
+        for spread in (-0.5, 0, 0.5):
+            bx, by = x + spread * size, y + size * 0.45
+            tx, ty = x + (spread * 1.5 + lean) * size, y - size * 0.55
+            cx, cy = x + (spread * 1.1 + lean * 0.3) * size, y
+            paths.append(f"M{bx:.0f} {by:.0f} Q{cx:.0f} {cy:.0f} {tx:.0f} {ty:.0f}")
+    return f"""
+    <!-- fur texture -->
+    <path d="{' '.join(paths)}" fill="none" stroke="{c['shade']}" stroke-width="{size * 0.32:.0f}" stroke-linecap="round" opacity="0.8"/>"""
+
+
+# Where the head's fur tufts go, in its 1024 box: forehead, temples and cheeks, around the face.
+HEAD_TUFTS = [(512, 190, 0), (410, 225, -0.3), (614, 225, 0.3), (300, 270, -0.4), (724, 270, 0.4), (512, 300, 0),
+              (200, 360, -0.5), (824, 360, 0.5), (190, 500, -0.4), (834, 500, 0.4), (240, 630, -0.3), (784, 630, 0.3),
+              (320, 780, -0.2), (704, 780, 0.2)]
+
+
 def face(c):
     """Eyes, brows, muzzle, nose, mouth and chin tuft, centered on x = 512 in a 1024 box."""
     return "".join(face_parts(c).values())
@@ -48,14 +69,16 @@ def face_parts(c):
     <path d="M708 368 C690 318 628 300 590 330 C626 326 672 340 708 368 Z" fill="{c['shade']}"/>"""
     parts["Eyes"] = f"""
     <!-- eyes, with their highlights -->
-    <ellipse cx="372" cy="430" rx="29" ry="34" fill="{EYE}"/>
-    <ellipse cx="652" cy="430" rx="29" ry="34" fill="{EYE}"/>
-    <circle cx="362" cy="417" r="10" fill="#FFFFFF" opacity="0.9"/>
-    <circle cx="642" cy="417" r="10" fill="#FFFFFF" opacity="0.9"/>"""
+    <ellipse cx="372" cy="428" rx="39" ry="45" fill="{EYE}"/>
+    <ellipse cx="652" cy="428" rx="39" ry="45" fill="{EYE}"/>
+    <circle cx="358" cy="410" r="14" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="638" cy="410" r="14" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="386" cy="440" r="6" fill="#FFFFFF" opacity="0.6"/>
+    <circle cx="666" cy="440" r="6" fill="#FFFFFF" opacity="0.6"/>"""
     parts["Cheeks"] = f"""
     <!-- cheeks narrowing the eyes from below, as in a happy smile -->
-    <ellipse cx="372" cy="474" rx="46" ry="30" fill="{c['fur']}"/>
-    <ellipse cx="652" cy="474" rx="46" ry="30" fill="{c['fur']}"/>"""
+    <ellipse cx="372" cy="490" rx="60" ry="38" fill="{c['fur']}"/>
+    <ellipse cx="652" cy="490" rx="60" ry="38" fill="{c['fur']}"/>"""
     parts["Muzzle"] = f"""
     <!-- muzzle and its shaded underside -->
     <path d="M512 440 C604 440 664 500 684 562 C704 630 684 702 602 728 C562 740 462 740 422 728
@@ -123,6 +146,7 @@ def icon(c):
   <circle cx="912" cy="102" r="130" fill="{c['fur']}"/>
   <ellipse cx="134" cy="126" rx="70" ry="64" fill="{c['deep']}"/>
   <ellipse cx="890" cy="126" rx="70" ry="64" fill="{c['deep']}"/>
+  {tufts(c, HEAD_TUFTS + [(512, 90, 0), (330, 140, -0.2), (694, 140, 0.2), (80, 560, -0.5), (944, 560, 0.5), (110, 700, -0.4), (914, 700, 0.4)], 30)}
   {face(c)}
   {present(362, 846, 300, 220)}
   {paw(c, False)}
@@ -147,7 +171,7 @@ def head(c):
     <path d="M512 90 C760 90 930 200 960 420 C985 600 940 760 860 840 L905 880 L830 878 L852 935 L770 905
              C700 960 600 985 512 985 C424 985 324 960 254 905 L172 935 L194 878 L119 880 L164 840
              C84 760 39 600 64 420 C94 200 264 90 512 90 Z" fill="{c['fur']}"/>
-    <path d="M960 420 C985 600 940 760 860 840 L905 880 L830 878 L852 935 L770 905 C850 800 920 640 948 360 C955 380 958 400 960 420 Z" fill="{c['shade']}"/>"""
+    <path d="M960 420 C985 600 940 760 860 840 L905 880 L830 878 L852 935 L770 905 C850 800 920 640 948 360 C955 380 958 400 960 420 Z" fill="{c['shade']}"/>{tufts(c, HEAD_TUFTS, 34)}"""
 
 
 def bear_parts():
@@ -163,7 +187,7 @@ def bear_parts():
         fill="none" stroke="{CLAW}" stroke-width="12" stroke-linecap="round"/>
   <!-- body -->
   <path d="M512 560 C700 560 822 700 832 870 C842 1000 760 1060 512 1060 C264 1060 182 1000 192 870 C202 700 324 560 512 560 Z" fill="{c['fur']}"/>
-  <path d="M832 870 C842 1000 760 1060 512 1060 C640 1030 760 960 790 700 C818 750 828 810 832 870 Z" fill="{c['shade']}"/>"""
+  <path d="M832 870 C842 1000 760 1060 512 1060 C640 1030 760 960 790 700 C818 750 828 810 832 870 Z" fill="{c['shade']}"/>{tufts(c, [(512, 640, 0), (400, 670, -0.3), (624, 670, 0.3), (290, 720, -0.4), (250, 1000, -0.3), (470, 1035, -0.1), (560, 1035, 0.1)], 24)}"""
     parts["Head"] = f'<g transform="{BEAR_HEAD}">{head(c)}\n  </g>'
     for name, fragment in face_parts(c).items():
         parts[name] = f'<g transform="{BEAR_HEAD}">{fragment}\n  </g>'
