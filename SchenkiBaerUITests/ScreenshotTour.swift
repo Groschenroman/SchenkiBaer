@@ -14,6 +14,13 @@ final class ScreenshotTour: XCTestCase {
             app.launchArguments = ["-uiTesting", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE", "-appearance", appearance]
             app.launch()
 
+            /// Adds a line to taps.txt, for taking frames from a screen recording.
+            func logTap(_ name: String) throws {
+                let tapsFile = URL(filePath: folder).appending(path: "taps.txt")
+                let earlier = (try? String(contentsOf: tapsFile, encoding: .utf8)) ?? ""
+                try (earlier + "\(name) \(Date().timeIntervalSince1970)\n").write(to: tapsFile, atomically: true, encoding: .utf8)
+            }
+
             func shoot(_ name: String, after delay: TimeInterval = 1) throws {
                 Thread.sleep(forTimeInterval: delay)
                 let url = URL(filePath: folder).appending(path: "\(appearance)-\(name).png")
@@ -73,6 +80,11 @@ final class ScreenshotTour: XCTestCase {
             app.launchArguments.append("-noSamples")
             app.launch()
             try shoot("7-no-gifts")
+            // Tap the bear (hidden from accessibility, so by position) to make it giggle.
+            Thread.sleep(forTimeInterval: 2)
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.42)).tap()
+            try logTap("\(appearance) giggle")
+            Thread.sleep(forTimeInterval: 1.5)
             app.buttons["Personen"].tap()
             try shoot("8-no-people")
             app.terminate()

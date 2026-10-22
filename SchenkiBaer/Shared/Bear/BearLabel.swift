@@ -1,13 +1,13 @@
 import SwiftUI
 
-/// The bear holding a present, above a title: the label for screens that have nothing to show yet.
+/// The lively bear holding a present, above a title: the label for screens that have nothing to show yet.
 struct BearLabel: View {
     let title: Text
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         VStack(spacing: 16) {
-            BearFigure()
+            LivelyBear()
                 // Smaller at very large text sizes, so the text and button still fit.
                 .frame(height: dynamicTypeSize.isAccessibilitySize ? 110 : 180)
             title
