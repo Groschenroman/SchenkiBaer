@@ -1,5 +1,6 @@
-"""Draws the SchenkiBär bear as SVG. Prints one of: bear (transparent, the empty screens' "Bear" image),
-icon (the app icon on cream) or icon-dark (on espresso brown).
+"""Draws the SchenkiBär bear as SVG. Prints one of: bear (the whole bear, transparent, the empty screens'
+"Bear" image), icon (the app icon: the bear's face fills the square, ears in the top corners, paws coming up
+from below holding a present) or icon-dark (the same in darker tones).
 
 Regenerate the assets from the repository root:
     python3 Design/make_bear.py bear > SchenkiBaer/Assets.xcassets/Bear.imageset/Bear.svg
@@ -90,23 +91,49 @@ bear = f"""
           fill="none" stroke="{INK}" stroke-opacity="0.35" stroke-width="7" stroke-linecap="round"/>
   </g>"""
 
+
+def face(fur, fur_dark, shimmer_opacity):
+    """The app icon, 1024 x 1024: the whole square is the bear's face."""
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">{defs}
+  <!-- face, with the violet shimmer of the fur -->
+  <rect width="1024" height="1024" fill="{fur}"/>
+  <rect width="1024" height="1024" fill="url(#shimmer)" opacity="{shimmer_opacity}"/>
+  <!-- ears in the top corners -->
+  <circle cx="150" cy="150" r="185" fill="{fur_dark}"/>
+  <circle cx="874" cy="150" r="185" fill="{fur_dark}"/>
+  <circle cx="170" cy="170" r="105" fill="{FUR_LIGHT}"/>
+  <circle cx="854" cy="170" r="105" fill="{FUR_LIGHT}"/>
+  <!-- eyes and cheeks -->
+  <circle cx="352" cy="430" r="44" fill="{INK}"/>
+  <circle cx="672" cy="430" r="44" fill="{INK}"/>
+  <circle cx="337" cy="414" r="15" fill="#FFFFFF"/>
+  <circle cx="657" cy="414" r="15" fill="#FFFFFF"/>
+  <ellipse cx="262" cy="575" rx="62" ry="36" fill="{CHEEK}" opacity="0.5"/>
+  <ellipse cx="762" cy="575" rx="62" ry="36" fill="{CHEEK}" opacity="0.5"/>
+  <!-- muzzle, nose, mouth -->
+  <ellipse cx="512" cy="580" rx="185" ry="135" fill="{FUR_LIGHT}"/>
+  <ellipse cx="512" cy="515" rx="68" ry="46" fill="{INK}"/>
+  <ellipse cx="490" cy="500" rx="20" ry="11" fill="#FFFFFF" opacity="0.55"/>
+  <path d="M512 560 V600 M512 600 q-40 42 -86 12 M512 600 q40 42 86 12"
+        fill="none" stroke="{INK}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- present, coming up from below -->
+  <rect x="362" y="822" width="300" height="240" rx="24" fill="url(#box)"/>
+  <rect x="340" y="782" width="344" height="74" rx="18" fill="{VIOLET_LIGHT}"/>
+  <rect x="340" y="842" width="344" height="14" fill="#000000" opacity="0.12"/>
+  <rect x="490" y="782" width="44" height="260" fill="{HONEY}"/>
+  <path d="M512 784 C452 690 360 708 394 780 C414 816 470 804 512 784 Z" fill="{HONEY}" stroke="{HONEY_DARK}" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M512 784 C572 690 664 708 630 780 C610 816 554 804 512 784 Z" fill="{HONEY}" stroke="{HONEY_DARK}" stroke-width="10" stroke-linejoin="round"/>
+  <ellipse cx="512" cy="784" rx="30" ry="25" fill="{HONEY_DARK}"/>
+  <!-- paws in the bottom corners, reaching up from below the edge to hold the present -->
+  <ellipse cx="250" cy="985" rx="150" ry="165" fill="{fur_dark}"/>
+  <ellipse cx="774" cy="985" rx="150" ry="165" fill="{fur_dark}"/>
+  <path d="M300 866 v28 M340 888 v28 M372 924 v24 M724 866 v28 M684 888 v28 M652 924 v24"
+        fill="none" stroke="{INK}" stroke-opacity="0.35" stroke-width="12" stroke-linecap="round"/>
+</svg>'''
+
 if out == "bear":
     print(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="220 120 584 940" width="584" height="940">{defs}{bear}\n</svg>')
+elif out == "icon":
+    print(face(FUR, FUR_DARK, 1))
 elif out == "icon-dark":
-    # The dark-mode icon: the same bear on espresso brown.
-    print(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">{defs}
-  <linearGradient id="darkBackground" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#2E231D"/>
-    <stop offset="1" stop-color="#15100D"/>
-  </linearGradient>
-  <rect width="1024" height="1024" fill="url(#darkBackground)"/>
-  <g transform="translate(512 548) scale(0.93) translate(-512 -590)">{bear}
-  </g>
-</svg>''')
-else:
-    # The icon: the bear on warm cream, scaled to sit inside the rounded icon's safe area.
-    print(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">{defs}
-  <rect width="1024" height="1024" fill="url(#iconBackground)"/>
-  <g transform="translate(512 548) scale(0.93) translate(-512 -590)">{bear}
-  </g>
-</svg>''')
+    print(face("#6A4430", "#4E2F1F", 0.6))
