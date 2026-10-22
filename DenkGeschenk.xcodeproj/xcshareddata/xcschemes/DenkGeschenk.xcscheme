@@ -38,6 +38,16 @@
                ReferencedContainer = "container:DenkGeschenk.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "D6000000000000000000B003"
+               BuildableName = "DenkGeschenkUITests.xctest"
+               BlueprintName = "DenkGeschenkUITests"
+               ReferencedContainer = "container:DenkGeschenk.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction

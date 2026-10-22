@@ -21,5 +21,7 @@ struct PersonAvatar: View {
         }
         .frame(width: size, height: size)
         .clipShape(Circle())
+        // Decorative: the name is always shown next to it, and initials read out as single letters.
+        .accessibilityHidden(true)
     }
 }

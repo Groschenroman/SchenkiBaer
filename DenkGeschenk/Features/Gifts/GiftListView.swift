@@ -10,6 +10,7 @@ struct GiftListView: View {
     @State private var giftToDelete: Gift?
     /// The gift whose status buttons are showing, if any.
     @State private var revealedGift: Gift?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var filteredGifts: [Gift] {
         gifts.filter { $0.matches(status: statusFilter, searchText: searchText) }
@@ -22,8 +23,12 @@ struct GiftListView: View {
                     row(for: gift)
                 }
             }
-            // Any tap in the list or any scrolling puts a revealed row back.
-            .simultaneousGesture(TapGesture().onEnded { hideStatusButtons() })
+            // Any tap in the list or any scrolling puts a revealed row back. The tap gesture is only
+            // active while a row is revealed: otherwise it would swallow the taps that open a gift.
+            .simultaneousGesture(
+                TapGesture().onEnded { hideStatusButtons() },
+                including: revealedGift == nil ? .subviews : .all
+            )
             .onScrollPhaseChange { _, phase in
                 if phase != .idle {
                     hideStatusButtons()
@@ -76,7 +81,7 @@ struct GiftListView: View {
                         revealedGift = nil
                     }
                 }
-                .transition(.move(edge: .leading).combined(with: .opacity))
+                .transition(reduceMotion ? .opacity : .move(edge: .leading).combined(with: .opacity))
             }
             NavigationLink(value: gift) {
                 GiftRow(gift: gift, isCompact: isRevealed)
@@ -90,12 +95,11 @@ struct GiftListView: View {
                 }
             }
         }
-        .simultaneousGesture(
-            DragGesture(minimumDistance: 20).onEnded { value in
-                switch StatusSwipe.action(for: value.translation, isRevealed: isRevealed) {
+        .gesture(
+            StatusSwipeGesture(isRevealed: isRevealed) { action in
+                switch action {
                 case .reveal: withAnimation(.snappy) { revealedGift = gift }
                 case .hide: hideStatusButtons()
-                case nil: break
                 }
             }
         )
@@ -108,8 +112,15 @@ struct GiftListView: View {
                 .tint(.red)
             }
         }
-        .accessibilityAction(named: Text("Status ändern")) {
-            withAnimation(.snappy) { revealedGift = gift }
+        // VoiceOver can't do the custom swipe, so it offers each other status as an action.
+        .accessibilityActions {
+            ForEach(GiftStatus.allCases.filter { $0 != gift.status }) { status in
+                Button {
+                    gift.status = status
+                } label: {
+                    Text("Status: \(Text(status.title))")
+                }
+            }
         }
     }
 
@@ -136,6 +147,7 @@ struct GiftListView: View {
                     : "line.3.horizontal.decrease.circle.fill"
             )
         }
+        .accessibilityValue(statusFilter.map { Text($0.title) } ?? Text("Alle"))
     }
 
     @ViewBuilder
@@ -150,6 +162,8 @@ struct GiftListView: View {
                     isAddingGift = true
                 }
                 .buttonStyle(.borderedProminent)
+                // White text would be too faint on the light dark-mode accent color.
+                .foregroundStyle(Color(.systemBackground))
             }
         } else if filteredGifts.isEmpty, !searchText.isEmpty {
             ContentUnavailableView.search(text: searchText)

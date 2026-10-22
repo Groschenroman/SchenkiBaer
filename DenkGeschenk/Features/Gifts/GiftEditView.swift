@@ -73,8 +73,10 @@ struct GiftEditView: View {
                             TextField("Preis", text: $draft.priceText, prompt: Text("0,00"))
                                 .keyboardType(.decimalPad)
                                 .multilineTextAlignment(.trailing)
+                                .accessibilityLabel(Text("Preis in Euro"))
                             Text("€")
                                 .foregroundStyle(.secondary)
+                                .accessibilityHidden(true)
                         }
                     }
                     TextField("Website", text: $draft.urlString, prompt: Text("z. B. www.shop.de/produkt"))

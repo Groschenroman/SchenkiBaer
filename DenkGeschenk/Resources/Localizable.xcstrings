@@ -435,6 +435,16 @@
         }
       }
     },
+    "Foto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo"
+          }
+        }
+      }
+    },
     "Foto aufnehmen" : {
       "localizations" : {
         "en" : {
@@ -481,6 +491,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Birthday"
+          }
+        }
+      }
+    },
+    "Geburtstag: %@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Birthday: %1$@, %2$@"
           }
         }
       }
@@ -745,6 +765,26 @@
         }
       }
     },
+    "Nach oben verschieben" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move Up"
+          }
+        }
+      }
+    },
+    "Nach unten verschieben" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move Down"
+          }
+        }
+      }
+    },
     "Name" : {
       "localizations" : {
         "en" : {
@@ -945,6 +985,16 @@
         }
       }
     },
+    "Preis in Euro" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Price in Euros"
+          }
+        }
+      }
+    },
     "Prüfung" : {
       "localizations" : {
         "en" : {
@@ -1045,12 +1095,12 @@
         }
       }
     },
-    "Status ändern" : {
+    "Status: %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Change Status"
+            "value" : "Status: %@"
           }
         }
       }

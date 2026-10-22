@@ -86,6 +86,8 @@ struct PersonListView: View {
                     isAddingPerson = true
                 }
                 .buttonStyle(.borderedProminent)
+                // White text would be too faint on the light dark-mode accent color.
+                .foregroundStyle(Color(.systemBackground))
             }
         } else if visiblePeople.isEmpty {
             ContentUnavailableView.search(text: searchText)

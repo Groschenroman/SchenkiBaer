@@ -11,6 +11,7 @@ struct PersonEditView: View {
     @State private var draft: PersonDraft
     @State private var isPickingContact = false
     @FocusState private var isNameFocused: Bool
+    @ScaledMetric private var postalCodeWidth: CGFloat = 80
     private let originalDraft: PersonDraft
 
     /// `onSave` receives the saved person, e.g. to select a newly added person in a picker.
@@ -61,7 +62,7 @@ struct PersonEditView: View {
                         TextField("PLZ", text: $draft.postalCode)
                             .textContentType(.postalCode)
                             .keyboardType(.numbersAndPunctuation)
-                            .frame(maxWidth: 80)
+                            .frame(maxWidth: postalCodeWidth)
                         TextField("Ort", text: $draft.city)
                             .textContentType(.addressCity)
                     }

@@ -21,16 +21,20 @@ struct PersonDetailView: View {
 
     private var content: some View {
         List {
+            // Avatar and name in separate rows: a list row is one element for assistive technologies,
+            // and the name should stand on its own rather than together with the decorative avatar.
             Section {
-                VStack(spacing: 8) {
-                    PersonAvatar(person: person, size: 96)
-                    Text(person.name)
-                        .font(.title2.bold())
-                        .multilineTextAlignment(.center)
-                }
-                .frame(maxWidth: .infinity)
+                PersonAvatar(person: person, size: 96)
+                    .frame(maxWidth: .infinity)
+                Text(person.name)
+                    .font(.title2.bold())
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
+                    .accessibilityAddTraits(.isHeader)
+                    .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 8, trailing: 16))
             }
             .listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
 
             if let birthday = person.birthdayText {
                 Section("Geburtstag") {

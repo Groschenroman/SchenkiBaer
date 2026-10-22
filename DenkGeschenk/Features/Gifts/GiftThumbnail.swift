@@ -21,5 +21,7 @@ struct GiftThumbnail: View {
         }
         .frame(width: size, height: size)
         .clipShape(RoundedRectangle(cornerRadius: 8))
+        // Decorative: the row next to it already reads out the title and status.
+        .accessibilityHidden(true)
     }
 }

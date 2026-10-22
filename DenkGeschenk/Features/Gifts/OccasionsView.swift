@@ -37,7 +37,8 @@ struct OccasionsView: View {
                 builtInSection("Feiertage", category: .holiday)
 
                 Section {
-                    ForEach(sortedCustomOccasions) { occasion in
+                    let occasions = sortedCustomOccasions
+                    ForEach(Array(occasions.enumerated()), id: \.element.id) { index, occasion in
                         Button {
                             newName = occasion.name
                             renaming = occasion
@@ -50,6 +51,9 @@ struct OccasionsView: View {
                             .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
+                        .accessibilityActions {
+                            moveActions(at: index, count: occasions.count, move: moveCustomOccasions)
+                        }
                     }
                     .onMove(perform: moveCustomOccasions)
                     .onDelete(perform: deleteCustomOccasions)
@@ -105,19 +109,45 @@ struct OccasionsView: View {
 
     private func builtInSection(_ title: LocalizedStringKey, category: Occasion.Category) -> some View {
         Section(title) {
-            ForEach(OccasionOrder.builtIn(in: category, savedOrder: builtInOrder)) { occasion in
+            let occasions = OccasionOrder.builtIn(in: category, savedOrder: builtInOrder)
+            ForEach(Array(occasions.enumerated()), id: \.element.id) { index, occasion in
                 LabeledContent {
                     giftCount(giftCounts[occasion] ?? 0)
                 } label: {
                     Text(occasion.title)
                 }
+                .accessibilityActions {
+                    moveActions(at: index, count: occasions.count) { source, destination in
+                        moveBuiltIn(in: category, from: source, to: destination)
+                    }
+                }
             }
             .onMove { source, destination in
-                var occasions = OccasionOrder.builtIn(in: category, savedOrder: builtInOrder)
-                occasions.move(fromOffsets: source, toOffset: destination)
-                builtInOrderText = OccasionOrder.encode(OccasionOrder.savedOrder(afterMoving: occasions, in: builtInOrder))
+                moveBuiltIn(in: category, from: source, to: destination)
             }
         }
+    }
+
+    /// Dragging is hard with VoiceOver, so each row also offers moving up or down by one.
+    @ViewBuilder
+    private func moveActions(at index: Int, count: Int, move: @escaping (IndexSet, Int) -> Void) -> some View {
+        if index > 0 {
+            Button("Nach oben verschieben") {
+                move([index], index - 1)
+            }
+        }
+        if index < count - 1 {
+            Button("Nach unten verschieben") {
+                // `move(fromOffsets:toOffset:)` counts the destination before removing the item.
+                move([index], index + 2)
+            }
+        }
+    }
+
+    private func moveBuiltIn(in category: Occasion.Category, from source: IndexSet, to destination: Int) {
+        var occasions = OccasionOrder.builtIn(in: category, savedOrder: builtInOrder)
+        occasions.move(fromOffsets: source, toOffset: destination)
+        builtInOrderText = OccasionOrder.encode(OccasionOrder.savedOrder(afterMoving: occasions, in: builtInOrder))
     }
 
     private func giftCount(_ count: Int) -> some View {

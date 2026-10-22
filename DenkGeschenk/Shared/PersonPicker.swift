@@ -31,6 +31,7 @@ struct PersonPicker: View {
                     }
                 }
                 .buttonStyle(.plain)
+                .accessibilityAddTraits(selection.isEmpty ? .isSelected : [])
             }
             ForEach(visiblePeople) { person in
                 Button {
@@ -45,6 +46,7 @@ struct PersonPicker: View {
                     }
                 }
                 .buttonStyle(.plain)
+                .accessibilityAddTraits(selection.contains(person) ? .isSelected : [])
             }
         }
         .navigationTitle(title)
@@ -78,6 +80,8 @@ struct PersonPicker: View {
                 Image(systemName: "checkmark")
                     .foregroundStyle(.tint)
                     .fontWeight(.semibold)
+                    // VoiceOver hears "selected" from the button's trait instead.
+                    .accessibilityHidden(true)
             }
         }
         // The plain button style only reacts to taps on content, so make the whole row tappable.

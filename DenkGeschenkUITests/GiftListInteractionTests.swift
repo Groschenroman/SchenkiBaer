@@ -1,0 +1,75 @@
+import XCTest
+
+/// Checks the swipe gestures in the gift list on the real app with sample data.
+final class GiftListInteractionTests: XCTestCase {
+    override func setUpWithError() throws {
+        continueAfterFailure = false
+    }
+
+    @MainActor
+    private func launch() -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uiTesting", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+        app.launch()
+        return app
+    }
+
+    /// The sample gift "Kochbuch „Levante“" starts as "Idee".
+    @MainActor
+    private func cookbook(in app: XCUIApplication) -> XCUIElement {
+        app.cells.containing(.staticText, identifier: "Kochbuch „Levante“").firstMatch
+    }
+
+    @MainActor
+    func testSwipingRightShowsTheOtherStatusesAndAppliesOne() throws {
+        let app = launch()
+        let cell = cookbook(in: app)
+        XCTAssertTrue(cell.waitForExistence(timeout: 5))
+
+        cell.swipeRight()
+        let ordered = app.buttons["Bestellt"]
+        XCTAssertTrue(ordered.waitForExistence(timeout: 2))
+        XCTAssertTrue(app.buttons["In Arbeit"].exists)
+        XCTAssertTrue(app.buttons["Bereit"].exists)
+        XCTAssertTrue(app.buttons["Verschenkt"].exists)
+        XCTAssertFalse(app.buttons["Idee"].exists, "The current status has no button")
+        // The squeezed gift title is shortened on purpose; VoiceOver reads it in full.
+        try AccessibilityAuditTests.audit(app)
+
+        ordered.tap()
+        XCTAssertTrue(cookbook(in: app).staticTexts["Bestellt"].waitForExistence(timeout: 2))
+        XCTAssertFalse(app.buttons["In Arbeit"].exists, "The buttons go away after choosing")
+    }
+
+    @MainActor
+    func testTappingElsewhereHidesTheStatusButtons() {
+        let app = launch()
+        let cell = cookbook(in: app)
+        XCTAssertTrue(cell.waitForExistence(timeout: 5))
+
+        cell.swipeRight()
+        XCTAssertTrue(app.buttons["Bestellt"].waitForExistence(timeout: 2))
+
+        // Tap the squeezed gift itself: the row goes back without opening the gift.
+        cell.staticTexts["Idee"].tap()
+        XCTAssertFalse(app.buttons["Bestellt"].waitForExistence(timeout: 1))
+        XCTAssertFalse(app.buttons["Bearbeiten"].exists)
+    }
+
+    @MainActor
+    func testSwipingLeftAsksBeforeDeleting() {
+        let app = launch()
+        let cell = cookbook(in: app)
+        XCTAssertTrue(cell.waitForExistence(timeout: 5))
+        let count = app.cells.count
+
+        cell.swipeLeft()
+        app.buttons["Löschen"].firstMatch.tap()
+        let confirm = app.buttons.matching(identifier: "Löschen").element(boundBy: 0)
+        XCTAssertTrue(app.staticTexts["„Kochbuch „Levante““ löschen?"].waitForExistence(timeout: 2))
+        XCTAssertEqual(app.cells.count, count, "Nothing is deleted before confirming")
+
+        confirm.tap()
+        XCTAssertFalse(cookbook(in: app).waitForExistence(timeout: 1))
+    }
+}

@@ -15,6 +15,7 @@ struct PhotoField: View {
                 .scaledToFit()
                 .frame(maxWidth: .infinity, maxHeight: 240)
                 .clipShape(RoundedRectangle(cornerRadius: 12))
+                .accessibilityLabel(Text("Foto"))
         }
 
         // The picker's label closure isn't main-actor isolated, so read the state outside it.

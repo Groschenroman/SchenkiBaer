@@ -16,6 +16,7 @@ struct PersonRow: View {
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
+                        .accessibilityLabel(Text("Geburtstag: \(birthday), \(next)"))
                 }
             }
         }

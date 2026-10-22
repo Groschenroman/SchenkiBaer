@@ -25,6 +25,7 @@ struct GiftDetailView: View {
                         .resizable()
                         .scaledToFit()
                         .clipShape(RoundedRectangle(cornerRadius: 12))
+                        .accessibilityLabel(Text("Foto"))
                 }
                 .listRowInsets(EdgeInsets())
                 .listRowBackground(Color.clear)

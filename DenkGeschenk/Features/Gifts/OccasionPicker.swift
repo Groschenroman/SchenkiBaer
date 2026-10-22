@@ -45,6 +45,7 @@ struct OccasionPicker: View {
                     Text(selection?.title ?? String(localized: "Kein Anlass"))
                     Image(systemName: "chevron.up.chevron.down")
                         .imageScale(.small)
+                        .accessibilityHidden(true)
                 }
                 .foregroundStyle(.secondary)
             }
@@ -84,6 +85,7 @@ struct OccasionPicker: View {
                 Text(title)
             }
         }
+        .accessibilityAddTraits(selection == choice ? .isSelected : [])
     }
 
     private func addOccasion() {
