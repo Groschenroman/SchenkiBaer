@@ -82,6 +82,7 @@ struct GiftDetailView: View {
                 }
             }
         }
+        .warmListBackground()
         .navigationTitle(gift.title)
         .toolbar {
             Button("Bearbeiten") {

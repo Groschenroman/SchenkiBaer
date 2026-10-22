@@ -49,6 +49,7 @@ struct PersonPicker: View {
                 .accessibilityAddTraits(selection.contains(person) ? .isSelected : [])
             }
         }
+        .warmListBackground()
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $searchText, prompt: "Personen durchsuchen")

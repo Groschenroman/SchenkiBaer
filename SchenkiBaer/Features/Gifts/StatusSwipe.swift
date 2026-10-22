@@ -76,7 +76,7 @@ struct StatusSwipeButtons: View {
                 } label: {
                     Image(systemName: status.systemImage)
                         .font(.system(size: 16, weight: .semibold))
-                        // Black on the light dark-mode blue, white on the darker light-mode blue: both readable.
+                        // Black on the light dark-mode violet, white on the darker light-mode violet: both readable.
                         .foregroundStyle(Color(.systemBackground))
                         .frame(width: 44, height: 44)
                         .background(.tint, in: Circle())

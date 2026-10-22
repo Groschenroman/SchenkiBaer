@@ -32,6 +32,7 @@ struct SettingsView: View {
                     }
                 }
             }
+            .warmListBackground()
             .navigationTitle("Einstellungen")
             .sheet(isPresented: $isManagingOccasions) {
                 OccasionsView()

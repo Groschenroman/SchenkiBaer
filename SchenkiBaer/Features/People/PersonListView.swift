@@ -29,6 +29,7 @@ struct PersonListView: View {
                     }
                 }
             }
+            .warmListBackground()
             .navigationTitle("Personen")
             .navigationDestination(for: Person.self) { person in
                 PersonDetailView(person: person)

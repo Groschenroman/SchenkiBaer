@@ -24,6 +24,7 @@ struct AssignGiftView: View {
                 }
                 .buttonStyle(.plain)
             }
+            .warmListBackground()
             .navigationTitle("Geschenk zuordnen")
             .navigationBarTitleDisplayMode(.inline)
             .searchable(text: $searchText, prompt: "Geschenke durchsuchen")

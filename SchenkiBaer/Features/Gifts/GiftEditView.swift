@@ -96,6 +96,7 @@ struct GiftEditView: View {
                         .lineLimit(3...)
                 }
             }
+            .warmListBackground()
             .navigationTitle(gift == nil ? "Neues Geschenk" : "Bearbeiten")
             .navigationBarTitleDisplayMode(.inline)
             .interactiveDismissDisabled(draft != originalDraft)

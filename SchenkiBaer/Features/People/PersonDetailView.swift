@@ -74,6 +74,7 @@ struct PersonDetailView: View {
                 }
             }
         }
+        .warmListBackground()
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             Button("Bearbeiten") {

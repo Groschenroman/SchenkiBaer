@@ -36,6 +36,7 @@ struct GiftListView: View {
             }
             .onChange(of: searchText) { hideStatusButtons() }
             .onChange(of: statusFilter) { hideStatusButtons() }
+            .warmListBackground()
             .navigationTitle("Geschenke")
             .navigationDestination(for: Gift.self) { gift in
                 GiftDetailView(gift: gift)

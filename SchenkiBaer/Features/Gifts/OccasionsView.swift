@@ -75,6 +75,7 @@ struct OccasionsView: View {
             }
             // Always sortable, so the drag handles are visible without an extra tap.
             .environment(\.editMode, .constant(.active))
+            .warmListBackground()
             .navigationTitle("Anlässe")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

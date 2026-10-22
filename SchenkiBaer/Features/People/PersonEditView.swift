@@ -75,6 +75,7 @@ struct PersonEditView: View {
                         .lineLimit(3...)
                 }
             }
+            .warmListBackground()
             .navigationTitle(person == nil ? "Neue Person" : "Bearbeiten")
             .navigationBarTitleDisplayMode(.inline)
             .interactiveDismissDisabled(draft != originalDraft)
