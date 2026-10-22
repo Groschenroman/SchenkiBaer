@@ -1,4 +1,4 @@
-"""Draws the SchenkiBär bear as SVG, in a flat style: organic shapes, flat light and shade planes, no outlines.
+"""Draws the SchenkiBär bear as SVG, in a flat style: organic shapes, flat shade planes, no outlines.
 Prints one of: bear (the whole bear holding a present, transparent, the empty screens' "Bear" image),
 icon (the app icon: the bear's face fills the square, ears in the top corners, paws coming up from below
 holding a present) or icon-dark (the same in darker tones).
@@ -15,9 +15,9 @@ import sys
 
 out = sys.argv[1]
 
-# Grizzly fur: a mid tone, a lit plane with a hint of violet (the fur's shimmer), shade and deep shade.
-LIGHT = dict(fur="#76594A", shine="#8B6E6E", shade="#5F4639", deep="#45322A")
-DARK = dict(fur="#5E4639", shine="#715759", shade="#4A362C", deep="#35251E")
+# Grizzly fur: a mid tone, shade and deep shade.
+LIGHT = dict(fur="#76594A", shade="#5F4639", deep="#45322A")
+DARK = dict(fur="#5E4639", shade="#4A362C", deep="#35251E")
 
 MUZZLE = "#DDB58C"
 MUZZLE_SHADE = "#C4976E"
@@ -87,7 +87,7 @@ def paw(c, mirrored):
     outline = "M50 1060 C40 940 110 840 220 815 C310 796 392 830 408 892 C420 940 410 1000 396 1060 Z"
     shape = f"""
       <path d="{outline}" transform="translate(10 -16)" fill="{c['deep']}" opacity="0.55"/>
-      <path d="{outline}" fill="{c['shine']}"/>
+      <path d="{outline}" fill="{c['fur']}"/>
       <path d="M50 1060 C40 940 110 840 220 815 C170 870 140 960 150 1060 Z" fill="{c['shade']}"/>
       <path d="M250 846 C282 858 300 882 304 908 M302 866 C330 882 344 906 346 932 M342 904 C362 920 370 944 368 968"
             fill="none" stroke="{CLAW}" stroke-width="13" stroke-linecap="round"/>"""
@@ -98,15 +98,14 @@ def icon(c):
     """The app icon, 1024 x 1024: the whole square is the bear's face."""
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
   <rect width="1024" height="1024" fill="{c['fur']}"/>
-  <!-- the lit plane of the forehead and the shaded lower cheeks -->
-  <path d="M0 330 C140 250 300 170 470 110 C580 70 680 30 780 0 H0 Z" fill="{c['shine']}"/>
+  <!-- the shaded lower cheeks -->
   <path d="M1024 470 C930 560 880 690 770 790 L1024 820 Z" fill="{c['shade']}"/>
   <path d="M0 640 C80 700 150 760 200 810 L0 830 Z" fill="{c['shade']}"/>
   <!-- ears in the top corners, each casting a shadow on the head -->
   <circle cx="168" cy="158" r="178" fill="{c['deep']}" opacity="0.55"/>
   <circle cx="856" cy="158" r="178" fill="{c['deep']}" opacity="0.55"/>
   <circle cx="140" cy="128" r="178" fill="{c['fur']}"/>
-  <circle cx="884" cy="128" r="178" fill="{c['shade']}"/>
+  <circle cx="884" cy="128" r="178" fill="{c['fur']}"/>
   <ellipse cx="170" cy="160" rx="96" ry="88" fill="{c['deep']}"/>
   <ellipse cx="854" cy="160" rx="96" ry="88" fill="{c['deep']}"/>
   {face(c)}
@@ -122,14 +121,13 @@ def bear():
     head = f"""
     <!-- ears behind the head -->
     <circle cx="220" cy="180" r="140" fill="{c['fur']}"/>
-    <circle cx="804" cy="180" r="140" fill="{c['shade']}"/>
+    <circle cx="804" cy="180" r="140" fill="{c['fur']}"/>
     <ellipse cx="240" cy="200" rx="78" ry="72" fill="{c['deep']}"/>
     <ellipse cx="784" cy="200" rx="78" ry="72" fill="{c['deep']}"/>
     <!-- head with fur tufts at the cheeks -->
     <path d="M512 90 C760 90 930 200 960 420 C985 600 940 760 860 840 L905 880 L830 878 L852 935 L770 905
              C700 960 600 985 512 985 C424 985 324 960 254 905 L172 935 L194 878 L119 880 L164 840
              C84 760 39 600 64 420 C94 200 264 90 512 90 Z" fill="{c['fur']}"/>
-    <path d="M64 420 C94 200 264 90 512 90 C580 90 640 98 690 112 C500 140 330 230 220 340 C160 400 110 440 66 490 C62 466 62 442 64 420 Z" fill="{c['shine']}"/>
     <path d="M960 420 C985 600 940 760 860 840 L905 880 L830 878 L852 935 L770 905 C850 800 920 640 948 360 C955 380 958 400 960 420 Z" fill="{c['shade']}"/>
     {face(c)}"""
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 40 724 1090" width="724" height="1090">
@@ -140,12 +138,13 @@ def bear():
         fill="none" stroke="{CLAW}" stroke-width="12" stroke-linecap="round"/>
   <!-- body -->
   <path d="M512 560 C700 560 822 700 832 870 C842 1000 760 1060 512 1060 C264 1060 182 1000 192 870 C202 700 324 560 512 560 Z" fill="{c['fur']}"/>
-  <path d="M192 870 C202 700 324 560 512 560 C430 620 330 720 300 1040 C220 1010 186 950 192 870 Z" fill="{c['shine']}"/>
   <path d="M832 870 C842 1000 760 1060 512 1060 C640 1030 760 960 790 700 C818 750 828 810 832 870 Z" fill="{c['shade']}"/>
   {present(372, 790, 280, 210)}
   <!-- paws gripping the present's sides -->
+  <path d="M250 880 C240 820 280 770 340 770 C392 770 420 810 418 860 C416 910 390 950 340 955 C290 958 258 930 250 880 Z" transform="translate(0 14)" fill="{c['deep']}" opacity="0.55"/>
+  <path d="M774 880 C784 820 744 770 684 770 C632 770 604 810 606 860 C608 910 634 950 684 955 C734 958 766 930 774 880 Z" transform="translate(0 14)" fill="{c['deep']}" opacity="0.55"/>
   <path d="M250 880 C240 820 280 770 340 770 C392 770 420 810 418 860 C416 910 390 950 340 955 C290 958 258 930 250 880 Z" fill="{c['fur']}"/>
-  <path d="M774 880 C784 820 744 770 684 770 C632 770 604 810 606 860 C608 910 634 950 684 955 C734 958 766 930 774 880 Z" fill="{c['shade']}"/>
+  <path d="M774 880 C784 820 744 770 684 770 C632 770 604 810 606 860 C608 910 634 950 684 955 C734 958 766 930 774 880 Z" fill="{c['fur']}"/>
   <path d="M376 800 C400 812 412 832 414 852 M384 846 C404 858 414 878 412 898 M376 890 C394 902 400 922 396 940
            M648 800 C624 812 612 832 610 852 M640 846 C620 858 610 878 612 898 M648 890 C630 902 624 922 628 940"
         fill="none" stroke="{CLAW}" stroke-width="11" stroke-linecap="round"/>
