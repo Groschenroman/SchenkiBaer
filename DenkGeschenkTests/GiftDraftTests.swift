@@ -74,7 +74,7 @@ struct GiftDraftTests {
         gift.urlString = "www.example.com"
         gift.price = Decimal(string: "19.99")
         gift.occasion = .other
-        gift.occasionNote = "Einweihungsfeier"
+        gift.occasionNote = "Abschied"
         gift.giftDate = date(2026, 5, 1)
 
         let draft = GiftDraft(gift: gift, locale: german)

@@ -32,13 +32,10 @@ struct GiftEditView: View {
                         }
                     }
                     Picker("Anlass", selection: $draft.occasion.animation()) {
-                        Text("Kein Anlass").tag(Occasion?.none)
-                        ForEach(Occasion.allCases) { occasion in
-                            Text(occasion.title).tag(Optional(occasion))
-                        }
+                        OccasionOptions()
                     }
                     if draft.occasion == .other {
-                        TextField("Anlass", text: $draft.occasionNote, prompt: Text("z. B. Einweihungsfeier"))
+                        TextField("Anlass", text: $draft.occasionNote, prompt: Text("z. B. Abschied"))
                     } else if draft.occasion != nil {
                         TextField("Details zum Anlass", text: $draft.occasionNote, prompt: Text("Details (optional)"))
                     }

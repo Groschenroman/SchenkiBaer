@@ -27,7 +27,10 @@ struct LocalizationTests {
     @Test func occasionTitles() {
         #expect(
             Occasion.allCases.map { string($0.title, locale: english) }
-                == ["Birthday", "Christmas", "Wedding", "Anniversary", "Other"]
+                == [
+                    "Birthday", "Wedding", "Anniversary", "Housewarming", "Bar/Bat Mitzvah",
+                    "Christmas", "Hanukkah", "Purim", "Eid al-Fitr", "Eid al-Adha", "Newroz", "Other",
+                ]
         )
     }
 

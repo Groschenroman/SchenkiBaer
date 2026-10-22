@@ -37,10 +37,7 @@ struct GiftDetailView: View {
                     }
                 }
                 Picker("Anlass", selection: $gift.occasion) {
-                    Text("Kein Anlass").tag(Occasion?.none)
-                    ForEach(Occasion.allCases) { occasion in
-                        Text(occasion.title).tag(Optional(occasion))
-                    }
+                    OccasionOptions()
                 }
                 // The note is kept when the occasion changes, so show it on its own.
                 if gift.occasion != nil, let note = gift.occasionNote, !note.isEmpty {

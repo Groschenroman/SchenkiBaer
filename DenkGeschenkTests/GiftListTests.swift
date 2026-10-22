@@ -27,12 +27,12 @@ struct GiftListTests {
         let gift = Gift(title: "Schal", recipient: anna)
         gift.notes = "Lieblingsfarbe Grün"
         gift.occasion = .other
-        gift.occasionNote = "Einweihungsfeier"
+        gift.occasionNote = "Abschied"
         context.insert(gift)
 
         #expect(gift.matches(status: nil, searchText: "anna"))
         #expect(gift.matches(status: nil, searchText: "grün"))
-        #expect(gift.matches(status: nil, searchText: "einweihung"))
+        #expect(gift.matches(status: nil, searchText: "abschied"))
         #expect(!gift.matches(status: .given, searchText: "anna"))
     }
 
@@ -48,8 +48,8 @@ struct GiftListTests {
         #expect(gift.occasionText == "\(birthday) · 40.")
 
         gift.occasion = .other
-        gift.occasionNote = "Einweihungsfeier"
-        #expect(gift.occasionText == "Einweihungsfeier")
+        gift.occasionNote = "Abschied"
+        #expect(gift.occasionText == "Abschied")
     }
 
     @Test func assignableGiftsExcludeThePersonsOwnAndListUnassignedFirst() throws {

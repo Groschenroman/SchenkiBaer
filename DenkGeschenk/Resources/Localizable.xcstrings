@@ -84,6 +84,16 @@
         }
       }
     },
+    "Bar/Bat Mizwa" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bar/Bat Mitzvah"
+          }
+        }
+      }
+    },
     "Bearbeiten" : {
       "localizations" : {
         "en" : {
@@ -130,6 +140,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Please enter a valid price, e.g. 24.90."
+          }
+        }
+      }
+    },
+    "Chanukka" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hanukkah"
           }
         }
       }
@@ -200,6 +220,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This person’s gifts will be kept."
+          }
+        }
+      }
+    },
+    "Einzug" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Housewarming"
+          }
+        }
+      }
+    },
+    "Feiertage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Holidays"
           }
         }
       }
@@ -534,6 +574,16 @@
         }
       }
     },
+    "Newroz" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Newroz"
+          }
+        }
+      }
+    },
     "Niemand" : {
       "localizations" : {
         "en" : {
@@ -580,6 +630,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Next Birthday"
+          }
+        }
+      }
+    },
+    "Opferfest" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eid al-Adha"
           }
         }
       }
@@ -644,12 +704,32 @@
         }
       }
     },
+    "Persönlich" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personal"
+          }
+        }
+      }
+    },
     "Preis" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Price"
+          }
+        }
+      }
+    },
+    "Purim" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Purim"
           }
         }
       }
@@ -804,6 +884,16 @@
         }
       }
     },
+    "Zuckerfest" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eid al-Fitr"
+          }
+        }
+      }
+    },
     "in %lld Tagen" : {
       "localizations" : {
         "de" : {
@@ -844,12 +934,12 @@
         }
       }
     },
-    "z. B. Einweihungsfeier" : {
+    "z. B. Abschied" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "e.g. Housewarming"
+            "value" : "e.g. Farewell"
           }
         }
       }

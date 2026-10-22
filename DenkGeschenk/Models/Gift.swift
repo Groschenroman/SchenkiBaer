@@ -12,7 +12,7 @@ final class Gift {
     var price: Decimal?
     var statusRaw: String = GiftStatus.idea.rawValue
     var occasionRaw: String?
-    /// Free text for the occasion, e.g. "Einweihungsfeier" when the occasion is `.other`.
+    /// Free text for the occasion, e.g. "Abschied" when the occasion is `.other`.
     var occasionNote: String?
     /// When the gift was or will be given. Used to sort received gifts by year.
     var giftDate: Date?

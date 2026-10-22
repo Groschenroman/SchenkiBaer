@@ -1,7 +1,7 @@
 import SwiftUI
 
 extension Gift {
-    /// The occasion with its free-text note, e.g. "Geburtstag · 40." or just "Einweihungsfeier" for `.other`.
+    /// The occasion with its free-text note, e.g. "Geburtstag · 40." or just "Abschied" for `.other`.
     var occasionText: String? {
         guard let occasion else { return nil }
         let title = String(localized: occasion.title)
