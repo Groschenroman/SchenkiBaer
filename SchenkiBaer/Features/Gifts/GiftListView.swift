@@ -103,10 +103,7 @@ struct GiftListView: View {
                 }
             }
         }
-        // The card brings its own background, so the row itself stays see-through.
-        .listRowBackground(Color.clear)
-        .listRowSeparator(.hidden)
-        .listRowInsets(EdgeInsets(top: 5, leading: 16, bottom: 5, trailing: 16))
+        .cardRow()
         .gesture(
             StatusSwipeGesture(isRevealed: isRevealed) { action in
                 switch action {

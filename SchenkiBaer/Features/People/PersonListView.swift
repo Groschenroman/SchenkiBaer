@@ -19,7 +19,12 @@ struct PersonListView: View {
                 ForEach(visiblePeople) { person in
                     NavigationLink(value: person) {
                         PersonRow(person: person)
+                            // Stretched, so every card is as wide as the list.
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .card()
                     }
+                    .navigationLinkIndicatorVisibility(.hidden)
+                    .cardRow()
                     .swipeActions {
                         // No destructive role: that would remove the row before the user confirms.
                         Button("Löschen", systemImage: "trash") {
@@ -29,6 +34,7 @@ struct PersonListView: View {
                     }
                 }
             }
+            .listStyle(.plain)
             .warmListBackground()
             .navigationTitle("Personen")
             .navigationDestination(for: Person.self) { person in

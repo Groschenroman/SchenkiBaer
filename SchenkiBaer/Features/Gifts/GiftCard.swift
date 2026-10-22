@@ -9,8 +9,7 @@ struct GiftCard: View {
 
     var body: some View {
         GiftRow(gift: gift, isCompact: isCompact)
-            .padding(12)
-            .background(Color.cardBackground, in: .rect(cornerRadius: 18, style: .continuous))
+            .card()
     }
 }
 
