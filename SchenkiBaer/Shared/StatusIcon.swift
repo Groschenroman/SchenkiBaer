@@ -2,7 +2,7 @@ import SwiftUI
 
 /// A gift's status icon. When the status changes, the new icon plays its own little animation right where it is:
 /// the bulb sends out light rays that scatter into dots, the box hops and wiggles in anticipation, the hammer
-/// hammers, the gift spins up into the air among twinkling stars, and the checkmark seal bursts into confetti.
+/// hammers and sparks little hearts, the gift spins up into the air among twinkling stars, and the checkmark seal bursts into confetti.
 struct StatusIcon: View {
     let status: GiftStatus
     /// The icon's point size. The animations scale with it.
@@ -121,20 +121,22 @@ struct StatusIcon: View {
 /// `trigger` changes, drawn in a frame a few times the icon's size so it can spill out around it.
 private struct StatusEffect: View {
     enum Kind {
-        case rays, stars, confetti, none
+        case rays, hearts, stars, confetti, none
 
         init(_ status: GiftStatus) {
             switch status {
             case .idea: self = .rays
+            case .inProgress: self = .hearts
             case .ready: self = .stars
             case .given: self = .confetti
-            case .ordered, .inProgress: self = .none
+            case .ordered: self = .none
             }
         }
 
         var duration: TimeInterval {
             switch self {
             case .rays: 0.8
+            case .hearts: 1.3
             case .stars: 1.1
             case .confetti: 1.3
             case .none: 0
@@ -146,16 +148,6 @@ private struct StatusEffect: View {
     let size: CGFloat
     let trigger: Int
     @State private var start: Date?
-    @Environment(\.colorScheme) private var colorScheme
-
-    private static let honey = Color(red: 0.91, green: 0.66, blue: 0.24)
-
-    /// Four particle colors that all stand out on the cards: cream and light fur on dark, deeper tones on light.
-    private var palette: [Color] {
-        colorScheme == .dark
-            ? [.accentColor, Self.honey, Color(red: 0.98, green: 0.93, blue: 0.85), .fur]
-            : [.accentColor, Self.honey, Color(red: 0.72, green: 0.61, blue: 0.95), Color(red: 0.54, green: 0.35, blue: 0.23)]
-    }
 
     var body: some View {
         TimelineView(.animation(paused: start == nil)) { timeline in
@@ -166,12 +158,15 @@ private struct StatusEffect: View {
                 let center = CGPoint(x: canvasSize.width / 2, y: canvasSize.height / 2)
                 switch kind {
                 case .rays: drawRays(in: &context, center: center, progress: progress)
+                case .hearts: drawHearts(in: &context, center: center, time: progress * kind.duration)
                 case .stars: drawStars(in: &context, center: center, progress: progress)
                 case .confetti: drawConfetti(in: &context, center: center, time: progress * kind.duration)
                 case .none: break
                 }
             }
         }
+        // Particles are drawn in the foreground style, so they match the icon.
+        .foregroundStyle(.tint)
         .allowsHitTesting(false)
         .onChange(of: trigger) {
             guard kind != .none else { return }
@@ -197,7 +192,27 @@ private struct StatusEffect: View {
             var ray = Path()
             ray.move(to: CGPoint(x: center.x + direction.x * inner, y: center.y + direction.y * inner))
             ray.addLine(to: CGPoint(x: center.x + direction.x * (inner + length + 0.01), y: center.y + direction.y * (inner + length + 0.01)))
-            context.stroke(ray, with: .color(Self.honey), style: StrokeStyle(lineWidth: max(1.5, size * 0.1), lineCap: .round))
+            context.stroke(ray, with: .foreground, style: StrokeStyle(lineWidth: max(1.5, size * 0.1), lineCap: .round))
+        }
+    }
+
+    /// At each of the hammer's three strikes (see its keyframes in `StatusIcon`), a few little hearts spark
+    /// from where its head hits, float up and fade.
+    private func drawHearts(in context: inout GraphicsContext, center: CGPoint, time: TimeInterval) {
+        // The head's striking end, to the right of the icon's middle while the hammer is tilted down.
+        let impact = CGPoint(x: center.x + size * 0.45, y: center.y + size * 0.05)
+        for (index, strike) in [0.21, 0.48, 0.75].enumerated() {
+            let local = (time - strike) / 0.5
+            guard local > 0, local < 1 else { continue }
+            for heart in Self.hearts[index] {
+                let travel = CGFloat(1 - (1 - local) * (1 - local)) * size
+                let position = CGPoint(x: impact.x + cos(heart.angle) * heart.distance * travel,
+                                       y: impact.y + sin(heart.angle) * heart.distance * travel)
+                var heartContext = context
+                heartContext.opacity = local < 0.6 ? 1 : (1 - local) / 0.4
+                heartContext.translateBy(x: position.x, y: position.y)
+                heartContext.fill(Self.heart(width: size * heart.scale * CGFloat(0.6 + 0.4 * local)), with: .foreground)
+            }
         }
     }
 
@@ -212,7 +227,8 @@ private struct StatusEffect: View {
             var starContext = context
             starContext.translateBy(x: position.x, y: position.y)
             starContext.rotate(by: .radians(local * 1.5))
-            starContext.fill(Self.sparkle(radius: scale), with: .color(star.isHoney ? Self.honey : palette[2]))
+            starContext.opacity = star.opacity
+            starContext.fill(Self.sparkle(radius: scale), with: .foreground)
         }
     }
 
@@ -226,12 +242,25 @@ private struct StatusEffect: View {
             let x = center.x + cos(piece.angle) * speed * t
             let y = center.y + sin(piece.angle) * speed * t + gravity * t * t / 2
             var pieceContext = context
+            pieceContext.opacity *= piece.opacity
             pieceContext.translateBy(x: x, y: y)
             pieceContext.rotate(by: .radians(piece.spin * t))
             let width = size * 0.18, height = size * 0.3
             pieceContext.fill(Path(roundedRect: CGRect(x: -width / 2, y: -height / 2, width: width, height: height), cornerRadius: width / 4),
-                              with: .color(palette[piece.colorIndex]))
+                              with: .foreground)
         }
+    }
+
+    private static func heart(width: CGFloat) -> Path {
+        let w = width, h = width * 0.9
+        var path = Path()
+        path.move(to: CGPoint(x: 0, y: h * 0.5))
+        path.addCurve(to: CGPoint(x: -w / 2, y: -h * 0.15), control1: CGPoint(x: -w * 0.3, y: h * 0.25), control2: CGPoint(x: -w / 2, y: h * 0.1))
+        path.addArc(center: CGPoint(x: -w / 4, y: -h * 0.15), radius: w / 4, startAngle: .degrees(180), endAngle: .degrees(0), clockwise: false)
+        path.addArc(center: CGPoint(x: w / 4, y: -h * 0.15), radius: w / 4, startAngle: .degrees(180), endAngle: .degrees(0), clockwise: false)
+        path.addCurve(to: CGPoint(x: 0, y: h * 0.5), control1: CGPoint(x: w / 2, y: h * 0.1), control2: CGPoint(x: w * 0.3, y: h * 0.25))
+        path.closeSubpath()
+        return path
     }
 
     private static func sparkle(radius: CGFloat) -> Path {
@@ -250,7 +279,7 @@ private struct StatusEffect: View {
     // Fixed random layouts, so the animations look the same every time.
 
     private struct Star {
-        let angle: Double, distance: CGFloat, delay: Double, scale: CGFloat, isHoney: Bool
+        let angle: Double, distance: CGFloat, delay: Double, scale: CGFloat, opacity: Double
     }
 
     private static let stars: [Star] = {
@@ -260,12 +289,28 @@ private struct StatusEffect: View {
                  distance: .random(in: 0.9...1.6, using: &generator),
                  delay: Double(index) / 7 * 0.6,
                  scale: .random(in: 0.7...1.2, using: &generator),
-                 isHoney: index.isMultiple(of: 2))
+                 opacity: index.isMultiple(of: 2) ? 1 : 0.6)
+        }
+    }()
+
+    private struct Heart {
+        let angle: Double, distance: CGFloat, scale: CGFloat
+    }
+
+    /// Three hearts per strike, sparking upwards.
+    private static let hearts: [[Heart]] = {
+        var generator = SplitMix64(seed: 11)
+        return (0..<3).map { _ in
+            (0..<3).map { index in
+                Heart(angle: -.pi / 2 + Double(index - 1) * 0.75 + .random(in: -0.2...0.2, using: &generator),
+                      distance: .random(in: 0.6...0.9, using: &generator),
+                      scale: .random(in: 0.22...0.3, using: &generator))
+            }
         }
     }()
 
     private struct ConfettiPiece {
-        let angle: CGFloat, speed: CGFloat, spin: CGFloat, colorIndex: Int
+        let angle: CGFloat, speed: CGFloat, spin: CGFloat, opacity: Double
     }
 
     private static let confetti: [ConfettiPiece] = {
@@ -275,7 +320,8 @@ private struct StatusEffect: View {
             ConfettiPiece(angle: .random(in: (-.pi * 0.95)...(-.pi * 0.05), using: &generator),
                           speed: .random(in: 2.5...6, using: &generator),
                           spin: .random(in: -10...10, using: &generator),
-                          colorIndex: .random(in: 0..<4, using: &generator))
+                          // Lighter and darker pieces, for depth in a single color.
+                          opacity: [1, 0.7, 0.45].randomElement(using: &generator)!)
         }
     }()
 }
