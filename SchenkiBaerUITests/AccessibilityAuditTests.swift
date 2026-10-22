@@ -38,9 +38,11 @@ final class AccessibilityAuditTests: XCTestCase {
         // Text under the keyboard or the translucent tab bar can't be measured; it's readable after scrolling.
         // The keyboard's reported frame leaves out the word suggestions above it, so that bar is added.
         var coverings: [CGRect] = []
+        var keyboardArea: CGRect?
         let keyboard = app.keyboards.firstMatch
         if keyboard.exists {
-            coverings.append(CGRect(x: keyboard.frame.minX, y: keyboard.frame.minY - 50, width: keyboard.frame.width, height: keyboard.frame.height + 50))
+            keyboardArea = CGRect(x: keyboard.frame.minX, y: keyboard.frame.minY - 50, width: keyboard.frame.width, height: keyboard.frame.height + 50)
+            coverings.append(keyboardArea!)
         }
         let tabBar = app.tabBars.firstMatch
         if tabBar.exists {
@@ -49,6 +51,11 @@ final class AccessibilityAuditTests: XCTestCase {
         try app.performAccessibilityAudit(for: types) { issue in
             let element = issue.element
             let description = "\(issue.compactDescription) | label: \(element?.label ?? "-") | frame: \(element?.frame ?? .zero)"
+            // The keyboard and its word suggestions belong to iOS: its unlabeled suggestion slots aren't the app's.
+            if let element, let keyboardArea, keyboardArea.contains(element.frame) {
+                print("AUDIT skipped (part of the keyboard): \(description)")
+                return true
+            }
             if issue.auditType == .contrast, let element {
                 // iOS's own glass toolbar buttons fail the contrast check; the app can't change their colors.
                 if element.elementType == .button, app.navigationBars.buttons[element.label].exists {
