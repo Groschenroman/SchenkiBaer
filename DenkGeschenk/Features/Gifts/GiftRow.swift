@@ -5,6 +5,8 @@ struct GiftRow: View {
     let gift: Gift
     /// Off on a person's page, where the recipient is obvious.
     var showsRecipient = true
+    /// Single-line texts and no price, for when the status buttons squeeze the row.
+    var isCompact = false
 
     var body: some View {
         HStack(spacing: 12) {
@@ -13,6 +15,7 @@ struct GiftRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(gift.title)
                     .font(.headline)
+                    .lineLimit(isCompact ? 1 : nil)
                 if let details {
                     Text(details)
                         .font(.subheadline)
@@ -23,11 +26,12 @@ struct GiftRow: View {
                 Text(gift.status.title)
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                    .lineLimit(1)
             }
 
-            Spacer()
+            Spacer(minLength: 0)
 
-            if let price = gift.price {
+            if !isCompact, let price = gift.price {
                 Text(price, format: .currency(code: "EUR"))
                     .font(.subheadline)
                     .monospacedDigit()

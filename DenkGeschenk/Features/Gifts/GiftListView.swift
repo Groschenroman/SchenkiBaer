@@ -8,7 +8,8 @@ struct GiftListView: View {
     @State private var searchText = ""
     @State private var isAddingGift = false
     @State private var giftToDelete: Gift?
-    @State private var giftToChangeStatus: Gift?
+    /// The gift whose status buttons are showing, if any.
+    @State private var revealedGift: Gift?
 
     private var filteredGifts: [Gift] {
         gifts.filter { $0.matches(status: statusFilter, searchText: searchText) }
@@ -18,24 +19,18 @@ struct GiftListView: View {
         NavigationStack {
             List {
                 ForEach(filteredGifts) { gift in
-                    NavigationLink(value: gift) {
-                        GiftRow(gift: gift)
-                    }
-                    .swipeActions {
-                        // No destructive role: that would remove the row before the user confirms.
-                        Button("Löschen", systemImage: "trash") {
-                            giftToDelete = gift
-                        }
-                        .tint(.red)
-                    }
-                    .swipeActions(edge: .leading) {
-                        Button("Status ändern", systemImage: "arrow.triangle.2.circlepath") {
-                            giftToChangeStatus = gift
-                        }
-                        .tint(.indigo)
-                    }
+                    row(for: gift)
                 }
             }
+            // Any tap in the list or any scrolling puts a revealed row back.
+            .simultaneousGesture(TapGesture().onEnded { hideStatusButtons() })
+            .onScrollPhaseChange { _, phase in
+                if phase != .idle {
+                    hideStatusButtons()
+                }
+            }
+            .onChange(of: searchText) { hideStatusButtons() }
+            .onChange(of: statusFilter) { hideStatusButtons() }
             .navigationTitle("Geschenke")
             .navigationDestination(for: Gift.self) { gift in
                 GiftDetailView(gift: gift)
@@ -68,22 +63,60 @@ struct GiftListView: View {
                     modelContext.delete(gift)
                 }
             }
-            .confirmationDialog(
-                "Status von „\(giftToChangeStatus?.title ?? "")“",
-                isPresented: isChangingStatus,
-                titleVisibility: .visible,
-                presenting: giftToChangeStatus
-            ) { gift in
-                ForEach(GiftStatus.allCases.filter { $0 != gift.status }) { status in
-                    Button {
-                        withAnimation {
-                            gift.status = status
-                        }
-                    } label: {
-                        Text(status.title)
+        }
+    }
+
+    private func row(for gift: Gift) -> some View {
+        let isRevealed = revealedGift == gift
+        return HStack(spacing: 12) {
+            if isRevealed {
+                StatusSwipeButtons(current: gift.status) { status in
+                    withAnimation(.snappy) {
+                        gift.status = status
+                        revealedGift = nil
                     }
                 }
+                .transition(.move(edge: .leading).combined(with: .opacity))
             }
+            NavigationLink(value: gift) {
+                GiftRow(gift: gift, isCompact: isRevealed)
+            }
+            .overlay {
+                // While the buttons show, tapping the gift puts the row back instead of opening it.
+                if isRevealed {
+                    Color.clear
+                        .contentShape(Rectangle())
+                        .onTapGesture { hideStatusButtons() }
+                }
+            }
+        }
+        .simultaneousGesture(
+            DragGesture(minimumDistance: 20).onEnded { value in
+                switch StatusSwipe.action(for: value.translation, isRevealed: isRevealed) {
+                case .reveal: withAnimation(.snappy) { revealedGift = gift }
+                case .hide: hideStatusButtons()
+                case nil: break
+                }
+            }
+        )
+        .swipeActions {
+            if !isRevealed {
+                // No destructive role: that would remove the row before the user confirms.
+                Button("Löschen", systemImage: "trash") {
+                    giftToDelete = gift
+                }
+                .tint(.red)
+            }
+        }
+        .accessibilityAction(named: Text("Status ändern")) {
+            withAnimation(.snappy) { revealedGift = gift }
+        }
+    }
+
+    private func hideStatusButtons() {
+        guard revealedGift != nil else { return }
+        withAnimation(.snappy) {
+            revealedGift = nil
         }
     }
 
@@ -128,14 +161,6 @@ struct GiftListView: View {
                     statusFilter = nil
                 }
             }
-        }
-    }
-
-    private var isChangingStatus: Binding<Bool> {
-        Binding {
-            giftToChangeStatus != nil
-        } set: {
-            if !$0 { giftToChangeStatus = nil }
         }
     }
 

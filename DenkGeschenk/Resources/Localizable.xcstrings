@@ -1045,16 +1045,6 @@
         }
       }
     },
-    "Status von „%@“" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Status of “%@”"
-          }
-        }
-      }
-    },
     "Status ändern" : {
       "localizations" : {
         "en" : {
