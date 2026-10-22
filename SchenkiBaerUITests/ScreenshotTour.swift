@@ -60,6 +60,9 @@ final class ScreenshotTour: XCTestCase {
             search.tap()
             search.typeText("ko")
             try shoot("6b-search-suggestions")
+            search.typeText("xq")
+            try logTap("\(appearance) shrug")
+            Thread.sleep(forTimeInterval: 2.5)
             app.terminate()
 
             // Each status's animation on a gift without a photo. The tap times go to taps.txt, so frames can be

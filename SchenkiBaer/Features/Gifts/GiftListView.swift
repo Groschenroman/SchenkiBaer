@@ -179,7 +179,7 @@ struct GiftListView: View {
                 .foregroundStyle(Color(.systemBackground))
             }
         } else if filteredGifts.isEmpty, !searchText.isEmpty {
-            ContentUnavailableView.search(text: searchText)
+            SearchWithoutResults(searchText: searchText)
         } else if filteredGifts.isEmpty {
             ContentUnavailableView {
                 Label("Keine Geschenke mit diesem Status", systemImage: "line.3.horizontal.decrease.circle")

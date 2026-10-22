@@ -61,7 +61,7 @@ struct PersonPicker: View {
             if people.isEmpty {
                 ContentUnavailableView("Noch keine Personen", systemImage: "person.2")
             } else if visiblePeople.isEmpty, !searchText.isEmpty {
-                ContentUnavailableView.search(text: searchText)
+                SearchWithoutResults(searchText: searchText)
             }
         }
         .toolbar {

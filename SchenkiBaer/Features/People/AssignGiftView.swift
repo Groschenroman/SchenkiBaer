@@ -34,7 +34,7 @@ struct AssignGiftView: View {
             )
             .overlay {
                 if candidates.isEmpty, !searchText.isEmpty {
-                    ContentUnavailableView.search(text: searchText)
+                    SearchWithoutResults(searchText: searchText)
                 } else if candidates.isEmpty {
                     ContentUnavailableView(
                         "Keine Geschenke zum Zuordnen",

@@ -101,7 +101,7 @@ struct PersonListView: View {
                 .foregroundStyle(Color(.systemBackground))
             }
         } else if visiblePeople.isEmpty {
-            ContentUnavailableView.search(text: searchText)
+            SearchWithoutResults(searchText: searchText)
         }
     }
 

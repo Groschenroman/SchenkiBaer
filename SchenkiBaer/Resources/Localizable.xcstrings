@@ -705,6 +705,16 @@
         }
       }
     },
+    "Keine Treffer für „%@“" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Results for “%@”"
+          }
+        }
+      }
+    },
     "Land" : {
       "localizations" : {
         "en" : {
@@ -991,6 +1001,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Price in Euros"
+          }
+        }
+      }
+    },
+    "Prüfe die Schreibweise oder versuche es mit einem anderen Wort." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check the spelling or try a different word."
           }
         }
       }
