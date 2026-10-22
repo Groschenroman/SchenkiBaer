@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import Schenkibaer
+@testable import SchenkiBaer
 
 /// Checks that the String Catalog is wired up: German is the source, English comes from the catalog.
 @MainActor

@@ -1,6 +1,6 @@
 import Foundation
 import SwiftData
-@testable import Schenkibaer
+@testable import SchenkiBaer
 
 @MainActor
 func makeContext() throws -> ModelContext {

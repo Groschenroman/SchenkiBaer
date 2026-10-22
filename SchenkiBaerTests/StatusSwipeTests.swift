@@ -1,6 +1,6 @@
 import CoreGraphics
 import Testing
-@testable import Schenkibaer
+@testable import SchenkiBaer
 
 @MainActor
 struct StatusSwipeTests {

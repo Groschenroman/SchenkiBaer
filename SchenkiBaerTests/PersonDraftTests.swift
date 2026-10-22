@@ -1,7 +1,7 @@
 import Contacts
 import Foundation
 import Testing
-@testable import Schenkibaer
+@testable import SchenkiBaer
 
 @MainActor
 struct PersonDraftTests {

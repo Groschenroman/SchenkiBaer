@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import Schenkibaer
+@testable import SchenkiBaer
 
 @MainActor
 struct PersonDisplayTests {

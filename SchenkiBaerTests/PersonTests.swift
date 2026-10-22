@@ -1,7 +1,7 @@
 import Foundation
 import SwiftData
 import Testing
-@testable import Schenkibaer
+@testable import SchenkiBaer
 
 @MainActor
 struct PersonTests {
