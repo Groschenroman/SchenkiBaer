@@ -94,6 +94,16 @@
         }
       }
     },
+    "Alphabetisch sortieren" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sort Alphabetically"
+          }
+        }
+      }
+    },
     "Anderes Foto auswählen" : {
       "localizations" : {
         "en" : {
@@ -120,6 +130,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rename Occasion"
+          }
+        }
+      }
+    },
+    "Anlässe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Occasions"
+          }
+        }
+      }
+    },
+    "Anlässe verwalten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manage Occasions"
           }
         }
       }
@@ -204,6 +234,16 @@
         }
       }
     },
+    "Danksagung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thank You"
+          }
+        }
+      }
+    },
     "Das Geburtsjahr ist unbekannt. Du kannst es oben eintragen." : {
       "localizations" : {
         "en" : {
@@ -284,22 +324,12 @@
         }
       }
     },
-    "Eigene Anlässe" : {
+    "Eigene Anlässe fügst du im Anlass-Menü eines Geschenks hinzu." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Custom Occasions"
-          }
-        }
-      }
-    },
-    "Eigene Anlässe verwalten" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Manage Custom Occasions"
+            "value" : "Add custom occasions from a gift’s occasion menu."
           }
         }
       }
@@ -355,6 +385,7 @@
       }
     },
     "Fertig" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -734,16 +765,6 @@
         }
       }
     },
-    "Noch keine eigenen Anlässe" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No Custom Occasions Yet"
-          }
-        }
-      }
-    },
     "Notizen" : {
       "localizations" : {
         "en" : {
@@ -864,6 +885,16 @@
         }
       }
     },
+    "Prüfung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exam"
+          }
+        }
+      }
+    },
     "Purim" : {
       "localizations" : {
         "en" : {
@@ -880,6 +911,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Giving Together"
+          }
+        }
+      }
+    },
+    "Schließen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        }
+      }
+    },
+    "Schuleinführung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "First Day of School"
           }
         }
       }
@@ -944,12 +995,12 @@
         }
       }
     },
-    "Tippe auf einen Anlass, um ihn umzubenennen. Geschenke mit einem gelöschten Anlass haben danach keinen Anlass mehr." : {
+    "Tippe auf einen eigenen Anlass, um ihn umzubenennen. Geschenke mit einem gelöschten Anlass haben danach keinen Anlass mehr." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap an occasion to rename it. Gifts with a deleted occasion will no longer have an occasion."
+            "value" : "Tap a custom occasion to rename it. Gifts with a deleted occasion will no longer have an occasion."
           }
         }
       }
@@ -1094,22 +1145,22 @@
         }
       }
     },
+    "z. B. Diwali oder Ruhestand" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "e.g. Diwali or Retirement"
+          }
+        }
+      }
+    },
     "z. B. Lieblingsfarbe, Hobbys, Größen" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "e.g. favorite color, hobbies, sizes"
-          }
-        }
-      }
-    },
-    "z. B. Schulanfang oder Diwali" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "e.g. First Day of School or Diwali"
           }
         }
       }

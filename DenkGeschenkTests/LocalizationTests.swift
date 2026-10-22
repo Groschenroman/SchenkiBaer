@@ -28,7 +28,7 @@ struct LocalizationTests {
         #expect(
             Occasion.allCases.map { string($0.title, locale: english) }
                 == [
-                    "Birthday", "Wedding", "Anniversary", "Housewarming", "Bar/Bat Mitzvah",
+                    "Birthday", "Wedding", "Anniversary", "Housewarming", "Bar/Bat Mitzvah", "First Day of School", "Exam", "Thank You",
                     "Christmas", "Easter", "Hanukkah", "Purim", "Eid al-Fitr", "Eid al-Adha", "Newroz", "Other",
                 ]
         )

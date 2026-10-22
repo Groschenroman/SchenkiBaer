@@ -9,6 +9,7 @@ struct OccasionPicker: View {
     @State private var isAdding = false
     @State private var newName = ""
     @State private var isManaging = false
+    @AppStorage(OccasionOrder.storageKey) private var builtInOrderText = ""
 
     var body: some View {
         Menu {
@@ -21,7 +22,7 @@ struct OccasionPicker: View {
             }
             if !customOccasions.isEmpty {
                 Section("Eigene") {
-                    ForEach(customOccasions) { occasion in
+                    ForEach(OccasionOrder.custom(customOccasions)) { occasion in
                         option(.custom(occasion), title: occasion.name)
                     }
                 }
@@ -34,10 +35,8 @@ struct OccasionPicker: View {
                     newName = ""
                     isAdding = true
                 }
-                if !customOccasions.isEmpty {
-                    Button("Eigene Anlässe verwalten", systemImage: "pencil") {
-                        isManaging = true
-                    }
+                Button("Anlässe verwalten", systemImage: "arrow.up.arrow.down") {
+                    isManaging = true
                 }
             }
         } label: {
@@ -56,10 +55,10 @@ struct OccasionPicker: View {
             Button("Abbrechen", role: .cancel) {}
             Button("Hinzufügen", action: addOccasion)
         } message: {
-            Text("z. B. Schulanfang oder Diwali")
+            Text("z. B. Diwali oder Ruhestand")
         }
         .sheet(isPresented: $isManaging) {
-            CustomOccasionsView()
+            OccasionsView()
         }
         .onChange(of: customOccasions) {
             // The selected custom occasion was deleted in the manager.
@@ -70,7 +69,7 @@ struct OccasionPicker: View {
     }
 
     private func builtInOptions(in category: Occasion.Category) -> some View {
-        ForEach(Occasion.allCases.filter { $0.category == category }) { occasion in
+        ForEach(OccasionOrder.builtIn(in: category, savedOrder: OccasionOrder.decode(builtInOrderText))) { occasion in
             option(.builtIn(occasion), title: String(localized: occasion.title))
         }
     }

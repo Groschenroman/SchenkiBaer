@@ -1,7 +1,7 @@
 import Foundation
 
 /// The reason for a gift. Raw values are stored in the database, so never rename them.
-/// The order of the cases is the order in the occasion picker.
+/// Menus show the occasions in `OccasionOrder`, not in the order of the cases.
 nonisolated enum Occasion: String, CaseIterable, Identifiable, Codable {
     // Personal occasions
     case birthday
@@ -9,6 +9,9 @@ nonisolated enum Occasion: String, CaseIterable, Identifiable, Codable {
     case anniversary
     case housewarming
     case barBatMitzvah
+    case schoolEnrollment
+    case exam
+    case thanks
     // Holidays
     case christmas
     case easter
@@ -36,6 +39,9 @@ nonisolated enum Occasion: String, CaseIterable, Identifiable, Codable {
         case .anniversary: "Jahrestag"
         case .housewarming: "Einzug"
         case .barBatMitzvah: "Bar/Bat Mizwa"
+        case .schoolEnrollment: "Schuleinführung"
+        case .exam: "Prüfung"
+        case .thanks: "Danksagung"
         case .christmas: "Weihnachten"
         case .easter: "Ostern"
         case .hanukkah: "Chanukka"
@@ -49,7 +55,8 @@ nonisolated enum Occasion: String, CaseIterable, Identifiable, Codable {
 
     var category: Category {
         switch self {
-        case .birthday, .wedding, .anniversary, .housewarming, .barBatMitzvah: .personal
+        case .birthday, .wedding, .anniversary, .housewarming, .barBatMitzvah, .schoolEnrollment, .exam, .thanks:
+            .personal
         case .christmas, .easter, .hanukkah, .purim, .eidAlFitr, .eidAlAdha, .newroz: .holiday
         case .other: .other
         }
