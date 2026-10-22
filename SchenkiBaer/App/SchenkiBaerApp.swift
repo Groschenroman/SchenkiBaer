@@ -14,7 +14,10 @@ struct SchenkiBaerApp: App {
                 for: Schema(AppSchema.models),
                 configurations: ModelConfiguration(isStoredInMemoryOnly: true)
             )
-            PreviewData.insertSamples(into: container.mainContext)
+            // "-noSamples" starts empty instead, to see the empty screens.
+            if !CommandLine.arguments.contains("-noSamples") {
+                PreviewData.insertSamples(into: container.mainContext)
+            }
             return container
         }
         #endif

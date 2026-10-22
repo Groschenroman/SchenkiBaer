@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="220 120 584 940" width="584" height="940">
+  <defs>
+    <radialGradient id="shimmer" cx="0.32" cy="0.25" r="0.75">
+      <stop offset="0" stop-color="#C9B0FF" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#B89CF2" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#B89CF2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8A5CC2"/>
+      <stop offset="1" stop-color="#6E3FA3"/>
+    </linearGradient>
+    <linearGradient id="iconBackground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF5EC"/>
+      <stop offset="1" stop-color="#EBDCC8"/>
+    </linearGradient>
+  </defs>
+  <g id="bear">
+    <!-- feet -->
+    <ellipse cx="365" cy="985" rx="88" ry="56" fill="#6B4029"/>
+    <ellipse cx="659" cy="985" rx="88" ry="56" fill="#6B4029"/>
+    <ellipse cx="365" cy="992" rx="46" ry="30" fill="#D9B48E"/>
+    <ellipse cx="659" cy="992" rx="46" ry="30" fill="#D9B48E"/>
+    <!-- body -->
+    <ellipse cx="512" cy="790" rx="285" ry="230" fill="#8A5A3B"/>
+    <ellipse cx="512" cy="815" rx="185" ry="165" fill="#D9B48E" opacity="0.55"/>
+    <!-- ears -->
+    <circle cx="322" cy="225" r="88" fill="#8A5A3B"/>
+    <circle cx="702" cy="225" r="88" fill="#8A5A3B"/>
+    <circle cx="326" cy="231" r="48" fill="#D9B48E"/>
+    <circle cx="698" cy="231" r="48" fill="#D9B48E"/>
+    <!-- head -->
+    <ellipse cx="512" cy="420" rx="245" ry="225" fill="#8A5A3B"/>
+    <ellipse cx="512" cy="420" rx="245" ry="225" fill="url(#shimmer)"/>
+    <!-- muzzle, nose, mouth -->
+    <ellipse cx="512" cy="505" rx="112" ry="84" fill="#D9B48E"/>
+    <ellipse cx="512" cy="466" rx="40" ry="28" fill="#3A2217"/>
+    <ellipse cx="499" cy="457" rx="12" ry="7" fill="#FFFFFF" opacity="0.55"/>
+    <path d="M512 494 V520 M512 520 q-26 26 -54 8 M512 520 q26 26 54 8"
+          fill="none" stroke="#3A2217" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- eyes and cheeks -->
+    <circle cx="425" cy="392" r="24" fill="#3A2217"/>
+    <circle cx="599" cy="392" r="24" fill="#3A2217"/>
+    <circle cx="417" cy="383" r="8" fill="#FFFFFF"/>
+    <circle cx="591" cy="383" r="8" fill="#FFFFFF"/>
+    <ellipse cx="380" cy="470" rx="34" ry="20" fill="#E9967F" opacity="0.45"/>
+    <ellipse cx="644" cy="470" rx="34" ry="20" fill="#E9967F" opacity="0.45"/>
+    <!-- present -->
+    <rect x="377" y="668" width="270" height="215" rx="20" fill="url(#box)"/>
+    <rect x="357" y="632" width="310" height="66" rx="16" fill="#8A5CC2"/>
+    <rect x="357" y="684" width="310" height="14" fill="#000000" opacity="0.12"/>
+    <rect x="492" y="632" width="40" height="251" fill="#E8A93C"/>
+    <!-- bow -->
+    <path d="M512 632 C455 545 368 560 400 628 C418 660 470 650 512 632 Z" fill="#E8A93C" stroke="#C98A22" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M512 632 C569 545 656 560 624 628 C606 660 554 650 512 632 Z" fill="#E8A93C" stroke="#C98A22" stroke-width="9" stroke-linejoin="round"/>
+    <ellipse cx="512" cy="632" rx="26" ry="22" fill="#C98A22"/>
+    <!-- paws holding the present -->
+    <ellipse cx="375" cy="760" rx="62" ry="70" fill="#6B4029"/>
+    <ellipse cx="649" cy="760" rx="62" ry="70" fill="#6B4029"/>
+    <ellipse cx="375" cy="760" rx="62" ry="70" fill="url(#shimmer)" opacity="0.6"/>
+    <ellipse cx="649" cy="760" rx="62" ry="70" fill="url(#shimmer)" opacity="0.6"/>
+    <path d="M352 806 v20 M375 810 v22 M398 806 v20 M626 806 v20 M649 810 v22 M672 806 v20"
+          fill="none" stroke="#3A2217" stroke-opacity="0.35" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</svg>

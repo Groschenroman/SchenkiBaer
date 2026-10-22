@@ -166,7 +166,7 @@ struct GiftListView: View {
     private var emptyState: some View {
         if gifts.isEmpty {
             ContentUnavailableView {
-                Label("Noch keine Geschenkideen", systemImage: "gift")
+                BearLabel(title: Text("Noch keine Geschenkideen"))
             } description: {
                 Text("Halte Ideen fest, sobald sie dir einfallen.")
             } actions: {
