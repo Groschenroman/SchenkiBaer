@@ -1,0 +1,56 @@
+import Foundation
+import SwiftData
+
+@Model
+final class Gift {
+    // Every property has a default or is optional so the model stays CloudKit-compatible.
+    var title: String = ""
+    var notes: String = ""
+    @Attribute(.externalStorage) var photoData: Data?
+    var urlString: String?
+    /// Price in Euro.
+    var price: Decimal?
+    var statusRaw: String = GiftStatus.idea.rawValue
+    var occasionRaw: String?
+    /// Free text for the occasion, e.g. "Einweihungsfeier" when the occasion is `.other`.
+    var occasionNote: String?
+    /// When the gift was or will be given. Used to sort received gifts by year.
+    var giftDate: Date?
+    var createdAt: Date = Date.now
+
+    /// The person who receives the gift.
+    @Relationship(inverse: \Person.receivedGifts) var recipient: Person?
+    /// People who give the gift together.
+    @Relationship(inverse: \Person.contributedGifts) var contributors: [Person]? = []
+
+    init(title: String, status: GiftStatus = .idea, recipient: Person? = nil) {
+        self.title = title
+        self.statusRaw = status.rawValue
+        self.recipient = recipient
+    }
+
+    var status: GiftStatus {
+        get { GiftStatus(rawValue: statusRaw) ?? .idea }
+        set {
+            statusRaw = newValue.rawValue
+            if newValue == .given, giftDate == nil {
+                giftDate = .now
+            }
+        }
+    }
+
+    var occasion: Occasion? {
+        get { occasionRaw.flatMap(Occasion.init(rawValue:)) }
+        set { occasionRaw = newValue?.rawValue }
+    }
+
+    /// The website as a URL. Adds `https://` when the user typed only a domain.
+    var url: URL? {
+        guard let text = urlString?.trimmingCharacters(in: .whitespacesAndNewlines), !text.isEmpty else {
+            return nil
+        }
+        let withScheme = text.contains("://") ? text : "https://\(text)"
+        guard let url = URL(string: withScheme), url.host() != nil else { return nil }
+        return url
+    }
+}

@@ -1,0 +1,65 @@
+import Foundation
+import SwiftData
+
+@Model
+final class Person {
+    // Every property has a default or is optional so the model stays CloudKit-compatible.
+    var name: String = ""
+    var birthday: Date?
+    var street: String = ""
+    var postalCode: String = ""
+    var city: String = ""
+    var country: String = ""
+    var notes: String = ""
+    /// Set when the person was imported from the phone's contacts.
+    var contactIdentifier: String?
+    @Attribute(.externalStorage) var photoData: Data?
+    var createdAt: Date = Date.now
+
+    /// Gifts this person receives. Inverse of `Gift.recipient`.
+    var receivedGifts: [Gift]? = []
+    /// Gifts this person gives together with others. Inverse of `Gift.contributors`.
+    var contributedGifts: [Gift]? = []
+
+    init(name: String, birthday: Date? = nil) {
+        self.name = name
+        self.birthday = birthday
+    }
+
+    /// Gifts already given to this person, grouped by year, newest year first.
+    var givenGiftsByYear: [(year: Int, gifts: [Gift])] {
+        let calendar = Calendar.current
+        let given = (receivedGifts ?? []).filter { $0.status == .given }
+        let grouped = Dictionary(grouping: given) { calendar.component(.year, from: $0.giftDate ?? $0.createdAt) }
+        return grouped
+            .map { year, gifts in
+                (year, gifts.sorted { ($0.giftDate ?? $0.createdAt) > ($1.giftDate ?? $1.createdAt) })
+            }
+            .sorted { $0.year > $1.year }
+    }
+
+    /// Gifts for this person that haven't been given yet, newest first.
+    var openGifts: [Gift] {
+        (receivedGifts ?? [])
+            .filter { $0.status != .given }
+            .sorted { $0.createdAt > $1.createdAt }
+    }
+
+    /// The next birthday on or after `date`. A 29 February birthday falls on 1 March in other years.
+    func nextBirthday(from date: Date = .now, calendar: Calendar = .current) -> Date? {
+        guard let birthday else { return nil }
+        let components = calendar.dateComponents([.month, .day], from: birthday)
+        let startOfDay = calendar.startOfDay(for: date)
+        return calendar.nextDate(
+            after: startOfDay.addingTimeInterval(-1),
+            matching: components,
+            matchingPolicy: .nextTime
+        )
+    }
+
+    var formattedAddress: String {
+        [street, [postalCode, city].filter { !$0.isEmpty }.joined(separator: " "), country]
+            .filter { !$0.isEmpty }
+            .joined(separator: "\n")
+    }
+}
