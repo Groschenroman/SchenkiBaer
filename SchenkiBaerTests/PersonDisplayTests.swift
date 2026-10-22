@@ -11,6 +11,14 @@ struct PersonDisplayTests {
         #expect(person.daysUntilNextBirthday(from: date(2026, 3, 15), calendar: utcCalendar) == 364)
     }
 
+    @Test func birthdaySoonMeansWithinAWeek() {
+        let person = Person(name: "Anna", birthday: date(1990, 3, 14))
+        #expect(person.hasBirthdaySoon(from: date(2026, 3, 14), calendar: utcCalendar))
+        #expect(person.hasBirthdaySoon(from: date(2026, 3, 7), calendar: utcCalendar))
+        #expect(!person.hasBirthdaySoon(from: date(2026, 3, 6), calendar: utcCalendar))
+        #expect(!Person(name: "Ben").hasBirthdaySoon())
+    }
+
     @Test func ageAtNextBirthday() {
         let person = Person(name: "Anna", birthday: date(1990, 3, 14))
         #expect(person.ageAtNextBirthday(from: date(2026, 3, 1), calendar: utcCalendar) == 36)

@@ -19,6 +19,12 @@ struct PersonRow: View {
                         .accessibilityLabel(Text("Geburtstag: \(birthday), \(next)"))
                 }
             }
+
+            if person.hasBirthdaySoon() {
+                Spacer(minLength: 0)
+                BirthdayBear()
+                    .frame(height: 48)
+            }
         }
     }
 }

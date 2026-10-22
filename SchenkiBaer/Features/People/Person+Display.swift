@@ -42,6 +42,12 @@ extension Person {
         }
     }
 
+    /// Whether the birthday is today or within the next week, when the bear puts on its party hat.
+    func hasBirthdaySoon(from date: Date = .now, calendar: Calendar = .current) -> Bool {
+        guard let days = daysUntilNextBirthday(from: date, calendar: calendar) else { return false }
+        return days <= 7
+    }
+
     func matches(searchText: String) -> Bool {
         let query = searchText.trimmingCharacters(in: .whitespaces)
         guard !query.isEmpty else { return true }

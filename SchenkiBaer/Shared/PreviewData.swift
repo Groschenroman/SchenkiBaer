@@ -35,7 +35,9 @@ enum PreviewData {
         anna.postalCode = "10969"
         anna.city = "Berlin"
         let ben = Person(name: "Ben Wagner", birthday: date(1985, 11, 2))
-        let clara = Person(name: "Clara Becker")
+        // Clara's birthday is always a few days ahead, so the birthday bear shows in the samples.
+        let inThreeDays = calendar.date(byAdding: .day, value: 3, to: .now)!
+        let clara = Person(name: "Clara Becker", birthday: calendar.date(byAdding: .year, value: -30, to: inThreeDays))
         [anna, ben, clara].forEach(context.insert)
 
         let book = Gift(title: "Kochbuch „Levante“", recipient: anna)
