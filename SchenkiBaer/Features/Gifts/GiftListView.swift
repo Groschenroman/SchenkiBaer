@@ -26,6 +26,7 @@ struct GiftListView: View {
                 }
             }
             .listStyle(.plain)
+            .bearPeeksWhenPulledDown()
             // Any tap in the list or any scrolling puts a revealed row back. The tap gesture is only
             // active while a row is revealed: otherwise it would swallow the taps that open a gift.
             .simultaneousGesture(

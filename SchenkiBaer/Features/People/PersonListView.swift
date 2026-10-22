@@ -35,6 +35,7 @@ struct PersonListView: View {
                 }
             }
             .listStyle(.plain)
+            .bearPeeksWhenPulledDown()
             .warmListBackground()
             .navigationTitle("Personen")
             .navigationDestination(for: Person.self) { person in
