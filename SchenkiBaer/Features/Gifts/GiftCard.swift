@@ -14,52 +14,20 @@ struct GiftCard: View {
     }
 }
 
-/// The gift's photo, filling the space, or the fur header with its status icon when there is no photo.
-/// Status changes animate the icon; a gift that becomes "Verschenkt" gets a burst of confetti.
+/// The top of the page of a gift without a photo: its status icon, large, on fur.
 struct GiftHeader: View {
     let gift: Gift
-    @State private var celebrations = 0
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        Group {
-            if let image = gift.photoData.flatMap(UIImage.init(data:)) {
-                Color.clear
-                    .overlay {
-                        Image(uiImage: image)
-                            .resizable()
-                            .scaledToFill()
-                    }
-            } else {
-                FurBackground()
-                    .overlay {
-                        Image(systemName: gift.status.systemImage)
-                            .font(.system(size: 44, weight: .semibold))
-                            .foregroundStyle(.tint)
-                            .contentTransition(.symbolEffect(.replace))
-                            .symbolEffect(.bounce, value: gift.status)
-                    }
+        FurBackground()
+            .clipShape(.rect(cornerRadius: 22, style: .continuous))
+            // Not clipped, so the icon's animations can spill out around it.
+            .overlay {
+                StatusIcon(status: gift.status, size: 44)
             }
-        }
-        .overlay {
-            if !reduceMotion {
-                ConfettiBurst(trigger: celebrations)
-            }
-        }
-        .frame(maxWidth: .infinity)
-        .clipped()
-        // The status picker on the gift's page changes the status without an animation.
-        .animation(.snappy, value: gift.status)
-        .onChange(of: gift.status) { _, status in
-            if status == .given {
-                celebrations += 1
-            }
-        }
-        .sensoryFeedback(trigger: gift.status) { _, status in
-            status == .given ? .success : .selection
-        }
-        // Decorative: the title and status are shown as text.
-        .accessibilityHidden(true)
+            .frame(maxWidth: .infinity)
+            // Decorative: the status is shown as text below.
+            .accessibilityHidden(true)
     }
 }
 

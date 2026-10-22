@@ -8,6 +8,7 @@ struct GiftRow: View {
     /// Single-line texts and no price, for when the status buttons squeeze the row.
     var isCompact = false
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @ScaledMetric(relativeTo: .caption) private var statusIconSize: CGFloat = 11
 
     var body: some View {
         HStack(spacing: 12) {
@@ -27,9 +28,7 @@ struct GiftRow: View {
                 // Without a photo the thumbnail shows the status icon; with one, it goes next to the status.
                 HStack(spacing: 4) {
                     if gift.photoData != nil {
-                        Image(systemName: gift.status.systemImage)
-                            .foregroundStyle(.tint)
-                            .accessibilityHidden(true)
+                        StatusIcon(status: gift.status, size: statusIconSize)
                     }
                     Text(gift.status.title)
                         .foregroundStyle(.secondary)

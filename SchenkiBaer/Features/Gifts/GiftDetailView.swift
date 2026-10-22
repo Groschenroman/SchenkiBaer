@@ -19,7 +19,6 @@ struct GiftDetailView: View {
 
     private var content: some View {
         List {
-            // The same header as on the gift's card, so the card seems to grow into this page.
             Section {
                 if let image = gift.photoData.flatMap(UIImage.init(data:)) {
                     Image(uiImage: image)
@@ -30,16 +29,26 @@ struct GiftDetailView: View {
                 } else {
                     GiftHeader(gift: gift)
                         .frame(height: 160)
-                        .clipShape(.rect(cornerRadius: 22, style: .continuous))
                 }
             }
             .listRowInsets(EdgeInsets())
             .listRowBackground(Color.clear)
 
             Section {
-                Picker("Status", selection: $gift.status) {
+                Picker(selection: $gift.status) {
                     ForEach(GiftStatus.allCases) { status in
                         status.label.tag(status)
+                    }
+                } label: {
+                    // Without a photo the header shows the status icon; with one, it goes here.
+                    if gift.photoData != nil {
+                        Label {
+                            Text("Status")
+                        } icon: {
+                            StatusIcon(status: gift.status, size: 17)
+                        }
+                    } else {
+                        Text("Status")
                     }
                 }
                 OccasionPicker(selection: $gift.occasionChoice)

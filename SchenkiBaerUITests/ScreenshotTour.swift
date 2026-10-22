@@ -41,6 +41,26 @@ final class ScreenshotTour: XCTestCase {
             try shoot("6-settings")
             app.terminate()
 
+            // Each status's animation on a gift without a photo. The tap times go to taps.txt, so frames can be
+            // taken from a screen recording (`xcrun simctl io booted recordVideo`) made while the tour runs.
+            app.launch()
+            let cookbook = app.cells.containing(.staticText, identifier: "Kochbuch „Levante“").firstMatch
+            var taps = ""
+            for status in ["Bestellt", "In Arbeit", "Bereit", "Verschenkt", "Idee"] {
+                cookbook.swipeRight()
+                let button = app.buttons[status]
+                XCTAssertTrue(button.waitForExistence(timeout: 2))
+                // Wait for the buttons to finish sliding in, or the tap lands on a neighbor.
+                Thread.sleep(forTimeInterval: 0.6)
+                button.tap()
+                taps += "\(appearance) \(status) \(Date().timeIntervalSince1970)\n"
+                Thread.sleep(forTimeInterval: 1.8)
+            }
+            let tapsFile = URL(filePath: folder).appending(path: "taps.txt")
+            let earlier = (try? String(contentsOf: tapsFile, encoding: .utf8)) ?? ""
+            try (earlier + taps).write(to: tapsFile, atomically: true, encoding: .utf8)
+            app.terminate()
+
             app.launchArguments.append("-noSamples")
             app.launch()
             try shoot("7-no-gifts")
