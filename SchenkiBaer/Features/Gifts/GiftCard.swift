@@ -58,8 +58,11 @@ struct GiftCard: View {
 }
 
 /// The gift's photo, filling the space, or the fur header with its status icon when there is no photo.
+/// Status changes animate the icon; a gift that becomes "Verschenkt" gets a burst of confetti.
 struct GiftHeader: View {
     let gift: Gift
+    @State private var celebrations = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         Group {
@@ -77,11 +80,27 @@ struct GiftHeader: View {
                             .font(.system(size: 44, weight: .semibold))
                             .foregroundStyle(.tint)
                             .contentTransition(.symbolEffect(.replace))
+                            .symbolEffect(.bounce, value: gift.status)
                     }
+            }
+        }
+        .overlay {
+            if !reduceMotion {
+                ConfettiBurst(trigger: celebrations)
             }
         }
         .frame(maxWidth: .infinity)
         .clipped()
+        // The status picker on the gift's page changes the status without an animation.
+        .animation(.snappy, value: gift.status)
+        .onChange(of: gift.status) { _, status in
+            if status == .given {
+                celebrations += 1
+            }
+        }
+        .sensoryFeedback(trigger: gift.status) { _, status in
+            status == .given ? .success : .selection
+        }
         // Decorative: the title and status are shown as text.
         .accessibilityHidden(true)
     }
@@ -125,6 +144,8 @@ struct StatusChip: View {
         .padding(.horizontal, 10)
         .padding(.vertical, 5)
         .background(.tint.opacity(0.14), in: .capsule)
+        .contentTransition(.interpolate)
+        .animation(.snappy, value: status)
     }
 }
 
