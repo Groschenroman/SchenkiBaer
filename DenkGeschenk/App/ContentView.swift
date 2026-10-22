@@ -8,8 +8,7 @@ struct ContentView: View {
                 GiftListView()
             }
             Tab("Personen", systemImage: "person.2") {
-                // Replaced by the person screens in step 3.
-                ContentUnavailableView("Personen folgen bald", systemImage: "person.2")
+                PersonListView()
             }
         }
     }

@@ -57,6 +57,28 @@ final class Person {
         )
     }
 
+    /// Stored as the year of a birthday whose year is unknown, as Apple's Contacts app does. 1604 is a leap year, so 29 February still works.
+    static let unknownBirthYear = 1604
+
+    func birthdayHasYear(calendar: Calendar = .current) -> Bool {
+        guard let birthday else { return false }
+        return calendar.component(.year, from: birthday) != Self.unknownBirthYear
+    }
+
+    /// Days from `date` until the next birthday. 0 means today.
+    func daysUntilNextBirthday(from date: Date = .now, calendar: Calendar = .current) -> Int? {
+        guard let next = nextBirthday(from: date, calendar: calendar) else { return nil }
+        return calendar.dateComponents([.day], from: calendar.startOfDay(for: date), to: next).day
+    }
+
+    /// The age the person turns on their next birthday, or `nil` if the birth year is unknown.
+    func ageAtNextBirthday(from date: Date = .now, calendar: Calendar = .current) -> Int? {
+        guard let birthday, birthdayHasYear(calendar: calendar),
+              let next = nextBirthday(from: date, calendar: calendar)
+        else { return nil }
+        return calendar.component(.year, from: next) - calendar.component(.year, from: birthday)
+    }
+
     var formattedAddress: String {
         [street, [postalCode, city].filter { !$0.isEmpty }.joined(separator: " "), country]
             .filter { !$0.isEmpty }

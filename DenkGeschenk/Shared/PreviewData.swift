@@ -18,6 +18,11 @@ enum PreviewData {
         return try! container.mainContext.fetch(descriptor)
     }
 
+    /// The sample people, sorted by name.
+    static var people: [Person] {
+        try! container.mainContext.fetch(FetchDescriptor<Person>(sortBy: [SortDescriptor(\.name)]))
+    }
+
     static func insertSamples(into context: ModelContext) {
         let calendar = Calendar.current
         func date(_ year: Int, _ month: Int, _ day: Int) -> Date {

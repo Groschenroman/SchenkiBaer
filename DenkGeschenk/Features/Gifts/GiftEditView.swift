@@ -36,8 +36,10 @@ struct GiftEditView: View {
                             Text(occasion.title).tag(Optional(occasion))
                         }
                     }
-                    if draft.occasion != nil {
-                        TextField("Details zum Anlass", text: $draft.occasionNote, prompt: Text("z. B. Einweihungsfeier"))
+                    if draft.occasion == .other {
+                        TextField("Anlass", text: $draft.occasionNote, prompt: Text("z. B. Einweihungsfeier"))
+                    } else if draft.occasion != nil {
+                        TextField("Details zum Anlass", text: $draft.occasionNote, prompt: Text("Details (optional)"))
                     }
                     Toggle("Datum festlegen", isOn: $draft.hasGiftDate.animation())
                     if draft.hasGiftDate {
@@ -46,11 +48,14 @@ struct GiftEditView: View {
                 }
 
                 Section {
-                    HStack {
-                        TextField("Preis", text: $draft.priceText)
-                            .keyboardType(.decimalPad)
-                        Text("€")
-                            .foregroundStyle(.secondary)
+                    LabeledContent("Preis") {
+                        HStack {
+                            TextField("Preis", text: $draft.priceText, prompt: Text("0,00"))
+                                .keyboardType(.decimalPad)
+                                .multilineTextAlignment(.trailing)
+                            Text("€")
+                                .foregroundStyle(.secondary)
+                        }
                     }
                     TextField("Website", text: $draft.urlString, prompt: Text("z. B. www.shop.de/produkt"))
                         .keyboardType(.URL)
@@ -69,7 +74,7 @@ struct GiftEditView: View {
                         .lineLimit(3...)
                 }
             }
-            .navigationTitle(gift == nil ? "Neues Geschenk" : "Geschenk bearbeiten")
+            .navigationTitle(gift == nil ? "Neues Geschenk" : "Bearbeiten")
             .navigationBarTitleDisplayMode(.inline)
             .interactiveDismissDisabled(draft != originalDraft)
             .toolbar {
