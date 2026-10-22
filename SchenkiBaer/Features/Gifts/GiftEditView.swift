@@ -6,6 +6,7 @@ struct GiftEditView: View {
     let gift: Gift?
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
+    @Environment(BearStage.self) private var bearStage: BearStage?
     @State private var draft: GiftDraft
     @FocusState private var isTitleFocused: Bool
     private let originalDraft: GiftDraft
@@ -139,6 +140,8 @@ struct GiftEditView: View {
         let target = gift ?? Gift(title: draft.trimmedTitle)
         if gift == nil {
             modelContext.insert(target)
+            // The bear cheers once this sheet has closed.
+            bearStage?.play(.cheer, after: 0.45)
         }
         draft.apply(to: target)
         dismiss()

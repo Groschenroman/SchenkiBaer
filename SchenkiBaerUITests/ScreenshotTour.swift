@@ -28,6 +28,11 @@ final class ScreenshotTour: XCTestCase {
             }
 
             try shoot("1-gifts")
+            // Pull the list down and hold it there, to see the bear peek out.
+            let top = app.cells.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            try logTap("\(appearance) pull")
+            top.press(forDuration: 0.1, thenDragTo: top.withOffset(CGVector(dx: 0, dy: 260)), withVelocity: .slow, thenHoldForDuration: 1.5)
+            Thread.sleep(forTimeInterval: 1)
             app.cells.element(boundBy: 1).swipeRight()
             try shoot("1b-status-buttons")
             app.buttons["Verschenkt"].tap()
@@ -75,6 +80,20 @@ final class ScreenshotTour: XCTestCase {
             let tapsFile = URL(filePath: folder).appending(path: "taps.txt")
             let earlier = (try? String(contentsOf: tapsFile, encoding: .utf8)) ?? ""
             try (earlier + taps).write(to: tapsFile, atomically: true, encoding: .utf8)
+            app.terminate()
+
+            // The bear cheering for a new gift, and handing over a given one on its page.
+            app.launch()
+            app.buttons["Neues Geschenk"].tap()
+            app.textFields["Titel"].typeText("Teekanne")
+            app.buttons["Sichern"].tap()
+            try logTap("\(appearance) cheer")
+            Thread.sleep(forTimeInterval: 3)
+            app.cells.containing(.staticText, identifier: "Konzertkarten").firstMatch.tap()
+            app.buttons["Status"].tap()
+            app.buttons["Verschenkt"].tap()
+            try logTap("\(appearance) giveAway")
+            Thread.sleep(forTimeInterval: 3.5)
             app.terminate()
 
             app.launchArguments.append("-noSamples")

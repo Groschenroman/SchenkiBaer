@@ -5,6 +5,7 @@ struct GiftDetailView: View {
     @Bindable var gift: Gift
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
+    @Environment(BearStage.self) private var bearStage: BearStage?
     @State private var isEditing = false
     @State private var isConfirmingDelete = false
 
@@ -97,6 +98,11 @@ struct GiftDetailView: View {
             }
         }
         .warmListBackground()
+        .onChange(of: gift.status) { _, status in
+            if status == .given {
+                bearStage?.play(.giveAway)
+            }
+        }
         .navigationTitle(gift.title)
         .toolbar {
             Button("Bearbeiten") {
