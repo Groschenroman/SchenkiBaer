@@ -87,15 +87,9 @@ struct OccasionPicker: View {
     }
 
     private func addOccasion() {
-        let name = newName.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !name.isEmpty else { return }
-        if let existing = OccasionChoice.existing(named: name, among: customOccasions) {
-            selection = existing
-            return
+        if let occasion = OccasionChoice.findOrAdd(named: newName, among: customOccasions, in: modelContext) {
+            selection = occasion
         }
-        let occasion = CustomOccasion(name: name)
-        modelContext.insert(occasion)
-        selection = .custom(occasion)
     }
 }
 

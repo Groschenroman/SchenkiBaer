@@ -1,15 +1,17 @@
 import SwiftData
 import SwiftUI
 
-/// Lets the user put the occasions in their own order, and rename or delete their custom occasions.
+/// Lets the user put the occasions in their own order, add custom occasions, and rename or delete them.
+/// Opens ready for sorting, so the drag handles show right away.
 struct OccasionsView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @Query(sort: \CustomOccasion.name) private var customOccasions: [CustomOccasion]
+    @Query private var gifts: [Gift]
     @AppStorage(OccasionOrder.storageKey) private var builtInOrderText = ""
     @State private var renaming: CustomOccasion?
+    @State private var isAdding = false
     @State private var newName = ""
-    @State private var editMode = EditMode.inactive
 
     private var builtInOrder: [String] {
         OccasionOrder.decode(builtInOrderText)
@@ -21,6 +23,11 @@ struct OccasionsView: View {
 
     private var isSortedByUser: Bool {
         !builtInOrder.isEmpty || customOccasions.contains { $0.sortIndex != nil }
+    }
+
+    /// Number of gifts per built-in occasion.
+    private var giftCounts: [Occasion: Int] {
+        Dictionary(grouping: gifts.compactMap(\.occasion)) { $0 }.mapValues(\.count)
     }
 
     var body: some View {
@@ -35,8 +42,10 @@ struct OccasionsView: View {
                             newName = occasion.name
                             renaming = occasion
                         } label: {
-                            LabeledContent(occasion.name) {
-                                Text("\(occasion.gifts?.count ?? 0) Geschenke")
+                            LabeledContent {
+                                giftCount(occasion.gifts?.count ?? 0)
+                            } label: {
+                                Text(occasion.name)
                             }
                             .contentShape(Rectangle())
                         }
@@ -48,7 +57,7 @@ struct OccasionsView: View {
                     Text("Eigene")
                 } footer: {
                     if customOccasions.isEmpty {
-                        Text("Eigene Anlässe fügst du im Anlass-Menü eines Geschenks hinzu.")
+                        Text("Mit + fügst du eigene Anlässe hinzu.")
                     } else {
                         Text("Tippe auf einen eigenen Anlass, um ihn umzubenennen. Geschenke mit einem gelöschten Anlass haben danach keinen Anlass mehr.")
                     }
@@ -60,7 +69,8 @@ struct OccasionsView: View {
                     }
                 }
             }
-            .environment(\.editMode, $editMode)
+            // Always sortable, so the drag handles are visible without an extra tap.
+            .environment(\.editMode, .constant(.active))
             .navigationTitle("Anlässe")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -70,12 +80,20 @@ struct OccasionsView: View {
                     }
                 }
                 ToolbarItem(placement: .primaryAction) {
-                    Button(editMode.isEditing ? "Fertig" : "Sortieren") {
-                        withAnimation {
-                            editMode = editMode.isEditing ? .inactive : .active
-                        }
+                    Button("Neuer Anlass", systemImage: "plus") {
+                        newName = ""
+                        isAdding = true
                     }
                 }
+            }
+            .alert("Eigener Anlass", isPresented: $isAdding) {
+                TextField("Name", text: $newName)
+                Button("Abbrechen", role: .cancel) {}
+                Button("Hinzufügen") {
+                    _ = OccasionChoice.findOrAdd(named: newName, among: customOccasions, in: modelContext)
+                }
+            } message: {
+                Text("z. B. Diwali oder Ruhestand")
             }
             .alert("Anlass umbenennen", isPresented: isRenaming) {
                 TextField("Name", text: $newName)
@@ -88,7 +106,11 @@ struct OccasionsView: View {
     private func builtInSection(_ title: LocalizedStringKey, category: Occasion.Category) -> some View {
         Section(title) {
             ForEach(OccasionOrder.builtIn(in: category, savedOrder: builtInOrder)) { occasion in
-                Text(occasion.title)
+                LabeledContent {
+                    giftCount(giftCounts[occasion] ?? 0)
+                } label: {
+                    Text(occasion.title)
+                }
             }
             .onMove { source, destination in
                 var occasions = OccasionOrder.builtIn(in: category, savedOrder: builtInOrder)
@@ -96,6 +118,11 @@ struct OccasionsView: View {
                 builtInOrderText = OccasionOrder.encode(OccasionOrder.savedOrder(afterMoving: occasions, in: builtInOrder))
             }
         }
+    }
+
+    private func giftCount(_ count: Int) -> some View {
+        Text("\(count) Geschenke")
+            .monospacedDigit()
     }
 
     private var isRenaming: Binding<Bool> {

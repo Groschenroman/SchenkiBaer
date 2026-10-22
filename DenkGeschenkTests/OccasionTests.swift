@@ -83,3 +83,26 @@ struct OccasionTests {
         #expect(copy.customOccasion === schoolStart)
     }
 }
+
+@MainActor
+struct OccasionFindOrAddTests {
+    @Test func addsANewCustomOccasion() throws {
+        let context = try makeContext()
+        let choice = OccasionChoice.findOrAdd(named: "  Diwali ", among: [], in: context)
+        let stored = try context.fetch(FetchDescriptor<CustomOccasion>())
+        #expect(stored.map(\.name) == ["Diwali"])
+        #expect(choice == .custom(stored[0]))
+    }
+
+    @Test func returnsExistingOccasionsWithoutAdding() throws {
+        let context = try makeContext()
+        let diwali = CustomOccasion(name: "Diwali")
+        context.insert(diwali)
+        let easter = String(localized: Occasion.easter.title)
+
+        #expect(OccasionChoice.findOrAdd(named: "diwali", among: [diwali], in: context) == .custom(diwali))
+        #expect(OccasionChoice.findOrAdd(named: easter, among: [diwali], in: context) == .builtIn(.easter))
+        #expect(OccasionChoice.findOrAdd(named: "   ", among: [diwali], in: context) == nil)
+        #expect(try context.fetchCount(FetchDescriptor<CustomOccasion>()) == 1)
+    }
+}

@@ -1,4 +1,5 @@
 import Foundation
+import SwiftData
 
 /// A gift's occasion: one of the built-in ones or one the user added.
 nonisolated enum OccasionChoice: Hashable {
@@ -22,5 +23,18 @@ nonisolated enum OccasionChoice: Hashable {
             return .builtIn(occasion)
         }
         return custom.first { matches($0.name) }.map(OccasionChoice.custom)
+    }
+
+    /// The occasion called `name`, adding a custom one to `context` if none exists yet. `nil` for an empty name.
+    @MainActor
+    static func findOrAdd(named name: String, among custom: [CustomOccasion], in context: ModelContext) -> OccasionChoice? {
+        let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty else { return nil }
+        if let existing = existing(named: name, among: custom) {
+            return existing
+        }
+        let occasion = CustomOccasion(name: name)
+        context.insert(occasion)
+        return .custom(occasion)
     }
 }

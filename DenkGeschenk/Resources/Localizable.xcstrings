@@ -324,16 +324,6 @@
         }
       }
     },
-    "Eigene Anlässe fügst du im Anlass-Menü eines Geschenks hinzu." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add custom occasions from a gift’s occasion menu."
-          }
-        }
-      }
-    },
     "Eigener Anlass" : {
       "localizations" : {
         "en" : {
@@ -685,6 +675,16 @@
         }
       }
     },
+    "Mit + fügst du eigene Anlässe hinzu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use + to add custom occasions."
+          }
+        }
+      }
+    },
     "Morgen" : {
       "localizations" : {
         "en" : {
@@ -711,6 +711,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "New Person"
+          }
+        }
+      }
+    },
+    "Neuer Anlass" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Occasion"
           }
         }
       }
