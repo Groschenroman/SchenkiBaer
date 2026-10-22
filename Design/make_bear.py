@@ -117,12 +117,12 @@ def icon(c):
   <path d="M1024 470 C930 560 880 690 770 790 L1024 820 Z" fill="{c['shade']}"/>
   <path d="M0 640 C80 700 150 760 200 810 L0 830 Z" fill="{c['shade']}"/>
   <!-- ears in the top corners, each casting a shadow on the head -->
-  <circle cx="168" cy="158" r="178" fill="{c['deep']}" opacity="0.55"/>
-  <circle cx="856" cy="158" r="178" fill="{c['deep']}" opacity="0.55"/>
-  <circle cx="140" cy="128" r="178" fill="{c['fur']}"/>
-  <circle cx="884" cy="128" r="178" fill="{c['fur']}"/>
-  <ellipse cx="170" cy="160" rx="96" ry="88" fill="{c['deep']}"/>
-  <ellipse cx="854" cy="160" rx="96" ry="88" fill="{c['deep']}"/>
+  <circle cx="134" cy="124" r="130" fill="{c['deep']}" opacity="0.55"/>
+  <circle cx="890" cy="124" r="130" fill="{c['deep']}" opacity="0.55"/>
+  <circle cx="112" cy="102" r="130" fill="{c['fur']}"/>
+  <circle cx="912" cy="102" r="130" fill="{c['fur']}"/>
+  <ellipse cx="134" cy="126" rx="70" ry="64" fill="{c['deep']}"/>
+  <ellipse cx="890" cy="126" rx="70" ry="64" fill="{c['deep']}"/>
   {face(c)}
   {present(362, 846, 300, 220)}
   {paw(c, False)}
