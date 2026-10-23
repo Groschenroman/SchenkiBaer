@@ -59,17 +59,19 @@ def face(c):
 
 
 def face_parts(c):
-    """The face as separately movable parts, in drawing order: brows, eyes, cheeks (the fur that narrows
-    the eyes from below) and muzzle (with nose, mouth and chin tuft)."""
+    """The face as separately movable parts, in drawing order: brows, eyes, glints (the eyes' highlights),
+    cheeks (the fur that narrows the eyes from below) and muzzle (with nose, mouth and chin tuft)."""
     parts = {}
     parts["Brows"] = f"""
     <!-- brows, raised high in amazement -->
     <path d="M302 352 C320 302 382 284 420 314 C384 310 338 324 302 352 Z" fill="{c['shade']}"/>
     <path d="M722 352 C704 302 642 284 604 314 C640 310 686 324 722 352 Z" fill="{c['shade']}"/>"""
     parts["Eyes"] = f"""
-    <!-- eyes, with their highlights -->
+    <!-- eyes -->
     <ellipse cx="366" cy="424" rx="48" ry="56" fill="{EYE}"/>
-    <ellipse cx="658" cy="424" rx="48" ry="56" fill="{EYE}"/>
+    <ellipse cx="658" cy="424" rx="48" ry="56" fill="{EYE}"/>"""
+    parts["Glints"] = f"""
+    <!-- the light reflected in the eyes; it moves less than the eyes when the bear looks around -->
     <circle cx="349" cy="402" r="17" fill="#FFFFFF" opacity="0.9"/>
     <circle cx="641" cy="402" r="17" fill="#FFFFFF" opacity="0.9"/>
     <circle cx="383" cy="439" r="7" fill="#FFFFFF" opacity="0.6"/>

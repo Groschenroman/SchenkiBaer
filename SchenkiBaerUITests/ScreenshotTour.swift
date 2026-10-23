@@ -31,7 +31,7 @@ final class ScreenshotTour: XCTestCase {
             // Pull the list down and hold it there, to see the bear peek out.
             let top = app.cells.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
             try logTap("\(appearance) pull")
-            top.press(forDuration: 0.1, thenDragTo: top.withOffset(CGVector(dx: 0, dy: 260)), withVelocity: .slow, thenHoldForDuration: 1.5)
+            top.press(forDuration: 0.1, thenDragTo: top.withOffset(CGVector(dx: 0, dy: 700)), withVelocity: 160, thenHoldForDuration: 3)
             Thread.sleep(forTimeInterval: 1)
             app.cells.element(boundBy: 1).swipeRight()
             try shoot("1b-status-buttons")

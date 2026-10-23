@@ -12,6 +12,10 @@ nonisolated struct BearPose {
     var eyeOpenness: CGFloat = 1
     /// Where the eyes look, sideways, as a fraction of the bear's width; right is positive.
     var look: CGFloat = 0
+    /// How far the eyes look down, from 0 (straight ahead) to 1 (as far down as they go).
+    var lookDown: CGFloat = 0
+    /// How far the head tips forward to look down, from 0 to 1.
+    var headPitch: CGFloat = 0
     /// How far the cheeks push up into the eyes, for a bigger smile.
     var squint: CGFloat = 0
     /// Moves the present and the paws holding it.
@@ -23,6 +27,8 @@ nonisolated struct BearPose {
     var presentOpacity: Double = 1
     /// Moves the paws alone.
     var pawsLift: CGFloat = 0
+    /// Stretches the arms forward, bringing paws and present toward the viewer, from 0 to 1.
+    var reach: CGFloat = 0
 
     /// This pose with another one's movements added, e.g. a giggle on top of breathing.
     func adding(_ other: BearPose) -> BearPose {
@@ -33,13 +39,16 @@ nonisolated struct BearPose {
             browLift: browLift + other.browLift,
             eyeOpenness: eyeOpenness * other.eyeOpenness,
             look: look + other.look,
+            lookDown: lookDown + other.lookDown,
+            headPitch: headPitch + other.headPitch,
             squint: squint + other.squint,
             handsLift: handsLift + other.handsLift,
             presentTilt: presentTilt + other.presentTilt,
             presentScale: presentScale * other.presentScale,
             presentFloat: presentFloat + other.presentFloat,
             presentOpacity: presentOpacity * other.presentOpacity,
-            pawsLift: pawsLift + other.pawsLift
+            pawsLift: pawsLift + other.pawsLift,
+            reach: reach + other.reach
         )
     }
 }
@@ -68,24 +77,35 @@ struct BearFigure: View {
                 .scaleEffect(x: 1, y: pose.breath, anchor: Anchor.feet)
             ZStack {
                 part(.bearHead)
-                part(.bearBrows)
-                    .moved(y: pose.browLift)
-                part(.bearEyes)
-                    .scaleEffect(x: 1, y: max(pose.eyeOpenness, 0.05), anchor: Anchor.eyes)
-                    .moved(x: pose.look)
-                part(.bearCheeks)
-                    .moved(y: -pose.squint)
-                part(.bearMuzzle)
+                    // Tipping forward turns the ears away, so they sink a little behind the head's top.
+                    .moved(y: 0.006 * pose.headPitch)
+                ZStack {
+                    part(.bearBrows)
+                        .moved(y: pose.browLift + 0.006 * pose.lookDown)
+                    // Looking down, the eyes turn down, while the light they reflect stays nearly in place.
+                    part(.bearEyes)
+                        .scaleEffect(x: 1, y: max(pose.eyeOpenness, 0.05), anchor: Anchor.eyes)
+                        .moved(x: pose.look, y: 0.022 * pose.lookDown)
+                    part(.bearGlints)
+                        .scaleEffect(x: 1, y: max(pose.eyeOpenness, 0.05), anchor: Anchor.eyes)
+                        .moved(x: 0.6 * pose.look, y: 0.009 * pose.lookDown)
+                    part(.bearCheeks)
+                        .moved(y: -pose.squint)
+                    part(.bearMuzzle)
+                }
+                // Tipping forward moves the face down the head.
+                .moved(y: 0.018 * pose.headPitch)
             }
             .rotationEffect(.degrees(pose.headTilt), anchor: Anchor.neck)
             .moved(y: pose.headLift)
             part(.bearPresent)
-                .scaleEffect(pose.presentScale, anchor: Anchor.present)
+                .scaleEffect(pose.presentScale * (1 + 0.16 * pose.reach), anchor: Anchor.present)
                 .rotationEffect(.degrees(pose.presentTilt), anchor: Anchor.present)
-                .moved(y: pose.handsLift + pose.presentFloat)
+                .moved(y: pose.handsLift + pose.presentFloat - 0.03 * pose.reach)
                 .opacity(pose.presentOpacity)
             part(.bearPaws)
-                .moved(y: pose.handsLift + pose.pawsLift)
+                .scaleEffect(1 + 0.16 * pose.reach, anchor: Anchor.present)
+                .moved(y: pose.handsLift + pose.pawsLift - 0.03 * pose.reach)
         }
         .aspectRatio(Self.aspectRatio, contentMode: .fit)
         // Decorative: wherever it appears, text next to it says what's going on.
