@@ -194,14 +194,17 @@ def bear_parts():
     for name, fragment in face_parts(c).items():
         parts[name] = f'<g transform="{BEAR_HEAD}">{fragment}\n  </g>'
     parts["Present"] = present(372, 790, 280, 210)
-    parts["Paws"] = f"""
-  <!-- paws gripping the present's sides -->
+    # The paws are separate, so each can move on its own: resting on the belly or gripping the present's
+    # sides, they are drawn there (centres at about 330 864 and 694 864 on the canvas).
+    parts["PawLeft"] = f"""
   <path d="M250 880 C240 820 280 770 340 770 C392 770 420 810 418 860 C416 910 390 950 340 955 C290 958 258 930 250 880 Z" transform="translate(0 14)" fill="{c['deep']}" opacity="0.55"/>
-  <path d="M774 880 C784 820 744 770 684 770 C632 770 604 810 606 860 C608 910 634 950 684 955 C734 958 766 930 774 880 Z" transform="translate(0 14)" fill="{c['deep']}" opacity="0.55"/>
   <path d="M250 880 C240 820 280 770 340 770 C392 770 420 810 418 860 C416 910 390 950 340 955 C290 958 258 930 250 880 Z" fill="url(#pawLeft)"/>
+  <path d="M376 800 C400 812 412 832 414 852 M384 846 C404 858 414 878 412 898 M376 890 C394 902 400 922 396 940"
+        fill="none" stroke="{CLAW}" stroke-width="11" stroke-linecap="round"/>"""
+    parts["PawRight"] = f"""
+  <path d="M774 880 C784 820 744 770 684 770 C632 770 604 810 606 860 C608 910 634 950 684 955 C734 958 766 930 774 880 Z" transform="translate(0 14)" fill="{c['deep']}" opacity="0.55"/>
   <path d="M774 880 C784 820 744 770 684 770 C632 770 604 810 606 860 C608 910 634 950 684 955 C734 958 766 930 774 880 Z" fill="url(#pawRight)"/>
-  <path d="M376 800 C400 812 412 832 414 852 M384 846 C404 858 414 878 412 898 M376 890 C394 902 400 922 396 940
-           M648 800 C624 812 612 832 610 852 M640 846 C620 858 610 878 612 898 M648 890 C630 902 624 922 628 940"
+  <path d="M648 800 C624 812 612 832 610 852 M640 846 C620 858 610 878 612 898 M648 890 C630 902 624 922 628 940"
         fill="none" stroke="{CLAW}" stroke-width="11" stroke-linecap="round"/>"""
     return parts
 

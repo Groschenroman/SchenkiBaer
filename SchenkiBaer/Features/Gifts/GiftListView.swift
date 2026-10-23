@@ -11,6 +11,7 @@ struct GiftListView: View {
     /// The gift whose status buttons are showing, if any.
     @State private var revealedGift: Gift?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(BearStage.self) private var bearStage: BearStage?
     /// Lets a tapped card grow into the gift's page.
     @Namespace private var cardTransition
 
@@ -90,6 +91,7 @@ struct GiftListView: View {
                         gift.status = status
                         revealedGift = nil
                     }
+                    bearStage?.play(BearStage.Act(status))
                 }
                 .transition(reduceMotion ? .opacity : .move(edge: .leading).combined(with: .opacity))
             }
@@ -131,6 +133,7 @@ struct GiftListView: View {
             ForEach(GiftStatus.allCases.filter { $0 != gift.status }) { status in
                 Button {
                     gift.status = status
+                    bearStage?.play(BearStage.Act(status))
                 } label: {
                     Text("Status: \(Text(status.title))")
                 }
@@ -168,7 +171,7 @@ struct GiftListView: View {
     private var emptyState: some View {
         if gifts.isEmpty {
             ContentUnavailableView {
-                BearLabel(title: Text("Noch keine Geschenkideen"))
+                BearLabel(title: Text("Noch keine Geschenkideen"), scene: .gifts)
             } description: {
                 Text("Halte Ideen fest, sobald sie dir einfallen.")
             } actions: {

@@ -90,7 +90,7 @@ struct PersonListView: View {
     private var emptyState: some View {
         if people.isEmpty {
             ContentUnavailableView {
-                BearLabel(title: Text("Noch keine Personen"))
+                BearLabel(title: Text("Noch keine Personen"), scene: .people)
             } description: {
                 Text("Lege Personen an oder übernimm sie aus deinen Kontakten.")
             } actions: {

@@ -1,5 +1,33 @@
 import SwiftUI
 
+/// Where one paw is, moved from where it's drawn (resting on the belly, or gripping the present's side).
+/// Distances are in the units of the bear's canvas (724 wide, 1090 high), upwards negative; the angle is in
+/// degrees, clockwise.
+nonisolated struct PawPose {
+    var dx: CGFloat = 0
+    var dy: CGFloat = 0
+    var angle: Double = 0
+    /// 1 is open, smaller curls it into a fist.
+    var size: CGFloat = 1
+
+    func adding(_ other: PawPose) -> PawPose {
+        PawPose(dx: dx + other.dx, dy: dy + other.dy, angle: angle + other.angle, size: size * other.size)
+    }
+}
+
+/// So a whole paw position can be a keyframe.
+nonisolated extension PawPose: Animatable {
+    var animatableData: AnimatablePair<AnimatablePair<CGFloat, CGFloat>, AnimatablePair<Double, CGFloat>> {
+        get { AnimatablePair(AnimatablePair(dx, dy), AnimatablePair(angle, size)) }
+        set {
+            dx = newValue.first.first
+            dy = newValue.first.second
+            angle = newValue.second.first
+            size = newValue.second.second
+        }
+    }
+}
+
 /// How the bear's parts are moved from where they're drawn. Distances are fractions of the bear's height,
 /// upwards negative; angles are in degrees. The default pose is the bear as drawn.
 nonisolated struct BearPose {
@@ -7,6 +35,8 @@ nonisolated struct BearPose {
     var breath: CGFloat = 1
     var headLift: CGFloat = 0
     var headTilt: Double = 0
+    /// Turns the head sideways, from -1 (to the left edge of the screen) to 1 (to the right).
+    var headTurn: CGFloat = 0
     var browLift: CGFloat = 0
     /// 1 is open, 0 closed.
     var eyeOpenness: CGFloat = 1
@@ -18,6 +48,12 @@ nonisolated struct BearPose {
     var headPitch: CGFloat = 0
     /// How far the cheeks push up into the eyes, for a bigger smile.
     var squint: CGFloat = 0
+    /// Pink, manga-style blushing on the cheeks, from 0 to 1.
+    var blush: CGFloat = 0
+    /// Drops of sweat running down the forehead: `sweat` is how far they've run (0 to 1), `sweatOpacity`
+    /// how visible they are.
+    var sweat: CGFloat = 0
+    var sweatOpacity: CGFloat = 0
     /// Moves the present and the paws holding it.
     var handsLift: CGFloat = 0
     var presentTilt: Double = 0
@@ -29,6 +65,16 @@ nonisolated struct BearPose {
     var pawsLift: CGFloat = 0
     /// Stretches the arms forward, bringing paws and present toward the viewer, from 0 to 1.
     var reach: CGFloat = 0
+    /// Each paw on its own; "left" is the one on the left of the screen.
+    var leftPaw = PawPose()
+    var rightPaw = PawPose()
+    /// A hammer in the right paw, from 0 (none) to 1.
+    var hammerOpacity: CGFloat = 0
+    /// Rocks the whole bear from its feet, in degrees.
+    var bodyWiggle: Double = 0
+
+    /// The bear without its present, paws resting on its belly.
+    static let emptyPawed = BearPose(presentOpacity: 0)
 
     /// This pose with another one's movements added, e.g. a giggle on top of breathing.
     func adding(_ other: BearPose) -> BearPose {
@@ -36,25 +82,33 @@ nonisolated struct BearPose {
             breath: breath * other.breath,
             headLift: headLift + other.headLift,
             headTilt: headTilt + other.headTilt,
+            headTurn: headTurn + other.headTurn,
             browLift: browLift + other.browLift,
             eyeOpenness: eyeOpenness * other.eyeOpenness,
             look: look + other.look,
             lookDown: lookDown + other.lookDown,
             headPitch: headPitch + other.headPitch,
             squint: squint + other.squint,
+            blush: blush + other.blush,
+            sweat: sweat + other.sweat,
+            sweatOpacity: sweatOpacity + other.sweatOpacity,
             handsLift: handsLift + other.handsLift,
             presentTilt: presentTilt + other.presentTilt,
             presentScale: presentScale * other.presentScale,
             presentFloat: presentFloat + other.presentFloat,
             presentOpacity: presentOpacity * other.presentOpacity,
             pawsLift: pawsLift + other.pawsLift,
-            reach: reach + other.reach
+            reach: reach + other.reach,
+            leftPaw: leftPaw.adding(other.leftPaw),
+            rightPaw: rightPaw.adding(other.rightPaw),
+            hammerOpacity: hammerOpacity + other.hammerOpacity,
+            bodyWiggle: bodyWiggle + other.bodyWiggle
         )
     }
 }
 
-/// The bear holding a present, stacked from its parts so each can move on its own. The parts are drawn by
-/// Design/make_bear.py and share one canvas, so they line up when stacked.
+/// The bear, stacked from its parts so each can move on its own. The parts are drawn by Design/make_bear.py
+/// and share one canvas, so they line up when stacked; arms, hammer, sweat and blush are drawn here.
 struct BearFigure: View {
     var pose = BearPose()
 
@@ -75,48 +129,227 @@ struct BearFigure: View {
         ZStack {
             part(.bearBody)
                 .scaleEffect(x: 1, y: pose.breath, anchor: Anchor.feet)
-            ZStack {
-                part(.bearHead)
-                    // Tipping forward turns the ears away, so they sink a little behind the head's top.
-                    .moved(y: 0.006 * pose.headPitch)
-                ZStack {
-                    part(.bearBrows)
-                        .moved(y: pose.browLift + 0.006 * pose.lookDown)
-                    // Looking down, the eyes turn down, while the light they reflect stays nearly in place.
-                    part(.bearEyes)
-                        .scaleEffect(x: 1, y: max(pose.eyeOpenness, 0.05), anchor: Anchor.eyes)
-                        .moved(x: pose.look, y: 0.022 * pose.lookDown)
-                    part(.bearGlints)
-                        .scaleEffect(x: 1, y: max(pose.eyeOpenness, 0.05), anchor: Anchor.eyes)
-                        .moved(x: 0.6 * pose.look, y: 0.009 * pose.lookDown)
-                    part(.bearCheeks)
-                        .moved(y: -pose.squint)
-                    part(.bearMuzzle)
-                }
-                // Tipping forward moves the face down the head.
-                .moved(y: 0.018 * pose.headPitch)
-            }
-            .rotationEffect(.degrees(pose.headTilt), anchor: Anchor.neck)
-            .moved(y: pose.headLift)
+            // Behind the head, so a raised arm passes behind it to reach the brow.
+            BearArms(pose: pose)
+            BearHead(pose: pose)
+                .rotationEffect(.degrees(pose.headTilt), anchor: Anchor.neck)
+                .moved(y: pose.headLift)
             part(.bearPresent)
                 .scaleEffect(pose.presentScale * (1 + 0.16 * pose.reach), anchor: Anchor.present)
                 .rotationEffect(.degrees(pose.presentTilt), anchor: Anchor.present)
                 .moved(y: pose.handsLift + pose.presentFloat - 0.03 * pose.reach)
                 .opacity(pose.presentOpacity)
-            part(.bearPaws)
-                .scaleEffect(1 + 0.16 * pose.reach, anchor: Anchor.present)
-                .moved(y: pose.handsLift + pose.pawsLift - 0.03 * pose.reach)
+            BearPaw(side: .left, pose: pose)
+            BearPaw(side: .right, pose: pose)
         }
+        .rotationEffect(.degrees(pose.bodyWiggle), anchor: Anchor.feet)
         .aspectRatio(Self.aspectRatio, contentMode: .fit)
         // Decorative: wherever it appears, text next to it says what's going on.
         .accessibilityHidden(true)
     }
+}
 
-    private func part(_ resource: ImageResource) -> some View {
-        Image(resource)
-            .resizable()
-            .scaledToFit()
+/// Converts between the bear's drawing canvas (see BEAR_VIEWBOX in make_bear.py) and a view of any size.
+nonisolated enum BearCanvas {
+    static let origin = CGPoint(x: 150, y: 40)
+    static let size = CGSize(width: 724, height: 1090)
+
+    static func point(_ x: CGFloat, _ y: CGFloat, in viewSize: CGSize) -> CGPoint {
+        CGPoint(x: (x - origin.x) / size.width * viewSize.width, y: (y - origin.y) / size.height * viewSize.height)
     }
+
+    static func unitPoint(_ x: CGFloat, _ y: CGFloat) -> UnitPoint {
+        UnitPoint(x: (x - origin.x) / size.width, y: (y - origin.y) / size.height)
+    }
+
+    /// A point of the head's own 1024 box (see BEAR_HEAD), on the canvas.
+    static func head(_ x: CGFloat, _ y: CGFloat) -> (CGFloat, CGFloat) {
+        (512 + (x - 512) * 0.62, 40 + y * 0.62)
+    }
+}
+
+private struct BearHead: View {
+    let pose: BearPose
+
+    var body: some View {
+        ZStack {
+            part(.bearHead)
+                // Tipping forward turns the ears away, so they sink a little behind the head's top; turning
+                // the head moves them a little the other way than the face.
+                .moved(x: -0.012 * pose.headTurn, y: 0.006 * pose.headPitch)
+            ZStack {
+                part(.bearBrows)
+                    .moved(y: pose.browLift + 0.006 * pose.lookDown)
+                // Looking down, the eyes turn down, while the light they reflect stays nearly in place.
+                part(.bearEyes)
+                    .scaleEffect(x: 1, y: max(pose.eyeOpenness, 0.05), anchor: UnitPoint(x: 0.5, y: 0.245))
+                    .moved(x: pose.look + 0.012 * pose.headTurn, y: 0.022 * pose.lookDown)
+                part(.bearGlints)
+                    .scaleEffect(x: 1, y: max(pose.eyeOpenness, 0.05), anchor: UnitPoint(x: 0.5, y: 0.245))
+                    .moved(x: 0.6 * pose.look + 0.008 * pose.headTurn, y: 0.009 * pose.lookDown)
+                part(.bearCheeks)
+                    .moved(y: -pose.squint)
+                FaceDecorations(pose: pose)
+                part(.bearMuzzle)
+            }
+            // Tipping forward moves the face down the head; turning moves it sideways.
+            .moved(x: 0.035 * pose.headTurn, y: 0.018 * pose.headPitch)
+        }
+    }
+}
+
+/// Blushing cheeks and drops of sweat, on the face.
+private struct FaceDecorations: View {
+    let pose: BearPose
+
+    var body: some View {
+        Canvas { context, size in
+            if pose.blush > 0 {
+                var blushing = context
+                blushing.opacity = Double(min(1, pose.blush))
+                for x in [300.0, 724.0] {
+                    let (cx, cy) = BearCanvas.head(x, 575)
+                    let center = BearCanvas.point(cx, cy, in: size)
+                    let radius = 52 / BearCanvas.size.width * size.width
+                    let cheek = Path(ellipseIn: CGRect(x: center.x - radius, y: center.y - radius * 0.55, width: radius * 2, height: radius * 1.1))
+                    blushing.fill(cheek, with: .radialGradient(
+                        Gradient(colors: [Color(red: 1, green: 0.45, blue: 0.6).opacity(0.9), Color(red: 1, green: 0.45, blue: 0.6).opacity(0)]),
+                        center: center, startRadius: 0, endRadius: radius))
+                    // Manga-style hatching across the blush.
+                    var lines = Path()
+                    for offset in [-0.45, 0, 0.45] {
+                        let x0 = center.x + offset * radius
+                        lines.move(to: CGPoint(x: x0 - radius * 0.12, y: center.y + radius * 0.25))
+                        lines.addLine(to: CGPoint(x: x0 + radius * 0.12, y: center.y - radius * 0.25))
+                    }
+                    blushing.stroke(lines, with: .color(Color(red: 0.9, green: 0.3, blue: 0.45).opacity(0.8)),
+                                    style: StrokeStyle(lineWidth: max(1, radius * 0.07), lineCap: .round))
+                }
+            }
+            if pose.sweatOpacity > 0 {
+                var sweating = context
+                sweating.opacity = Double(min(1, pose.sweatOpacity))
+                // Three drops on the forehead, starting one after another.
+                for (index, (x, y)) in [(640.0, 230.0), (700.0, 290.0), (585.0, 270.0)].enumerated() {
+                    let progress = min(1, max(0, pose.sweat * 1.4 - CGFloat(index) * 0.2))
+                    let (cx, cy) = BearCanvas.head(x, y + progress * 120)
+                    let center = BearCanvas.point(cx, cy, in: size)
+                    let width = 22 / BearCanvas.size.width * size.width
+                    sweating.fill(Self.drop(at: center, width: width), with: .color(Color(red: 0.55, green: 0.8, blue: 0.97)))
+                    sweating.fill(Path(ellipseIn: CGRect(x: center.x - width * 0.18, y: center.y + width * 0.1, width: width * 0.22, height: width * 0.32)),
+                                  with: .color(.white.opacity(0.8)))
+                }
+            }
+        }
+        .allowsHitTesting(false)
+    }
+
+    private static func drop(at center: CGPoint, width: CGFloat) -> Path {
+        var path = Path()
+        path.move(to: CGPoint(x: center.x, y: center.y - width * 0.9))
+        path.addCurve(to: CGPoint(x: center.x, y: center.y + width * 0.55),
+                      control1: CGPoint(x: center.x + width * 0.75, y: center.y),
+                      control2: CGPoint(x: center.x + width * 0.55, y: center.y + width * 0.55))
+        path.addCurve(to: CGPoint(x: center.x, y: center.y - width * 0.9),
+                      control1: CGPoint(x: center.x - width * 0.55, y: center.y + width * 0.55),
+                      control2: CGPoint(x: center.x - width * 0.75, y: center.y))
+        return path
+    }
+}
+
+nonisolated private enum PawSide {
+    case left, right
+
+    /// Where the paw is drawn, and the shoulder its arm grows from, on the canvas.
+    var rest: CGPoint { self == .left ? CGPoint(x: 330, y: 864) : CGPoint(x: 694, y: 864) }
+    var shoulder: CGPoint { self == .left ? CGPoint(x: 300, y: 690) : CGPoint(x: 724, y: 690) }
+
+    func paw(of pose: BearPose) -> PawPose { self == .left ? pose.leftPaw : pose.rightPaw }
+
+    /// Where the paw is, with every movement of the pose, on the canvas.
+    func position(in pose: BearPose) -> CGPoint {
+        let paw = paw(of: pose)
+        let lift = (pose.handsLift + pose.pawsLift - 0.03 * pose.reach) * BearCanvas.size.height
+        return CGPoint(x: rest.x + paw.dx, y: rest.y + paw.dy + lift)
+    }
+}
+
+/// One paw, wherever the pose puts it; the right one can hold a hammer.
+private struct BearPaw: View {
+    let side: PawSide
+    let pose: BearPose
+
+    var body: some View {
+        let paw = side.paw(of: pose)
+        let position = side.position(in: pose)
+        let anchor = BearCanvas.unitPoint(side.rest.x, side.rest.y)
+        ZStack {
+            if side == .right, pose.hammerOpacity > 0 {
+                // Held upright whichever way the paw turns: handle through the paw, head up and outward.
+                Image(systemName: "hammer.fill")
+                    .resizable()
+                    .scaledToFit()
+                    .foregroundStyle(Color(red: 0.42, green: 0.45, blue: 0.5))
+                    .visualEffect { content, geometry in
+                        let point = BearCanvas.point(side.rest.x, side.rest.y, in: geometry.size)
+                        let width = 300 / BearCanvas.size.width * geometry.size.width
+                        return content
+                            .scaleEffect(width / geometry.size.width)
+                            .offset(x: point.x - geometry.size.width / 2 + width * 0.18, y: point.y - geometry.size.height / 2 - width * 0.22)
+                    }
+                    .opacity(pose.hammerOpacity)
+            }
+            Image(side == .left ? .bearPawLeft : .bearPawRight)
+                .resizable()
+                .scaledToFit()
+                .scaleEffect(paw.size * (1 + 0.16 * pose.reach), anchor: anchor)
+                .rotationEffect(.degrees(paw.angle), anchor: anchor)
+        }
+        .visualEffect { content, geometry in
+            content.offset(x: (position.x - side.rest.x) / BearCanvas.size.width * geometry.size.width,
+                           y: (position.y - side.rest.y) / BearCanvas.size.height * geometry.size.height)
+        }
+    }
+}
+
+/// The arms, from the shoulders to the paws. They only show once a paw leaves the belly; resting, the
+/// paws seem to grow out of it, as the bear is drawn. The higher a paw is raised, the further the elbow
+/// bends outward, so the arm goes around the head instead of across the face.
+private struct BearArms: View {
+    let pose: BearPose
+
+    var body: some View {
+        Canvas { context, size in
+            for side in [PawSide.left, .right] {
+                let position = side.position(in: pose)
+                let distance = hypot(position.x - side.rest.x, position.y - side.rest.y)
+                let opacity = min(1, max(0, (distance - 30) / 80))
+                guard opacity > 0 else { continue }
+                let raised = max(0, side.rest.y - position.y)
+                let outward: CGFloat = side == .left ? -1 : 1
+                let elbow = CGPoint(x: (side.shoulder.x + position.x) / 2 + outward * min(240, raised * 0.4),
+                                    y: (side.shoulder.y + position.y) / 2 + raised * 0.08)
+                var arm = Path()
+                arm.move(to: BearCanvas.point(side.shoulder.x, side.shoulder.y, in: size))
+                arm.addQuadCurve(to: BearCanvas.point(position.x, position.y, in: size),
+                                 control: BearCanvas.point(elbow.x, elbow.y, in: size))
+                let width = 118 / BearCanvas.size.width * size.width
+                var drawing = context
+                drawing.opacity = opacity
+                drawing.stroke(arm, with: .color(Color(red: 0x53 / 255, green: 0x38 / 255, blue: 0x23 / 255)),
+                               style: StrokeStyle(lineWidth: width, lineCap: .round))
+                drawing.stroke(arm, with: .color(Color(red: 0x69 / 255, green: 0x48 / 255, blue: 0x2E / 255)),
+                               style: StrokeStyle(lineWidth: width * 0.84, lineCap: .round))
+            }
+        }
+        .allowsHitTesting(false)
+    }
+}
+
+private func part(_ resource: ImageResource) -> some View {
+    Image(resource)
+        .resizable()
+        .scaledToFit()
 }
 
 private extension View {
