@@ -3,8 +3,8 @@ import SwiftUI
 extension View {
     /// Lets the bear peek out from behind the large title when the list is pulled down past its top: pulling
     /// moves the title down, and the space opening above it shows the bear from the ears down. The bear watches
-    /// the list's first entry, looking further down the further it moves away. The first time its present comes
-    /// into view, it looks at the viewer and holds the present out with a little wiggle: "Look what I've got."
+    /// the list's first entry, looking further down the further it moves away. When its present comes into view,
+    /// once per pull, it looks at the viewer and holds the present out with a little wiggle: "Look what I've got."
     ///
     /// The finger moves the list, so revealing the bear is no animation. With Reduce Motion the bear also fades
     /// in as the space opens, keeps looking straight ahead, and fades to holding out its present and back.
@@ -16,7 +16,7 @@ extension View {
 private struct PullDownBear: ViewModifier {
     @State private var pull: CGFloat = 0
     @State private var topInset: CGFloat = 0
-    /// When the bear started showing its present; it does so only once.
+    /// When the bear started showing its present; it does so once per pull.
     @State private var showStart: Date?
     @State private var hasShownPresent = false
     /// With Reduce Motion: whether the bear is holding out its present.
@@ -36,7 +36,10 @@ private struct PullDownBear: ViewModifier {
             } action: { _, new in
                 pull = max(0, new.distance)
                 topInset = new.topInset
-                if !hasShownPresent, pull >= Self.presentShows * height {
+                // Once the list has snapped back, the next pull shows the present again.
+                if pull == 0 {
+                    hasShownPresent = false
+                } else if !hasShownPresent, pull >= Self.presentShows * height {
                     hasShownPresent = true
                     showPresent()
                 }
