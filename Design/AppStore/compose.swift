@@ -53,8 +53,8 @@ let pages: [(name: String, layout: Layout, de: Caption, en: Caption)] = [
      Caption(title: "Hell oder\ndunkel", subtitle: "Ganz wie du magst."),
      Caption(title: "Light\nor dark", subtitle: "Just the way you like it.")),
     ("7-privacy", .bear,
-     Caption(title: "Deine Ideen\nbleiben bei dir", subtitle: "Kein Konto. Kein Tracking. Keine Werbung.\nDeine Daten bleiben auf Deinem Gerät."),
-     Caption(title: "Your ideas\nstay yours", subtitle: "No account. No tracking. No ads.\nYour data stays on your device.")),
+     Caption(title: "Deine Daten\nbleiben bei dir", subtitle: "Kein Konto. Kein Tracking. Keine Tricks.\nUnd auch keine Werbung."),
+     Caption(title: "Your data\nstays with you", subtitle: "No account. No tracking. No tricks.\nAnd no ads either.")),
 ]
 
 // MARK: - Colors and fonts
