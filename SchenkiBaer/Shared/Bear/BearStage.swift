@@ -68,7 +68,13 @@ struct BearStageView: View {
             .allowsHitTesting(false)
             .task(id: performance.start) {
                 let remaining = performance.start.timeIntervalSinceNow + timeline.duration
-                try? await Task.sleep(for: .seconds(remaining))
+                // Every tab has a stage view, and iOS cancels this task right away in hidden tabs. Only a wait
+                // that ran out may end the act; a cancelled one would end it before the visible tab showed it.
+                do {
+                    try await Task.sleep(for: .seconds(remaining))
+                } catch {
+                    return
+                }
                 stage.finish(startedAt: performance.start)
             }
         }
