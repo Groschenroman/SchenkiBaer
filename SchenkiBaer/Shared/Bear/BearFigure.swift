@@ -354,7 +354,7 @@ private struct BearPaw: View {
                         let width = 300 / BearCanvas.size.width * geometry.size.width
                         return content
                             .scaleEffect(width / geometry.size.width)
-                            .offset(x: point.x - geometry.size.width / 2 + width * 0.18, y: point.y - geometry.size.height / 2 - width * 0.22)
+                            .offset(x: point.x - geometry.size.width / 2 + width * 0.1, y: point.y - geometry.size.height / 2 - width * 0.12)
                     }
                     .opacity(pose.hammerOpacity)
                     .rotationEffect(.degrees(paw.angle + pose.hammerAngle), anchor: anchor)

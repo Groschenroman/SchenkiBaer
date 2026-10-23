@@ -79,7 +79,7 @@ final class ScreenshotTour: XCTestCase {
                 button.tap()
                 taps += "\(appearance) \(status) \(Date().timeIntervalSince1970)\n"
                 // Long enough for the bear's act at the bottom of the screen.
-                Thread.sleep(forTimeInterval: 4.5)
+                Thread.sleep(forTimeInterval: 5.2)
             }
             let tapsFile = URL(filePath: folder).appending(path: "taps.txt")
             let earlier = (try? String(contentsOf: tapsFile, encoding: .utf8)) ?? ""
