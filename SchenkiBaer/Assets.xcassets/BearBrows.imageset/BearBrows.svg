@@ -67,7 +67,7 @@
     </radialGradient>
   </defs><g transform="translate(512 40) scale(0.62) translate(-512 0)">
     <!-- brows, raised high in amazement -->
-    <path d="M316 368 C334 318 396 300 434 330 C398 326 352 340 316 368 Z" fill="#5F4639"/>
-    <path d="M708 368 C690 318 628 300 590 330 C626 326 672 340 708 368 Z" fill="#5F4639"/>
+    <path d="M302 352 C320 302 382 284 420 314 C384 310 338 324 302 352 Z" fill="#5F4639"/>
+    <path d="M722 352 C704 302 642 284 604 314 C640 310 686 324 722 352 Z" fill="#5F4639"/>
   </g>
 </svg>

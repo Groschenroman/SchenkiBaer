@@ -67,7 +67,7 @@
     </radialGradient>
   </defs><g transform="translate(512 40) scale(0.62) translate(-512 0)">
     <!-- cheeks narrowing the eyes from below, as in a happy smile -->
-    <ellipse cx="372" cy="490" rx="60" ry="38" fill="url(#head)"/>
-    <ellipse cx="652" cy="490" rx="60" ry="38" fill="url(#head)"/>
+    <ellipse cx="366" cy="500" rx="72" ry="44" fill="url(#head)"/>
+    <ellipse cx="658" cy="500" rx="72" ry="44" fill="url(#head)"/>
   </g>
 </svg>

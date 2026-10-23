@@ -78,18 +78,18 @@
     <!-- a tuft on top, like the ones at the neck -->
     <path d="M436 106 L462 60 L486 94 L512 34 L538 94 L562 60 L588 106 Z" fill="url(#head)"/>
     <!-- brows, raised high in amazement -->
-    <path d="M316 368 C334 318 396 300 434 330 C398 326 352 340 316 368 Z" fill="#5F4639"/>
-    <path d="M708 368 C690 318 628 300 590 330 C626 326 672 340 708 368 Z" fill="#5F4639"/>
+    <path d="M302 352 C320 302 382 284 420 314 C384 310 338 324 302 352 Z" fill="#5F4639"/>
+    <path d="M722 352 C704 302 642 284 604 314 C640 310 686 324 722 352 Z" fill="#5F4639"/>
     <!-- eyes, with their highlights -->
-    <ellipse cx="372" cy="428" rx="39" ry="45" fill="#211A16"/>
-    <ellipse cx="652" cy="428" rx="39" ry="45" fill="#211A16"/>
-    <circle cx="358" cy="410" r="14" fill="#FFFFFF" opacity="0.9"/>
-    <circle cx="638" cy="410" r="14" fill="#FFFFFF" opacity="0.9"/>
-    <circle cx="386" cy="440" r="6" fill="#FFFFFF" opacity="0.6"/>
-    <circle cx="666" cy="440" r="6" fill="#FFFFFF" opacity="0.6"/>
+    <ellipse cx="366" cy="424" rx="48" ry="56" fill="#211A16"/>
+    <ellipse cx="658" cy="424" rx="48" ry="56" fill="#211A16"/>
+    <circle cx="349" cy="402" r="17" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="641" cy="402" r="17" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="383" cy="439" r="7" fill="#FFFFFF" opacity="0.6"/>
+    <circle cx="675" cy="439" r="7" fill="#FFFFFF" opacity="0.6"/>
     <!-- cheeks narrowing the eyes from below, as in a happy smile -->
-    <ellipse cx="372" cy="490" rx="60" ry="38" fill="url(#head)"/>
-    <ellipse cx="652" cy="490" rx="60" ry="38" fill="url(#head)"/>
+    <ellipse cx="366" cy="500" rx="72" ry="44" fill="url(#head)"/>
+    <ellipse cx="658" cy="500" rx="72" ry="44" fill="url(#head)"/>
     <!-- muzzle and its shaded underside -->
     <path d="M512 440 C604 440 664 500 684 562 C704 630 684 702 602 728 C562 740 462 740 422 728
              C340 702 320 630 340 562 C360 500 420 440 512 440 Z" fill="url(#muzzle)"/>

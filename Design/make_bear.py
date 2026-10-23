@@ -64,20 +64,20 @@ def face_parts(c):
     parts = {}
     parts["Brows"] = f"""
     <!-- brows, raised high in amazement -->
-    <path d="M316 368 C334 318 396 300 434 330 C398 326 352 340 316 368 Z" fill="{c['shade']}"/>
-    <path d="M708 368 C690 318 628 300 590 330 C626 326 672 340 708 368 Z" fill="{c['shade']}"/>"""
+    <path d="M302 352 C320 302 382 284 420 314 C384 310 338 324 302 352 Z" fill="{c['shade']}"/>
+    <path d="M722 352 C704 302 642 284 604 314 C640 310 686 324 722 352 Z" fill="{c['shade']}"/>"""
     parts["Eyes"] = f"""
     <!-- eyes, with their highlights -->
-    <ellipse cx="372" cy="428" rx="39" ry="45" fill="{EYE}"/>
-    <ellipse cx="652" cy="428" rx="39" ry="45" fill="{EYE}"/>
-    <circle cx="358" cy="410" r="14" fill="#FFFFFF" opacity="0.9"/>
-    <circle cx="638" cy="410" r="14" fill="#FFFFFF" opacity="0.9"/>
-    <circle cx="386" cy="440" r="6" fill="#FFFFFF" opacity="0.6"/>
-    <circle cx="666" cy="440" r="6" fill="#FFFFFF" opacity="0.6"/>"""
+    <ellipse cx="366" cy="424" rx="48" ry="56" fill="{EYE}"/>
+    <ellipse cx="658" cy="424" rx="48" ry="56" fill="{EYE}"/>
+    <circle cx="349" cy="402" r="17" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="641" cy="402" r="17" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="383" cy="439" r="7" fill="#FFFFFF" opacity="0.6"/>
+    <circle cx="675" cy="439" r="7" fill="#FFFFFF" opacity="0.6"/>"""
     parts["Cheeks"] = f"""
     <!-- cheeks narrowing the eyes from below, as in a happy smile -->
-    <ellipse cx="372" cy="490" rx="60" ry="38" fill="url(#{c['volume']})"/>
-    <ellipse cx="652" cy="490" rx="60" ry="38" fill="url(#{c['volume']})"/>"""
+    <ellipse cx="366" cy="500" rx="72" ry="44" fill="url(#{c['volume']})"/>
+    <ellipse cx="658" cy="500" rx="72" ry="44" fill="url(#{c['volume']})"/>"""
     parts["Muzzle"] = f"""
     <!-- muzzle and its shaded underside -->
     <path d="M512 440 C604 440 664 500 684 562 C704 630 684 702 602 728 C562 740 462 740 422 728

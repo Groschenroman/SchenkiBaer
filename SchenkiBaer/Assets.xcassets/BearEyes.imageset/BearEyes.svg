@@ -67,11 +67,11 @@
     </radialGradient>
   </defs><g transform="translate(512 40) scale(0.62) translate(-512 0)">
     <!-- eyes, with their highlights -->
-    <ellipse cx="372" cy="428" rx="39" ry="45" fill="#211A16"/>
-    <ellipse cx="652" cy="428" rx="39" ry="45" fill="#211A16"/>
-    <circle cx="358" cy="410" r="14" fill="#FFFFFF" opacity="0.9"/>
-    <circle cx="638" cy="410" r="14" fill="#FFFFFF" opacity="0.9"/>
-    <circle cx="386" cy="440" r="6" fill="#FFFFFF" opacity="0.6"/>
-    <circle cx="666" cy="440" r="6" fill="#FFFFFF" opacity="0.6"/>
+    <ellipse cx="366" cy="424" rx="48" ry="56" fill="#211A16"/>
+    <ellipse cx="658" cy="424" rx="48" ry="56" fill="#211A16"/>
+    <circle cx="349" cy="402" r="17" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="641" cy="402" r="17" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="383" cy="439" r="7" fill="#FFFFFF" opacity="0.6"/>
+    <circle cx="675" cy="439" r="7" fill="#FFFFFF" opacity="0.6"/>
   </g>
 </svg>
