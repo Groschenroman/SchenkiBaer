@@ -17,7 +17,6 @@ struct LivelyBear: View {
     @State private var appearedAt: Date?
     @State private var blinks: [TimeInterval] = []
     @State private var giggledAt: Date?
-    @State private var giggles = 0
     @State private var isGiggling = false
     @State private var isShown = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -48,7 +47,6 @@ struct LivelyBear: View {
         }
         .contentShape(Rectangle())
         .onTapGesture(perform: giggle)
-        .sensoryFeedback(.impact(flexibility: .soft), trigger: giggles)
         .onAppear {
             appearedAt = .now
             blinks = Self.blinkTimes(for: scene)
@@ -59,7 +57,6 @@ struct LivelyBear: View {
     }
 
     private func giggle() {
-        giggles += 1
         if reduceMotion {
             withAnimation(.easeInOut(duration: 0.25)) { isGiggling = true }
             Task {

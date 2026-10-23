@@ -94,9 +94,6 @@ struct StatusIcon: View {
                     plays[status, default: 0] += 1
                 }
             }
-            .sensoryFeedback(trigger: status) { _, status in
-                status == .given ? .success : .selection
-            }
             .accessibilityHidden(true)
     }
 
