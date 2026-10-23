@@ -1,17 +1,14 @@
 """Draws the SchenkiBär bear as SVG, in a flat style: organic shapes, flat shade planes, no outlines.
 Prints one of: bear (the whole bear holding a present, for previewing), birthday (its head with a party hat),
 icon (the app icon: the bear's face fills the square, ears in the top corners, paws coming up from below
-holding a present), icon-dark (the same in darker tones) or icon-rounded (the icon cut to the shape iOS
-shows it in, for the README). "layers <asset catalog>" writes the bears' parts as separate images, which
+holding a present) or icon-rounded (the icon cut to the shape iOS shows it in, for the README). "layers <asset catalog>" writes the bears' parts as separate images, which
 the app stacks and animates (BearFigure.swift, BirthdayBear.swift).
 
 Regenerate the assets from the repository root:
     python3 Design/make_bear.py layers SchenkiBaer/Assets.xcassets
     swiftc -O Design/svg2png.swift -o /tmp/svg2png
     python3 Design/make_bear.py icon > /tmp/icon.svg
-    python3 Design/make_bear.py icon-dark > /tmp/icon-dark.svg
     /tmp/svg2png /tmp/icon.svg SchenkiBaer/Assets.xcassets/AppIcon.appiconset/AppIcon.png 1024 opaque
-    /tmp/svg2png /tmp/icon-dark.svg SchenkiBaer/Assets.xcassets/AppIcon.appiconset/AppIcon-Dark.png 1024 opaque
     python3 Design/make_bear.py icon-rounded > /tmp/icon-rounded.svg
     /tmp/svg2png /tmp/icon-rounded.svg Design/AppIcon-rounded.png 256
 """
@@ -20,8 +17,8 @@ import sys
 out = sys.argv[1]
 
 # Grizzly fur: a light tone where the forms bulge toward the viewer, a mid tone, shade and deep shade.
-LIGHT = dict(light="#9D6F4C", fur="#835B3D", shade="#6A482E", deep="#4D3522", volume="head")
-DARK = dict(light="#835939", fur="#69482E", shade="#533823", deep="#3C2717", volume="head")
+# The same in light and dark mode, and the same as on the privacy policy page (romka.uber.space/SchenkiBaer).
+FUR = dict(light="#835939", fur="#69482E", shade="#533823", deep="#3C2717", volume="head")
 
 MUZZLE = "#DDB58C"
 MUZZLE_SHADE = "#C4976E"
@@ -179,7 +176,7 @@ def head(c):
 def bear_parts():
     """The whole bear sitting and holding a present, as separately movable parts in drawing order.
     The app stacks them (BearFigure.swift) to animate the bear; the parts share one canvas."""
-    c = LIGHT
+    c = FUR
     parts = {}
     parts["Body"] = f"""
   <!-- feet -->
@@ -212,7 +209,7 @@ BIRTHDAY_VIEWBOX = "40 -220 944 1210"
 
 
 def birthday_parts():
-    c = LIGHT
+    c = FUR
     return {
         "Head": head(c) + face(c),
         "Hat": f"""
@@ -256,7 +253,7 @@ def rounded(icon_svg):
 
 def svg(viewbox, body):
     width, height = viewbox.split()[2:]
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{viewbox}" width="{width}" height="{height}">{defs(LIGHT)}{body}\n</svg>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{viewbox}" width="{width}" height="{height}">{defs(FUR)}{body}\n</svg>'
 
 
 def write_layers(catalog):
@@ -284,8 +281,6 @@ elif out == "birthday":
 elif out == "layers":
     write_layers(sys.argv[2])
 elif out == "icon":
-    print(icon(LIGHT))
-elif out == "icon-dark":
-    print(icon(DARK))
+    print(icon(FUR))
 elif out == "icon-rounded":
-    print(rounded(icon(LIGHT)))
+    print(rounded(icon(FUR)))

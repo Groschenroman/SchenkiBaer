@@ -70,7 +70,7 @@ The data model is kept compatible with CloudKit, so iCloud sync can be added lat
 
 ## The bear
 
-The bear is drawn by `Design/make_bear.py`, which writes it as vector images: separate layers (body, head, eyes, paws, present and so on) that the app stacks and animates, and the app icon in a light and a dark version. After changing the drawing, regenerate the assets from the repository root; the commands are at the top of the script.
+The bear is drawn by `Design/make_bear.py`, which writes it as vector images: separate layers (body, head, eyes, paws, present and so on) that the app stacks and animates, and the app icon. The fur has one palette for light and dark mode. After changing the drawing, regenerate the assets from the repository root; the commands are at the top of the script.
 
 ## License
 
