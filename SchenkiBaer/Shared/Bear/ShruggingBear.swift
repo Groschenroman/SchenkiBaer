@@ -20,7 +20,7 @@ struct SearchWithoutResults: View {
     }
 }
 
-/// The bear looking left and right, then shrugging with its present. It keeps the shrug afterwards.
+/// The bear looking left and right, then shrugging with its empty paws. It keeps the shrug afterwards.
 /// With Reduce Motion it fades in already shrugging.
 struct ShruggingBear: View {
     @State private var start: Date?
@@ -55,7 +55,7 @@ struct ShruggingBear: View {
 
     /// Waits for the keyboard to close, looks left and right, then shrugs: paws up, head down between the
     /// shoulders, brows raised.
-    private static let shrug = KeyframeTimeline(initialValue: BearPose()) {
+    private static let shrug = KeyframeTimeline(initialValue: BearPose.emptyPawed) {
         KeyframeTrack(\.look) {
             LinearKeyframe(0, duration: 0.4)
             CubicKeyframe(-0.032, duration: 0.25)
@@ -77,13 +77,14 @@ struct ShruggingBear: View {
             LinearKeyframe(0, duration: 1.85)
             SpringKeyframe(0.015, duration: 0.45)
         }
-        KeyframeTrack(\.handsLift) {
-            LinearKeyframe(0, duration: 1.85)
-            SpringKeyframe(-0.045, duration: 0.45, spring: .bouncy)
+        // Empty paws up and out.
+        KeyframeTrack(\.leftPaw) {
+            LinearKeyframe(PawPose(), duration: 1.85)
+            SpringKeyframe(BearPoseCatalog.shrug.leftPaw, duration: 0.45, spring: .bouncy)
         }
-        KeyframeTrack(\.pawsLift) {
-            LinearKeyframe(0, duration: 1.85)
-            SpringKeyframe(-0.03, duration: 0.45, spring: .bouncy)
+        KeyframeTrack(\.rightPaw) {
+            LinearKeyframe(PawPose(), duration: 1.85)
+            SpringKeyframe(BearPoseCatalog.shrug.rightPaw, duration: 0.45, spring: .bouncy)
         }
         KeyframeTrack(\.browLift) {
             LinearKeyframe(0, duration: 1.85)
