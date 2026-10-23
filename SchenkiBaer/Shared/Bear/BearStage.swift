@@ -212,6 +212,15 @@ struct BearStageView: View {
             CubicKeyframe(-60, duration: 0.3)
             CubicKeyframe(0, duration: 0.25)
         }
+        // With the fist turned palm down for the wipe, the hammer hangs head down.
+        KeyframeTrack(\.pose.hammerAngle) {
+            LinearKeyframe(0, duration: 1.2)
+            CubicKeyframe(-30, duration: 0.2)
+            CubicKeyframe(-60, duration: 0.2)
+            LinearKeyframe(-60, duration: 0.4)
+            CubicKeyframe(-30, duration: 0.3)
+            CubicKeyframe(0, duration: 0.25)
+        }
     }
 
     /// Up, fists to the chin, eyes shut, blushing and wriggling with delight, and back down.

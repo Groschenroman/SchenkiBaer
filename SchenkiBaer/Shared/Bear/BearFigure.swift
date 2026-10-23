@@ -68,8 +68,10 @@ nonisolated struct BearPose {
     /// Each paw on its own; "left" is the one on the left of the screen.
     var leftPaw = PawPose()
     var rightPaw = PawPose()
-    /// A hammer in the right paw, from 0 (none) to 1.
+    /// A hammer in the right paw, from 0 (none) to 1. It turns with the paw, plus `hammerAngle` degrees, e.g.
+    /// to hang head down from a fist turned palm down.
     var hammerOpacity: CGFloat = 0
+    var hammerAngle: Double = 0
     /// Rocks the whole bear from its feet, in degrees.
     var bodyWiggle: Double = 0
 
@@ -102,6 +104,7 @@ nonisolated struct BearPose {
             leftPaw: leftPaw.adding(other.leftPaw),
             rightPaw: rightPaw.adding(other.rightPaw),
             hammerOpacity: hammerOpacity + other.hammerOpacity,
+            hammerAngle: hammerAngle + other.hammerAngle,
             bodyWiggle: bodyWiggle + other.bodyWiggle
         )
     }
@@ -288,7 +291,7 @@ private struct BearPaw: View {
         let anchor = BearCanvas.unitPoint(side.rest.x, side.rest.y)
         ZStack {
             if side == .right, pose.hammerOpacity > 0 {
-                // Held upright whichever way the paw turns: handle through the paw, head up and outward.
+                // Handle through the paw, head up and outward, turning with the paw.
                 Image(systemName: "hammer.fill")
                     .resizable()
                     .scaledToFit()
@@ -301,6 +304,7 @@ private struct BearPaw: View {
                             .offset(x: point.x - geometry.size.width / 2 + width * 0.18, y: point.y - geometry.size.height / 2 - width * 0.22)
                     }
                     .opacity(pose.hammerOpacity)
+                    .rotationEffect(.degrees(paw.angle + pose.hammerAngle), anchor: anchor)
             }
             Image(side == .left ? .bearPawLeft : .bearPawRight)
                 .resizable()
@@ -321,31 +325,47 @@ private struct BearPaw: View {
 private struct BearArms: View {
     let pose: BearPose
 
+    /// How far the arms may reach past the bear's outline, as a fraction of its size on each side.
+    private static let margin = CGSize(width: 0.5, height: 0.25)
+
     var body: some View {
-        Canvas { context, size in
-            for side in [PawSide.left, .right] {
-                let position = side.position(in: pose)
-                let distance = hypot(position.x - side.rest.x, position.y - side.rest.y)
-                let opacity = min(1, max(0, (distance - 30) / 80))
-                guard opacity > 0 else { continue }
-                let raised = max(0, side.rest.y - position.y)
-                let outward: CGFloat = side == .left ? -1 : 1
-                let elbow = CGPoint(x: (side.shoulder.x + position.x) / 2 + outward * min(240, raised * 0.4),
-                                    y: (side.shoulder.y + position.y) / 2 + raised * 0.08)
-                var arm = Path()
-                arm.move(to: BearCanvas.point(side.shoulder.x, side.shoulder.y, in: size))
-                arm.addQuadCurve(to: BearCanvas.point(position.x, position.y, in: size),
-                                 control: BearCanvas.point(elbow.x, elbow.y, in: size))
-                let width = 118 / BearCanvas.size.width * size.width
-                var drawing = context
-                drawing.opacity = opacity
-                drawing.stroke(arm, with: .color(Color(red: 0x53 / 255, green: 0x38 / 255, blue: 0x23 / 255)),
-                               style: StrokeStyle(lineWidth: width, lineCap: .round))
-                drawing.stroke(arm, with: .color(Color(red: 0x69 / 255, green: 0x48 / 255, blue: 0x2E / 255)),
-                               style: StrokeStyle(lineWidth: width * 0.84, lineCap: .round))
+        // The canvas is larger than the bear, as a raised arm curves out past its outline and a canvas can't
+        // draw beyond its own edges.
+        GeometryReader { geometry in
+            let figure = geometry.size
+            let margin = CGSize(width: figure.width * Self.margin.width, height: figure.height * Self.margin.height)
+            Canvas { context, _ in
+                context.translateBy(x: margin.width, y: margin.height)
+                draw(in: &context, figure: figure)
             }
+            .frame(width: figure.width + 2 * margin.width, height: figure.height + 2 * margin.height)
+            .offset(x: -margin.width, y: -margin.height)
         }
         .allowsHitTesting(false)
+    }
+
+    private func draw(in context: inout GraphicsContext, figure size: CGSize) {
+        for side in [PawSide.left, .right] {
+            let position = side.position(in: pose)
+            let distance = hypot(position.x - side.rest.x, position.y - side.rest.y)
+            let opacity = min(1, max(0, (distance - 30) / 80))
+            guard opacity > 0 else { continue }
+            let raised = max(0, side.rest.y - position.y)
+            let outward: CGFloat = side == .left ? -1 : 1
+            let elbow = CGPoint(x: (side.shoulder.x + position.x) / 2 + outward * min(240, raised * 0.4),
+                                y: (side.shoulder.y + position.y) / 2 + raised * 0.08)
+            var arm = Path()
+            arm.move(to: BearCanvas.point(side.shoulder.x, side.shoulder.y, in: size))
+            arm.addQuadCurve(to: BearCanvas.point(position.x, position.y, in: size),
+                             control: BearCanvas.point(elbow.x, elbow.y, in: size))
+            let width = 118 / BearCanvas.size.width * size.width
+            var drawing = context
+            drawing.opacity = opacity
+            drawing.stroke(arm, with: .color(Color(red: 0x53 / 255, green: 0x38 / 255, blue: 0x23 / 255)),
+                           style: StrokeStyle(lineWidth: width, lineCap: .round))
+            drawing.stroke(arm, with: .color(Color(red: 0x69 / 255, green: 0x48 / 255, blue: 0x2E / 255)),
+                           style: StrokeStyle(lineWidth: width * 0.84, lineCap: .round))
+        }
     }
 }
 

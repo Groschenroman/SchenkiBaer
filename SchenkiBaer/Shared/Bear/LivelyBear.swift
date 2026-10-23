@@ -38,8 +38,11 @@ struct LivelyBear: View {
                             content.offset(y: rise * geometry.size.height)
                         }
                 }
-                // The bear rises from below its own frame, as from behind an edge.
-                .clipped()
+                // The bear rises from below its own frame, as from behind an edge; it is cut off only there, so a
+                // raised arm can reach past its frame.
+                .mask(alignment: .bottom) {
+                    Rectangle().frame(width: 2000, height: 2000)
+                }
             }
         }
         .contentShape(Rectangle())

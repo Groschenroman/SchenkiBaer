@@ -69,6 +69,8 @@ nonisolated enum BearPoseCatalog {
         var pose = BearPose.emptyPawed
         pose.rightPaw = PawPose(dx: -60, dy: -680, angle: -150)
         pose.hammerOpacity = 1
+        // The fist is turned palm down, so the hammer hangs head down.
+        pose.hammerAngle = -60
         pose.sweat = 0.4
         pose.sweatOpacity = 1
         pose.browLift = -0.01
