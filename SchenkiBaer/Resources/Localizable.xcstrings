@@ -775,12 +775,32 @@
         }
       }
     },
+    "Nach links wischen, um zu löschen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swipe left to delete"
+          }
+        }
+      }
+    },
     "Nach oben verschieben" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Move Up"
+          }
+        }
+      }
+    },
+    "Nach rechts wischen, um den Status zu ändern" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swipe right to change the status"
           }
         }
       }

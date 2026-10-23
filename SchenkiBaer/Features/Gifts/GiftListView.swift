@@ -25,6 +25,9 @@ struct GiftListView: View {
                 ForEach(filteredGifts) { gift in
                     row(for: gift)
                 }
+                if !filteredGifts.isEmpty {
+                    swipeHint
+                }
             }
             .listStyle(.plain)
             .bearPeeksWhenPulledDown()
@@ -139,6 +142,24 @@ struct GiftListView: View {
                 }
             }
         }
+    }
+
+    /// A quiet reminder below the cards of what swiping does. VoiceOver users change and delete through the
+    /// cards' actions instead, so it's hidden from them.
+    private var swipeHint: some View {
+        VStack(spacing: 6) {
+            Label("Nach rechts wischen, um den Status zu ändern", systemImage: "arrow.right")
+            Label("Nach links wischen, um zu löschen", systemImage: "arrow.left")
+        }
+        .labelStyle(SpacedLabelStyle(spacing: 6))
+        .font(.footnote)
+        .foregroundStyle(.secondary)
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 12)
+        .listRowBackground(Color.clear)
+        .listRowSeparator(.hidden)
+        .accessibilityHidden(true)
     }
 
     private func hideStatusButtons() {
