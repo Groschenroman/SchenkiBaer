@@ -176,24 +176,24 @@ struct BearStageView: View {
     private static let wipe = KeyframeTimeline(initialValue: Frame(pose: BearPose(presentOpacity: 0, hammerOpacity: 1))) {
         KeyframeTrack(\.hidden) {
             SpringKeyframe(0.22, duration: 0.5, spring: .bouncy)
-            LinearKeyframe(0.22, duration: 4.0)
+            LinearKeyframe(0.22, duration: 3.75)
             CubicKeyframe(1, duration: 0.4)
         }
         // The drops run down until the paw, on its way back across the forehead, wipes them off.
         KeyframeTrack(\.pose.sweatOpacity) {
             LinearKeyframe(0, duration: 0.4)
             CubicKeyframe(1, duration: 0.2)
-            LinearKeyframe(1, duration: 2.3)
-            CubicKeyframe(0, duration: 0.45)
+            LinearKeyframe(1, duration: 2.15)
+            CubicKeyframe(0, duration: 0.4)
         }
         KeyframeTrack(\.pose.sweat) {
             LinearKeyframe(0, duration: 0.4)
-            LinearKeyframe(0.55, duration: 2.5)
+            LinearKeyframe(0.55, duration: 2.3)
         }
         KeyframeTrack(\.pose.browLift) {
             LinearKeyframe(0, duration: 0.4)
             CubicKeyframe(0.008, duration: 0.3)
-            LinearKeyframe(0.008, duration: 2.6)
+            LinearKeyframe(0.008, duration: 2.35)
             CubicKeyframe(0, duration: 0.4)
         }
         // Up past the right of the head to the forehead's far side, slowly across to the left, back across to
@@ -202,8 +202,8 @@ struct BearStageView: View {
             LinearKeyframe(0, duration: 1.2)
             CubicKeyframe(110, duration: 0.35)
             CubicKeyframe(60, duration: 0.35)
-            CubicKeyframe(-320, duration: 0.9)
-            CubicKeyframe(60, duration: 0.7)
+            CubicKeyframe(-320, duration: 0.75)
+            CubicKeyframe(60, duration: 0.6)
             CubicKeyframe(80, duration: 0.3)
             CubicKeyframe(0, duration: 0.4)
         }
@@ -211,8 +211,8 @@ struct BearStageView: View {
             LinearKeyframe(0, duration: 1.2)
             CubicKeyframe(-420, duration: 0.35)
             CubicKeyframe(-690, duration: 0.35)
-            CubicKeyframe(-680, duration: 0.9)
-            CubicKeyframe(-685, duration: 0.7)
+            CubicKeyframe(-680, duration: 0.75)
+            CubicKeyframe(-685, duration: 0.6)
             CubicKeyframe(-420, duration: 0.3)
             CubicKeyframe(0, duration: 0.4)
         }
@@ -220,7 +220,7 @@ struct BearStageView: View {
             LinearKeyframe(0, duration: 1.2)
             CubicKeyframe(-60, duration: 0.35)
             CubicKeyframe(-150, duration: 0.35)
-            LinearKeyframe(-150, duration: 1.6)
+            LinearKeyframe(-150, duration: 1.35)
             CubicKeyframe(-60, duration: 0.3)
             CubicKeyframe(0, duration: 0.4)
         }
@@ -229,7 +229,7 @@ struct BearStageView: View {
             LinearKeyframe(0, duration: 1.2)
             CubicKeyframe(-30, duration: 0.35)
             CubicKeyframe(-60, duration: 0.35)
-            LinearKeyframe(-60, duration: 1.6)
+            LinearKeyframe(-60, duration: 1.35)
             CubicKeyframe(-30, duration: 0.3)
             CubicKeyframe(0, duration: 0.4)
         }
