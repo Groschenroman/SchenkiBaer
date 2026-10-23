@@ -3,7 +3,7 @@ import SwiftUI
 
 struct GiftRow: View {
     let gift: Gift
-    /// Off on a person's page, where the recipient is obvious.
+    /// Off on a person's page, where the recipients are obvious.
     var showsRecipient = true
     /// Single-line texts and no price, for when the status buttons squeeze the row.
     var isCompact = false
@@ -59,7 +59,7 @@ struct GiftRow: View {
     }
 
     private var details: String? {
-        let parts = [showsRecipient ? gift.recipient?.name : nil, gift.occasionText].compactMap(\.self)
+        let parts = [showsRecipient ? gift.recipientNames : nil, gift.occasionText].compactMap(\.self)
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 }

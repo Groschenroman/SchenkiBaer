@@ -56,7 +56,7 @@ struct GiftListView: View {
             .completingSearch(
                 text: $searchText,
                 prompt: "Geschenke durchsuchen",
-                candidates: gifts.flatMap { [$0.title, $0.recipient?.name, $0.occasionChoice?.title].compactMap(\.self) }
+                candidates: gifts.flatMap { [$0.title, $0.occasionChoice?.title].compactMap(\.self) + ($0.recipients ?? []).map(\.name) }
             )
             .overlay { emptyState }
             .toolbar {

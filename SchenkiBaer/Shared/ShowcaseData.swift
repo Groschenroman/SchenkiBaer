@@ -42,7 +42,7 @@ enum ShowcaseData {
         var order = 0.0
         func gift(_ de: String, _ en: String, status: GiftStatus, for person: Person, _ occasion: Occasion,
                   price: Decimal? = nil, given: Date? = nil, photo name: String? = nil) -> Gift {
-            let gift = Gift(title: text(de, en), status: status, recipient: person)
+            let gift = Gift(title: text(de, en), status: status, recipients: [person])
             gift.occasion = occasion
             gift.price = price
             gift.giftDate = given

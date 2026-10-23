@@ -16,10 +16,12 @@ final class Person {
     @Attribute(.externalStorage) var photoData: Data?
     var createdAt: Date = Date.now
 
-    /// Gifts this person receives. Inverse of `Gift.recipient`.
-    var receivedGifts: [Gift]? = []
+    /// Gifts this person receives, alone or with others. Inverse of `Gift.recipients`.
+    var giftsReceived: [Gift]? = []
     /// Gifts this person gives together with others. Inverse of `Gift.contributors`.
     var contributedGifts: [Gift]? = []
+    /// Inverse of the old `Gift.legacyRecipient`. Don't use it.
+    @Relationship(originalName: "receivedGifts") var legacyReceivedGifts: [Gift]? = []
 
     init(name: String, birthday: Date? = nil) {
         self.name = name
@@ -29,7 +31,7 @@ final class Person {
     /// Gifts already given to this person, grouped by year, newest year first.
     var givenGiftsByYear: [(year: Int, gifts: [Gift])] {
         let calendar = Calendar.current
-        let given = (receivedGifts ?? []).filter { $0.status == .given }
+        let given = (giftsReceived ?? []).filter { $0.status == .given }
         let grouped = Dictionary(grouping: given) { calendar.component(.year, from: $0.giftDate ?? $0.createdAt) }
         return grouped
             .map { year, gifts in
@@ -40,7 +42,7 @@ final class Person {
 
     /// Gifts for this person that haven't been given yet, newest first.
     var openGifts: [Gift] {
-        (receivedGifts ?? [])
+        (giftsReceived ?? [])
             .filter { $0.status != .given }
             .sorted { $0.createdAt > $1.createdAt }
     }

@@ -25,6 +25,7 @@ struct SchenkiBaerApp: App {
         }
         #endif
         let container = try! ModelContainer(for: Schema(AppSchema.models))
+        LegacyRecipients.move(in: container.mainContext)
         #if DEBUG
         // Launch with "-sampleData" (Xcode: Product > Scheme > Edit Scheme > Arguments) to fill an empty store with samples.
         if CommandLine.arguments.contains("-sampleData"),

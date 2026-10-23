@@ -92,7 +92,8 @@ struct GiftDetailView: View {
                         Text(giftDate, format: .dateTime.day().month(.wide).year())
                     }
                 }
-                if let recipient = gift.recipient {
+                // One row per recipient, each leading to their page.
+                ForEach(gift.sortedRecipients) { recipient in
                     NavigationLink(value: recipient) {
                         LabeledContent("Für", value: recipient.name)
                     }

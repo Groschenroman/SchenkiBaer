@@ -7,8 +7,8 @@ struct PersonPicker: View {
     let title: LocalizedStringKey
     @Binding var selection: Set<Person>
     var allowsMultiple = false
-    /// Left out of the list, e.g. the recipient when choosing who gives the gift together.
-    var excluded: Person?
+    /// Left out of the list, e.g. the recipients when choosing who gives the gift together.
+    var excluded: Set<Person> = []
 
     @Query private var people: [Person]
     @Environment(\.dismiss) private var dismiss
@@ -16,7 +16,7 @@ struct PersonPicker: View {
     @State private var isAddingPerson = false
 
     private var visiblePeople: [Person] {
-        Person.sorted(people.filter { $0 != excluded && $0.matches(searchText: searchText) }, by: .name)
+        Person.sorted(people.filter { !excluded.contains($0) && $0.matches(searchText: searchText) }, by: .name)
     }
 
     var body: some View {
@@ -55,7 +55,7 @@ struct PersonPicker: View {
         .completingSearch(
             text: $searchText,
             prompt: "Personen durchsuchen",
-            candidates: people.filter { $0 != excluded }.map(\.name)
+            candidates: people.filter { !excluded.contains($0) }.map(\.name)
         )
         .overlay {
             if people.isEmpty {

@@ -5,16 +5,33 @@ import Testing
 
 @MainActor
 struct PersonTests {
-    @Test func recipientUpdatesReceivedGifts() throws {
+    @Test func recipientsUpdateGiftsReceived() throws {
+        let context = try makeContext()
+        let anna = Person(name: "Anna")
+        let ben = Person(name: "Ben")
+        let gift = Gift(title: "Fondue-Set")
+        [anna, ben].forEach(context.insert)
+        context.insert(gift)
+
+        gift.recipients = [anna, ben]
+
+        #expect(anna.giftsReceived?.contains(gift) == true)
+        #expect(ben.giftsReceived?.contains(gift) == true)
+    }
+
+    @Test func oldSingleRecipientMovesIntoRecipients() throws {
         let context = try makeContext()
         let anna = Person(name: "Anna")
         let gift = Gift(title: "Buch")
         context.insert(anna)
         context.insert(gift)
+        gift.legacyRecipient = anna
 
-        gift.recipient = anna
+        LegacyRecipients.move(in: context)
 
-        #expect(anna.receivedGifts?.contains(gift) == true)
+        #expect(gift.recipients == [anna])
+        #expect(gift.legacyRecipient == nil)
+        #expect(anna.giftsReceived == [gift])
     }
 
     @Test func contributorsUpdateContributedGifts() throws {
@@ -34,7 +51,7 @@ struct PersonTests {
     @Test func deletingPersonKeepsTheirGifts() throws {
         let context = try makeContext()
         let anna = Person(name: "Anna")
-        let gift = Gift(title: "Buch", recipient: anna)
+        let gift = Gift(title: "Buch", recipients: [anna])
         context.insert(anna)
         context.insert(gift)
         try context.save()
@@ -44,7 +61,7 @@ struct PersonTests {
 
         let gifts = try context.fetch(FetchDescriptor<Gift>())
         #expect(gifts.count == 1)
-        #expect(gifts.first?.recipient == nil)
+        #expect(gifts.first?.recipients?.isEmpty == true)
     }
 
     @Test func givenGiftsAreGroupedByYearNewestFirst() throws {
@@ -56,12 +73,12 @@ struct PersonTests {
             ("Buch", date(2025, 3, 14)),
             ("Tasse", date(2025, 12, 24)),
         ].map { title, day in
-            let gift = Gift(title: title, status: .given, recipient: anna)
+            let gift = Gift(title: title, status: .given, recipients: [anna])
             gift.giftDate = day
             return gift
         }
         gifts.forEach(context.insert)
-        context.insert(Gift(title: "Noch eine Idee", recipient: anna))
+        context.insert(Gift(title: "Noch eine Idee", recipients: [anna]))
 
         let byYear = anna.givenGiftsByYear
 
@@ -74,9 +91,9 @@ struct PersonTests {
         let context = try makeContext()
         let anna = Person(name: "Anna")
         context.insert(anna)
-        context.insert(Gift(title: "Idee", recipient: anna))
-        context.insert(Gift(title: "Bestellt", status: .ordered, recipient: anna))
-        context.insert(Gift(title: "Verschenkt", status: .given, recipient: anna))
+        context.insert(Gift(title: "Idee", recipients: [anna]))
+        context.insert(Gift(title: "Bestellt", status: .ordered, recipients: [anna]))
+        context.insert(Gift(title: "Verschenkt", status: .given, recipients: [anna]))
 
         #expect(Set(anna.openGifts.map(\.title)) == ["Idee", "Bestellt"])
     }

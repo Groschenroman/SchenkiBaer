@@ -1255,6 +1255,16 @@
         }
       }
     },
+    "Zuordnung entfernen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unassign"
+          }
+        }
+      }
+    },
     "in %lld Tagen" : {
       "localizations" : {
         "de" : {

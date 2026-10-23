@@ -24,7 +24,7 @@ struct GiftListTests {
     @Test func searchFindsRecipientNotesAndOccasion() throws {
         let context = try makeContext()
         let anna = Person(name: "Anna Schmidt")
-        let gift = Gift(title: "Schal", recipient: anna)
+        let gift = Gift(title: "Schal", recipients: [anna])
         gift.notes = "Lieblingsfarbe Grün"
         gift.occasion = .other
         gift.occasionNote = "Abschied"
@@ -34,6 +34,9 @@ struct GiftListTests {
         #expect(gift.matches(status: nil, searchText: "grün"))
         #expect(gift.matches(status: nil, searchText: "abschied"))
         #expect(!gift.matches(status: .given, searchText: "anna"))
+
+        gift.recipients = [anna, Person(name: "Ben Wagner")]
+        #expect(gift.matches(status: nil, searchText: "wagner"))
     }
 
     @Test func occasionText() {
@@ -56,12 +59,13 @@ struct GiftListTests {
         let context = try makeContext()
         let anna = Person(name: "Anna")
         let ben = Person(name: "Ben")
-        let forAnna = Gift(title: "Schal", recipient: anna)
-        let forBen = Gift(title: "Konzertkarten", recipient: ben)
+        let forAnna = Gift(title: "Schal", recipients: [anna])
+        let forBen = Gift(title: "Konzertkarten", recipients: [ben])
+        let forBoth = Gift(title: "Fondue-Set", recipients: [anna, ben])
         let unassigned = Gift(title: "Buch")
-        [forAnna, forBen, unassigned].forEach(context.insert)
+        [forAnna, forBen, forBoth, unassigned].forEach(context.insert)
 
-        let result = Gift.assignable(to: anna, from: [forAnna, forBen, unassigned])
+        let result = Gift.assignable(to: anna, from: [forAnna, forBen, forBoth, unassigned])
         #expect(result.map(\.title) == ["Buch", "Konzertkarten"])
     }
 }

@@ -20,15 +20,18 @@ final class Gift {
     var giftDate: Date?
     var createdAt: Date = Date.now
 
-    /// The person who receives the gift.
-    @Relationship(inverse: \Person.receivedGifts) var recipient: Person?
+    /// The people who receive the gift, e.g. both when it's for a couple.
+    @Relationship(inverse: \Person.giftsReceived) var recipients: [Person]? = []
     /// People who give the gift together.
     @Relationship(inverse: \Person.contributedGifts) var contributors: [Person]? = []
+    /// The single recipient gifts had before they could have several. Kept so existing databases still open;
+    /// `LegacyRecipients.move(in:)` moves it into `recipients` at launch. Don't use it otherwise.
+    @Relationship(originalName: "recipient", inverse: \Person.legacyReceivedGifts) var legacyRecipient: Person?
 
-    init(title: String, status: GiftStatus = .idea, recipient: Person? = nil) {
+    init(title: String, status: GiftStatus = .idea, recipients: [Person] = []) {
         self.title = title
         self.statusRaw = status.rawValue
-        self.recipient = recipient
+        self.recipients = recipients
     }
 
     var status: GiftStatus {

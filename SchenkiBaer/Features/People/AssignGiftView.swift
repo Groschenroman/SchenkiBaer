@@ -1,7 +1,7 @@
 import SwiftData
 import SwiftUI
 
-/// Lets the user pick an existing gift and make `person` its recipient.
+/// Lets the user pick an existing gift and add `person` to its recipients.
 struct AssignGiftView: View {
     let person: Person
     @Query(sort: \Gift.createdAt, order: .reverse) private var gifts: [Gift]
@@ -16,7 +16,9 @@ struct AssignGiftView: View {
         NavigationStack {
             List(candidates) { gift in
                 Button {
-                    gift.recipient = person
+                    gift.recipients = (gift.recipients ?? []) + [person]
+                    // Someone a gift is for doesn't also chip in for it.
+                    gift.contributors = (gift.contributors ?? []).filter { $0 != person }
                     dismiss()
                 } label: {
                     GiftRow(gift: gift)

@@ -40,22 +40,22 @@ enum PreviewData {
         let clara = Person(name: "Clara Becker", birthday: calendar.date(byAdding: .year, value: -30, to: inThreeDays))
         [anna, ben, clara].forEach(context.insert)
 
-        let book = Gift(title: "Kochbuch „Levante“", recipient: anna)
+        let book = Gift(title: "Kochbuch „Levante“", recipients: [anna])
         book.price = 34
         book.occasion = .birthday
         book.urlString = "www.example.com/kochbuch"
 
-        let scarf = Gift(title: "Wollschal", status: .given, recipient: anna)
+        let scarf = Gift(title: "Wollschal", status: .given, recipients: [anna])
         scarf.price = 49.9
         scarf.occasion = .christmas
         scarf.giftDate = date(2025, 12, 24)
 
-        let concert = Gift(title: "Konzertkarten", status: .ordered, recipient: ben)
+        let concert = Gift(title: "Konzertkarten", status: .ordered, recipients: [ben])
         concert.price = 120
         concert.occasion = .birthday
         concert.contributors = [clara]
 
-        let plant = Gift(title: "Monstera", status: .given, recipient: ben)
+        let plant = Gift(title: "Monstera", status: .given, recipients: [ben])
         plant.giftDate = date(2024, 11, 2)
         plant.occasion = .birthday
         plant.photoData = samplePhoto()

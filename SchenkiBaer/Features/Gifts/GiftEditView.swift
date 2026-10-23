@@ -48,10 +48,10 @@ struct GiftEditView: View {
 
                 Section("Personen") {
                     NavigationLink {
-                        PersonPicker(title: "Für", selection: recipientSelection)
+                        PersonPicker(title: "Für", selection: $draft.recipients, allowsMultiple: true)
                     } label: {
                         LabeledContent("Für") {
-                            Text(draft.recipient?.name ?? String(localized: "Niemand"))
+                            Text(names(of: draft.recipients) ?? String(localized: "Niemand"))
                         }
                     }
                     NavigationLink {
@@ -59,11 +59,11 @@ struct GiftEditView: View {
                             title: "Gemeinsam mit",
                             selection: $draft.contributors,
                             allowsMultiple: true,
-                            excluded: draft.recipient
+                            excluded: draft.recipients
                         )
                     } label: {
                         LabeledContent("Gemeinsam mit") {
-                            Text(contributorNames ?? String(localized: "Niemand"))
+                            Text(names(of: draft.contributors.subtracting(draft.recipients)) ?? String(localized: "Niemand"))
                         }
                     }
                 }
@@ -124,17 +124,8 @@ struct GiftEditView: View {
         }
     }
 
-    /// The recipient as a selection of at most one person, for `PersonPicker`.
-    private var recipientSelection: Binding<Set<Person>> {
-        Binding {
-            Set([draft.recipient].compactMap(\.self))
-        } set: {
-            draft.recipient = $0.first
-        }
-    }
-
-    private var contributorNames: String? {
-        let names = Person.sorted(draft.contributors.filter { $0 != draft.recipient }, by: .name).map(\.name)
+    private func names(of people: Set<Person>) -> String? {
+        let names = Person.sorted(Array(people), by: .name).map(\.name)
         return names.isEmpty ? nil : names.formatted(.list(type: .and))
     }
 

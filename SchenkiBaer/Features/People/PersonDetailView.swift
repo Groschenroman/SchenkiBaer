@@ -129,6 +129,11 @@ struct PersonDetailView: View {
                     NavigationLink(value: gift) {
                         GiftRow(gift: gift)
                     }
+                    .swipeActions {
+                        unassignButton {
+                            gift.contributors = (gift.contributors ?? []).filter { $0 != person }
+                        }
+                    }
                 }
             }
         }
@@ -138,6 +143,21 @@ struct PersonDetailView: View {
         NavigationLink(value: gift) {
             GiftRow(gift: gift, showsRecipient: false)
         }
+        // Takes the gift off this person's page; the gift itself stays.
+        .swipeActions {
+            unassignButton {
+                gift.recipients = (gift.recipients ?? []).filter { $0 != person }
+            }
+        }
+    }
+
+    private func unassignButton(action: @escaping () -> Void) -> some View {
+        Button("Zuordnung entfernen", systemImage: "person.badge.minus") {
+            withAnimation {
+                action()
+            }
+        }
+        .tint(.orange)
     }
 
     private var mapsURL: URL? {
