@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Short appearances of the bear at the bottom of the screen, rising from behind the tab bar: a happy nod
-/// for a newly saved gift, and handing over the present when a gift is given. Screens ask for one with
+/// Short appearances of the bear at the bottom of the screen, rising from behind the tab bar: a happy nod for a
+/// new gift idea, and one act for each other status a gift moves to. Screens ask for one with
 /// `play(_:)`; `BearStageView` performs it.
 @Observable
 final class BearStage {
@@ -10,6 +10,23 @@ final class BearStage {
         case cheer
         /// Holds out the present and lets go of it, and the present floats away.
         case giveAway
+        /// Salutes, as if taking an order: "Understood!"
+        case salute
+        /// Sweating at work, wipes its forehead with the back of the paw that holds a hammer.
+        case wipe
+        /// Fists under the chin, eyes shut, blushing and wriggling: can't wait.
+        case blush
+
+        /// The act for a gift that has just been given `status`.
+        init(_ status: GiftStatus) {
+            switch status {
+            case .idea: self = .cheer
+            case .ordered: self = .salute
+            case .inProgress: self = .wipe
+            case .ready: self = .blush
+            case .given: self = .giveAway
+            }
+        }
     }
 
     private(set) var performance: (act: Act, start: Date)?
@@ -68,8 +85,174 @@ struct BearStageView: View {
         switch (act, reduceMotion) {
         case (.cheer, false): cheer
         case (.giveAway, false): giveAway
+        case (.salute, false): salute
+        case (.wipe, false): wipe
+        case (.blush, false): blush
         case (.cheer, true): cheerFading
         case (.giveAway, true): giveAwayFading
+        case (.salute, true): fading(to: BearPoseCatalog.salute)
+        case (.wipe, true): fading(to: BearPoseCatalog.wipe)
+        case (.blush, true): fading(to: BearPoseCatalog.blush)
+        }
+    }
+
+    /// With Reduce Motion: fades in already in `pose`, and out again.
+    private static func fading(to pose: BearPose) -> KeyframeTimeline<Frame> {
+        KeyframeTimeline(initialValue: Frame(pose: pose, hidden: 0.22, opacity: 0)) {
+            KeyframeTrack(\.opacity) {
+                LinearKeyframe(1, duration: 0.3)
+                LinearKeyframe(1, duration: 1.6)
+                LinearKeyframe(0, duration: 0.3)
+            }
+        }
+    }
+
+    /// Up, the right paw goes around the head to the brow in a salute, with a little flick, and back down.
+    private static let salute = KeyframeTimeline(initialValue: Frame(pose: .emptyPawed)) {
+        KeyframeTrack(\.hidden) {
+            SpringKeyframe(0.22, duration: 0.5, spring: .bouncy)
+            LinearKeyframe(0.22, duration: 1.5)
+            CubicKeyframe(1, duration: 0.4)
+        }
+        KeyframeTrack(\.pose.rightPaw.dx) {
+            LinearKeyframe(0, duration: 0.5)
+            CubicKeyframe(80, duration: 0.2)
+            CubicKeyframe(-39, duration: 0.2)
+            LinearKeyframe(-39, duration: 0.55)
+            CubicKeyframe(-25, duration: 0.12)
+            LinearKeyframe(-25, duration: 0.15)
+            CubicKeyframe(80, duration: 0.25)
+            CubicKeyframe(0, duration: 0.25)
+        }
+        KeyframeTrack(\.pose.rightPaw.dy) {
+            LinearKeyframe(0, duration: 0.5)
+            CubicKeyframe(-420, duration: 0.2)
+            CubicKeyframe(-649, duration: 0.2)
+            LinearKeyframe(-649, duration: 0.55)
+            CubicKeyframe(-660, duration: 0.12)
+            LinearKeyframe(-660, duration: 0.15)
+            CubicKeyframe(-420, duration: 0.25)
+            CubicKeyframe(0, duration: 0.25)
+        }
+        KeyframeTrack(\.pose.rightPaw.angle) {
+            LinearKeyframe(0, duration: 0.5)
+            CubicKeyframe(-20, duration: 0.2)
+            CubicKeyframe(-40, duration: 0.2)
+            LinearKeyframe(-40, duration: 0.55)
+            CubicKeyframe(-20, duration: 0.12)
+            LinearKeyframe(-20, duration: 0.15)
+            CubicKeyframe(-20, duration: 0.25)
+            CubicKeyframe(0, duration: 0.25)
+        }
+        KeyframeTrack(\.pose.headTilt) {
+            LinearKeyframe(0, duration: 0.7)
+            CubicKeyframe(-4, duration: 0.2)
+            LinearKeyframe(-4, duration: 0.8)
+            CubicKeyframe(0, duration: 0.3)
+        }
+        KeyframeTrack(\.pose.browLift) {
+            LinearKeyframe(0, duration: 0.7)
+            CubicKeyframe(-0.008, duration: 0.2)
+            LinearKeyframe(-0.008, duration: 0.8)
+            CubicKeyframe(0, duration: 0.3)
+        }
+    }
+
+    /// Up with a hammer in the paw and sweat running down the forehead; the back of the paw wipes it off, from
+    /// right to left, and back down.
+    private static let wipe = KeyframeTimeline(initialValue: Frame(pose: BearPose(presentOpacity: 0, hammerOpacity: 1))) {
+        KeyframeTrack(\.hidden) {
+            SpringKeyframe(0.22, duration: 0.5, spring: .bouncy)
+            LinearKeyframe(0.22, duration: 2.0)
+            CubicKeyframe(1, duration: 0.4)
+        }
+        KeyframeTrack(\.pose.sweatOpacity) {
+            LinearKeyframe(0, duration: 0.4)
+            CubicKeyframe(1, duration: 0.2)
+            LinearKeyframe(1, duration: 1.15)
+            CubicKeyframe(0, duration: 0.15)
+        }
+        KeyframeTrack(\.pose.sweat) {
+            LinearKeyframe(0, duration: 0.4)
+            LinearKeyframe(0.55, duration: 1.1)
+        }
+        KeyframeTrack(\.pose.browLift) {
+            LinearKeyframe(0, duration: 0.4)
+            CubicKeyframe(0.008, duration: 0.3)
+            LinearKeyframe(0.008, duration: 1.2)
+            CubicKeyframe(0, duration: 0.3)
+        }
+        KeyframeTrack(\.pose.rightPaw.dx) {
+            LinearKeyframe(0, duration: 1.2)
+            CubicKeyframe(80, duration: 0.2)
+            CubicKeyframe(-20, duration: 0.2)
+            CubicKeyframe(-240, duration: 0.4)
+            CubicKeyframe(80, duration: 0.3)
+            CubicKeyframe(0, duration: 0.25)
+        }
+        KeyframeTrack(\.pose.rightPaw.dy) {
+            LinearKeyframe(0, duration: 1.2)
+            CubicKeyframe(-420, duration: 0.2)
+            CubicKeyframe(-690, duration: 0.2)
+            CubicKeyframe(-680, duration: 0.4)
+            CubicKeyframe(-420, duration: 0.3)
+            CubicKeyframe(0, duration: 0.25)
+        }
+        KeyframeTrack(\.pose.rightPaw.angle) {
+            LinearKeyframe(0, duration: 1.2)
+            CubicKeyframe(-60, duration: 0.2)
+            CubicKeyframe(-150, duration: 0.2)
+            LinearKeyframe(-150, duration: 0.4)
+            CubicKeyframe(-60, duration: 0.3)
+            CubicKeyframe(0, duration: 0.25)
+        }
+    }
+
+    /// Up, fists to the chin, eyes shut, blushing and wriggling with delight, and back down.
+    private static let blush = KeyframeTimeline(initialValue: Frame(pose: .emptyPawed)) {
+        KeyframeTrack(\.hidden) {
+            SpringKeyframe(0.22, duration: 0.5, spring: .bouncy)
+            LinearKeyframe(0.22, duration: 2.0)
+            CubicKeyframe(1, duration: 0.4)
+        }
+        KeyframeTrack(\.pose.leftPaw) {
+            LinearKeyframe(PawPose(), duration: 0.5)
+            CubicKeyframe(PawPose(dx: 125, dy: -330, angle: 20, size: 0.75), duration: 0.4)
+            LinearKeyframe(PawPose(dx: 125, dy: -330, angle: 20, size: 0.75), duration: 1.2)
+            CubicKeyframe(PawPose(), duration: 0.4)
+        }
+        KeyframeTrack(\.pose.rightPaw) {
+            LinearKeyframe(PawPose(), duration: 0.5)
+            CubicKeyframe(PawPose(dx: -125, dy: -330, angle: -20, size: 0.75), duration: 0.4)
+            LinearKeyframe(PawPose(dx: -125, dy: -330, angle: -20, size: 0.75), duration: 1.2)
+            CubicKeyframe(PawPose(), duration: 0.4)
+        }
+        KeyframeTrack(\.pose.eyeOpenness) {
+            LinearKeyframe(1, duration: 0.7)
+            CubicKeyframe(0.05, duration: 0.2)
+            LinearKeyframe(0.05, duration: 1.2)
+            CubicKeyframe(1, duration: 0.2)
+        }
+        KeyframeTrack(\.pose.squint) {
+            LinearKeyframe(0, duration: 0.7)
+            CubicKeyframe(0.012, duration: 0.2)
+            LinearKeyframe(0.012, duration: 1.2)
+            CubicKeyframe(0, duration: 0.2)
+        }
+        KeyframeTrack(\.pose.blush) {
+            LinearKeyframe(0, duration: 0.8)
+            CubicKeyframe(1, duration: 0.35)
+            LinearKeyframe(1, duration: 0.95)
+            CubicKeyframe(0, duration: 0.3)
+        }
+        KeyframeTrack(\.pose.bodyWiggle) {
+            LinearKeyframe(0, duration: 1.0)
+            CubicKeyframe(-3, duration: 0.15)
+            CubicKeyframe(3, duration: 0.15)
+            CubicKeyframe(-3, duration: 0.15)
+            CubicKeyframe(3, duration: 0.15)
+            CubicKeyframe(-2, duration: 0.15)
+            CubicKeyframe(0, duration: 0.15)
         }
     }
 

@@ -78,7 +78,8 @@ final class ScreenshotTour: XCTestCase {
                 Thread.sleep(forTimeInterval: 0.6)
                 button.tap()
                 taps += "\(appearance) \(status) \(Date().timeIntervalSince1970)\n"
-                Thread.sleep(forTimeInterval: 1.8)
+                // Long enough for the bear's act at the bottom of the screen.
+                Thread.sleep(forTimeInterval: 3.2)
             }
             let tapsFile = URL(filePath: folder).appending(path: "taps.txt")
             let earlier = (try? String(contentsOf: tapsFile, encoding: .utf8)) ?? ""
@@ -101,14 +102,17 @@ final class ScreenshotTour: XCTestCase {
 
             app.launchArguments.append("-noSamples")
             app.launch()
+            try logTap("\(appearance) no-gifts")
             try shoot("7-no-gifts")
-            // Tap the bear (hidden from accessibility, so by position) to make it giggle.
-            Thread.sleep(forTimeInterval: 2)
+            // Let the bear play its scene, then tap it (hidden from accessibility, so by position) to make it giggle.
+            Thread.sleep(forTimeInterval: 6.5)
             app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.42)).tap()
             try logTap("\(appearance) giggle")
             Thread.sleep(forTimeInterval: 1.5)
             app.buttons["Personen"].tap()
+            try logTap("\(appearance) no-people")
             try shoot("8-no-people")
+            Thread.sleep(forTimeInterval: 10.5)
             app.terminate()
         }
     }

@@ -99,9 +99,7 @@ struct GiftDetailView: View {
         }
         .warmListBackground()
         .onChange(of: gift.status) { _, status in
-            if status == .given {
-                bearStage?.play(.giveAway)
-            }
+            bearStage?.play(BearStage.Act(status))
         }
         .navigationTitle(gift.title)
         .toolbar {
