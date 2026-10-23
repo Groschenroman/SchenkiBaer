@@ -1,8 +1,9 @@
 """Draws the SchenkiBär bear as SVG, in a flat style: organic shapes, flat shade planes, no outlines.
 Prints one of: bear (the whole bear holding a present, for previewing), birthday (its head with a party hat),
 icon (the app icon: the bear's face fills the square, ears in the top corners, paws coming up from below
-holding a present) or icon-dark (the same in darker tones). "layers <asset catalog>" writes the bears'
-parts as separate images, which the app stacks and animates (BearFigure.swift, BirthdayBear.swift).
+holding a present), icon-dark (the same in darker tones) or icon-rounded (the icon cut to the shape iOS
+shows it in, for the README). "layers <asset catalog>" writes the bears' parts as separate images, which
+the app stacks and animates (BearFigure.swift, BirthdayBear.swift).
 
 Regenerate the assets from the repository root:
     python3 Design/make_bear.py layers SchenkiBaer/Assets.xcassets
@@ -11,6 +12,8 @@ Regenerate the assets from the repository root:
     python3 Design/make_bear.py icon-dark > /tmp/icon-dark.svg
     /tmp/svg2png /tmp/icon.svg SchenkiBaer/Assets.xcassets/AppIcon.appiconset/AppIcon.png 1024 opaque
     /tmp/svg2png /tmp/icon-dark.svg SchenkiBaer/Assets.xcassets/AppIcon.appiconset/AppIcon-Dark.png 1024 opaque
+    python3 Design/make_bear.py icon-rounded > /tmp/icon-rounded.svg
+    /tmp/svg2png /tmp/icon-rounded.svg Design/AppIcon-rounded.png 256
 """
 import sys
 
@@ -227,6 +230,30 @@ def birthday_parts():
     }
 
 
+def squircle(size=1024, exponent=5, steps=360):
+    """The outline of an iOS app icon: a superellipse, whose corners curve more gently than a rounded rectangle."""
+    import math
+    half = size / 2
+    points = []
+    for step in range(steps):
+        angle = 2 * math.pi * step / steps
+        c, s_ = math.cos(angle), math.sin(angle)
+        x = half + half * math.copysign(abs(c) ** (2 / exponent), c)
+        y = half + half * math.copysign(abs(s_) ** (2 / exponent), s_)
+        points.append(f"{x:.1f} {y:.1f}")
+    return "M" + " L".join(points) + " Z"
+
+
+def rounded(icon_svg):
+    """The app icon cut to the shape iOS shows it in, with transparent corners, e.g. for the README."""
+    opening, _, rest = icon_svg.partition(">")
+    body = rest.rsplit("</svg>", 1)[0]
+    return f"""{opening}>
+  <clipPath id="squircle"><path d="{squircle()}"/></clipPath>
+  <g clip-path="url(#squircle)">{body}  </g>
+</svg>"""
+
+
 def svg(viewbox, body):
     width, height = viewbox.split()[2:]
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{viewbox}" width="{width}" height="{height}">{defs(LIGHT)}{body}\n</svg>'
@@ -260,3 +287,5 @@ elif out == "icon":
     print(icon(LIGHT))
 elif out == "icon-dark":
     print(icon(DARK))
+elif out == "icon-rounded":
+    print(rounded(icon(LIGHT)))
