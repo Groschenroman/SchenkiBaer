@@ -60,7 +60,7 @@ def face(c):
 
 def face_parts(c):
     """The face as separately movable parts, in drawing order: each brow, each eye, each eye's highlights,
-    cheeks (the fur that narrows the eyes from below), muzzle (with nose and chin tuft) and mouth."""
+    cheeks (the fur that narrows the eyes from below), muzzle (with chin tuft), nose and mouth."""
     parts = {}
     # Each brow on its own, so one can be raised.
     parts["BrowLeft"] = f"""
@@ -89,12 +89,13 @@ def face_parts(c):
              C340 702 320 630 340 562 C360 500 420 440 512 440 Z" fill="url(#muzzle)"/>
     <path d="M346 640 C366 700 438 738 512 738 C586 738 658 700 678 640
              C646 692 584 708 512 708 C440 708 378 692 346 640 Z" fill="{MUZZLE_SHADE}"/>
-    <!-- nose -->
-    <path d="M436 522 C436 486 588 486 588 522 C588 562 548 594 512 598 C476 594 436 562 436 522 Z" fill="{NOSE}"/>
-    <ellipse cx="488" cy="510" rx="30" ry="11" fill="{NOSE_SHINE}"/>
     <!-- chin tuft -->
     <path d="M428 736 L448 774 L470 748 L490 790 L512 754 L534 790 L554 748 L576 774 L596 736
              C566 744 458 744 428 736 Z" fill="{c['shade']}"/>"""
+    # The nose on its own, so it can give way to a profile nose when the head turns sideways.
+    parts["Nose"] = f"""
+    <path d="M436 522 C436 486 588 486 588 522 C588 562 548 594 512 598 C476 594 436 562 436 522 Z" fill="{NOSE}"/>
+    <ellipse cx="488" cy="510" rx="30" ry="11" fill="{NOSE_SHINE}"/>"""
     # The mouth on its own, so it can twist while the bear ponders.
     parts["Mouth"] = f"""
     <!-- one smiling curve below the nose -->

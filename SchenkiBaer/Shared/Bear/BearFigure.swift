@@ -200,6 +200,7 @@ private struct BearHead: View {
         let sideways = abs(turn)
         // The eye on the side the head turns toward goes around the side of the head; it fades out in profile.
         let farEyeOpacity = Double(1 - min(1, max(0, (sideways - 0.55) / 0.35)))
+        let profile = Double(min(1, max(0, (sideways - 0.5) / 0.4)))
         ZStack {
             // The ears slide toward the back of the head.
             part(.bearEars)
@@ -230,10 +231,18 @@ private struct BearHead: View {
             // The snout sticks out furthest: in profile it reaches past the head's outline.
             ZStack {
                 part(.bearMuzzle)
-                part(.bearMouth)
-                    .scaleEffect(x: 1 - 0.25 * abs(pose.mouthTwist), anchor: Self.mouth)
-                    .rotationEffect(.degrees(22 * pose.mouthTwist), anchor: Self.mouth)
-                    .moved(x: 0.03 * pose.mouthTwist, y: -0.004 * abs(pose.mouthTwist))
+                // Nose and mouth seen from the front give way to the profile ones as the head turns sideways.
+                ZStack {
+                    part(.bearNose)
+                    part(.bearMouth)
+                        .scaleEffect(x: 1 - 0.25 * abs(pose.mouthTwist), anchor: Self.mouth)
+                        .rotationEffect(.degrees(22 * pose.mouthTwist), anchor: Self.mouth)
+                        .moved(x: 0.03 * pose.mouthTwist, y: -0.004 * abs(pose.mouthTwist))
+                }
+                .opacity(1 - profile)
+                ProfileSnout()
+                    .scaleEffect(x: turn < 0 ? -1 : 1, anchor: .center)
+                    .opacity(profile)
             }
             .scaleEffect(x: 1 - 0.3 * sideways, anchor: .center)
             // Tipping forward moves the face down the head.
@@ -254,6 +263,36 @@ private struct BearHead: View {
                 .scaleEffect(x: 1, y: max(openness, 0.05), anchor: anchor)
                 .moved(x: 0.6 * pose.look, y: 0.009 * pose.lookDown)
         }
+    }
+}
+
+/// Nose and mouth seen in profile, facing right: a triangular nose and half a smile, both at the snout's
+/// outer edge. Drawn in the head's own 1024 box (see BEAR_HEAD in make_bear.py).
+private struct ProfileSnout: View {
+    var body: some View {
+        Canvas { context, size in
+            func point(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
+                let (cx, cy) = BearCanvas.head(x, y)
+                return BearCanvas.point(cx, cy, in: size)
+            }
+            let nose = Color(red: 0x2A / 255, green: 0x21 / 255, blue: 0x1D / 255)
+            let scale = size.width / BearCanvas.size.width * 0.62
+            var triangle = Path()
+            triangle.move(to: point(584, 486))
+            triangle.addLine(to: point(674, 488))
+            triangle.addLine(to: point(688, 592))
+            triangle.closeSubpath()
+            context.fill(triangle, with: .color(nose))
+            context.stroke(triangle, with: .color(nose), style: StrokeStyle(lineWidth: 16 * scale, lineJoin: .round))
+            let shine = point(630, 506)
+            context.fill(Path(ellipseIn: CGRect(x: shine.x - 14 * scale, y: shine.y - 6 * scale, width: 28 * scale, height: 12 * scale)),
+                         with: .color(Color(red: 0x4F / 255, green: 0x43 / 255, blue: 0x3E / 255)))
+            var mouth = Path()
+            mouth.move(to: point(688, 622))
+            mouth.addQuadCurve(to: point(604, 664), control: point(678, 684))
+            context.stroke(mouth, with: .color(nose), style: StrokeStyle(lineWidth: 12 * scale, lineCap: .round))
+        }
+        .allowsHitTesting(false)
     }
 }
 
