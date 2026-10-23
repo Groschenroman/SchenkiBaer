@@ -40,3 +40,15 @@ extension GiftStatus {
         }
     }
 }
+
+/// Icon and title side by side with the given space between them.
+struct SpacedLabelStyle: LabelStyle {
+    var spacing: CGFloat
+
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: spacing) {
+            configuration.icon
+            configuration.title
+        }
+    }
+}
