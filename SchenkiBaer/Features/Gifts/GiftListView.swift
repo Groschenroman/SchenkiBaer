@@ -6,6 +6,8 @@ struct GiftListView: View {
     @Query(sort: \Gift.createdAt, order: .reverse) private var gifts: [Gift]
     @State private var statusFilter: GiftStatus?
     @State private var searchText = ""
+    /// The gift and people pages open in this tab.
+    @State private var path: [Route] = []
     @State private var isAddingGift = false
     @State private var giftToDelete: Gift?
     /// The gift whose status buttons are showing, if any.
@@ -20,7 +22,7 @@ struct GiftListView: View {
     }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path.withoutLoops) {
             List {
                 ForEach(filteredGifts) { gift in
                     row(for: gift)
@@ -46,13 +48,7 @@ struct GiftListView: View {
             .onChange(of: statusFilter) { hideStatusButtons() }
             .warmListBackground()
             .navigationTitle("Geschenke")
-            .navigationDestination(for: Gift.self) { gift in
-                GiftDetailView(gift: gift)
-                    .navigationTransition(.zoom(sourceID: gift.persistentModelID, in: cardTransition))
-            }
-            .navigationDestination(for: Person.self) { person in
-                PersonDetailView(person: person)
-            }
+            .routeDestinations(cardTransition: cardTransition)
             .completingSearch(
                 text: $searchText,
                 prompt: "Geschenke durchsuchen",
@@ -83,6 +79,8 @@ struct GiftListView: View {
                 }
             }
         }
+        // Only on the list itself; on a gift's or person's page, swiping right goes back.
+        .swipesBetweenTabs(isEnabled: path.isEmpty)
     }
 
     private func row(for gift: Gift) -> some View {
@@ -98,7 +96,7 @@ struct GiftListView: View {
                 }
                 .transition(reduceMotion ? .opacity : .move(edge: .leading).combined(with: .opacity))
             }
-            NavigationLink(value: gift) {
+            NavigationLink(value: Route.gift(gift)) {
                 GiftCard(gift: gift, isCompact: isRevealed)
                     .matchedTransitionSource(id: gift.persistentModelID, in: cardTransition)
             }

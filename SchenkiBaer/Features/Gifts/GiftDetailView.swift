@@ -94,7 +94,7 @@ struct GiftDetailView: View {
                 }
                 // One row per recipient, each leading to their page.
                 ForEach(gift.sortedRecipients) { recipient in
-                    NavigationLink(value: recipient) {
+                    NavigationLink(value: Route.person(recipient)) {
                         LabeledContent("Für", value: recipient.name)
                     }
                 }

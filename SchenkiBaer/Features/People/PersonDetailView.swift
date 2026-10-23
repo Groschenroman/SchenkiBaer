@@ -126,7 +126,7 @@ struct PersonDetailView: View {
         if let contributed = person.contributedGifts, !contributed.isEmpty {
             Section("Schenkt mit") {
                 ForEach(contributed.sorted { $0.createdAt > $1.createdAt }) { gift in
-                    NavigationLink(value: gift) {
+                    NavigationLink(value: Route.gift(gift)) {
                         GiftRow(gift: gift)
                     }
                     .swipeActions {
@@ -140,7 +140,7 @@ struct PersonDetailView: View {
     }
 
     private func giftLink(_ gift: Gift) -> some View {
-        NavigationLink(value: gift) {
+        NavigationLink(value: Route.gift(gift)) {
             GiftRow(gift: gift, showsRecipient: false)
         }
         // Takes the gift off this person's page; the gift itself stays.

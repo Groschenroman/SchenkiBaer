@@ -6,6 +6,8 @@ struct PersonListView: View {
     @Query private var people: [Person]
     @State private var sortOrder = PersonSortOrder.name
     @State private var searchText = ""
+    /// The gift and people pages open in this tab.
+    @State private var path: [Route] = []
     @State private var isAddingPerson = false
     @State private var personToDelete: Person?
 
@@ -14,10 +16,10 @@ struct PersonListView: View {
     }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path.withoutLoops) {
             List {
                 ForEach(visiblePeople) { person in
-                    NavigationLink(value: person) {
+                    NavigationLink(value: Route.person(person)) {
                         PersonRow(person: person)
                             // Stretched, so every card is as wide as the list.
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -38,12 +40,7 @@ struct PersonListView: View {
             .bearPeeksWhenPulledDown()
             .warmListBackground()
             .navigationTitle("Personen")
-            .navigationDestination(for: Person.self) { person in
-                PersonDetailView(person: person)
-            }
-            .navigationDestination(for: Gift.self) { gift in
-                GiftDetailView(gift: gift)
-            }
+            .routeDestinations()
             .completingSearch(
                 text: $searchText,
                 prompt: "Personen durchsuchen",
@@ -84,6 +81,8 @@ struct PersonListView: View {
                 Text("Die Geschenke dieser Person bleiben erhalten.")
             }
         }
+        // Only on the list itself; on a person's or gift's page, swiping right goes back.
+        .swipesBetweenTabs(isEnabled: path.isEmpty)
     }
 
     @ViewBuilder

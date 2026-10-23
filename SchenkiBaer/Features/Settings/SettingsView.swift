@@ -38,6 +38,7 @@ struct SettingsView: View {
                 OccasionsView()
             }
         }
+        .swipesBetweenTabs()
     }
 }
 
