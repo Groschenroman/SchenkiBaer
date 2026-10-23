@@ -94,6 +94,8 @@ struct GiftEditView: View {
                 Section("Notizen") {
                     TextField("Notizen", text: $draft.notes, axis: .vertical)
                         .lineLimit(3...)
+                        // Notes are ordinary sentences, unlike the names and titles around them.
+                        .autocorrectionDisabled(false)
                 }
             }
             // Names, titles and notes are often brand names or personal words autocorrect would mangle.
