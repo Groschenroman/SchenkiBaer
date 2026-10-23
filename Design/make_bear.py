@@ -281,7 +281,9 @@ def svg(viewbox, body):
 def write_layers(catalog):
     """Writes each part as its own vector image set, named Bear<Part> and BirthdayBear<Part>."""
     import json, os
-    layers = [("Bear" + name, svg(BEAR_VIEWBOX, part)) for name, part in bear_parts().items()]
+    # Nose and mouth are drawn by the app itself (BearFigure.swift), with the same shapes, so they can change
+    # into their profile shapes as the head turns.
+    layers = [("Bear" + name, svg(BEAR_VIEWBOX, part)) for name, part in bear_parts().items() if name not in ("Nose", "Mouth")]
     layers += [("BirthdayBear" + name, svg(BIRTHDAY_VIEWBOX, part)) for name, part in birthday_parts().items()]
     for name, content in layers:
         folder = os.path.join(catalog, name + ".imageset")

@@ -200,7 +200,8 @@ private struct BearHead: View {
         let sideways = abs(turn)
         // The eye on the side the head turns toward goes around the side of the head; it fades out in profile.
         let farEyeOpacity = Double(1 - min(1, max(0, (sideways - 0.55) / 0.35)))
-        let profile = Double(min(1, max(0, (sideways - 0.5) / 0.4)))
+        // How far nose and mouth have changed from their front shapes toward their profile ones.
+        let profile = min(1, sideways / 0.9)
         ZStack {
             // The ears slide toward the back of the head.
             part(.bearEars)
@@ -231,18 +232,12 @@ private struct BearHead: View {
             // The snout sticks out furthest: in profile it reaches past the head's outline.
             ZStack {
                 part(.bearMuzzle)
-                // Nose and mouth seen from the front give way to the profile ones as the head turns sideways.
-                ZStack {
-                    part(.bearNose)
-                    part(.bearMouth)
-                        .scaleEffect(x: 1 - 0.25 * abs(pose.mouthTwist), anchor: Self.mouth)
-                        .rotationEffect(.degrees(22 * pose.mouthTwist), anchor: Self.mouth)
-                        .moved(x: 0.03 * pose.mouthTwist, y: -0.004 * abs(pose.mouthTwist))
-                }
-                .opacity(1 - profile)
-                ProfileSnout()
-                    .scaleEffect(x: turn < 0 ? -1 : 1, anchor: .center)
-                    .opacity(profile)
+                // Nose and mouth change shape as the head turns, from the front ones to the profile ones.
+                SnoutNose(profile: profile, facingRight: turn >= 0)
+                SnoutMouth(profile: profile, facingRight: turn >= 0)
+                    .scaleEffect(x: 1 - 0.25 * abs(pose.mouthTwist), anchor: Self.mouth)
+                    .rotationEffect(.degrees(22 * pose.mouthTwist), anchor: Self.mouth)
+                    .moved(x: 0.03 * pose.mouthTwist, y: -0.004 * abs(pose.mouthTwist))
             }
             .scaleEffect(x: 1 - 0.3 * sideways, anchor: .center)
             // Tipping forward moves the face down the head.
@@ -266,33 +261,119 @@ private struct BearHead: View {
     }
 }
 
-/// Nose and mouth seen in profile, facing right: a triangular nose and half a smile, both at the snout's
-/// outer edge. Drawn in the head's own 1024 box (see BEAR_HEAD in make_bear.py).
-private struct ProfileSnout: View {
+/// The nose, from the front a rounded shape, in profile a triangle at the snout's outer edge. In between, its
+/// outline changes point by point, so it stays one nose throughout the turn. Drawn in the head's own 1024 box
+/// (see BEAR_HEAD in make_bear.py; the front shape is the one drawn there).
+private struct SnoutNose: View {
+    /// 0 is the front nose, 1 the profile one.
+    let profile: CGFloat
+    let facingRight: Bool
+
+    private static let samples = 14
+
     var body: some View {
         Canvas { context, size in
-            func point(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
-                let (cx, cy) = BearCanvas.head(x, y)
-                return BearCanvas.point(cx, cy, in: size)
-            }
+            let outline = Self.outline(profile: profile, facingRight: facingRight)
+            var path = Path()
+            path.addLines(outline.map { SnoutGeometry.point($0, in: size) })
+            path.closeSubpath()
             let nose = Color(red: 0x2A / 255, green: 0x21 / 255, blue: 0x1D / 255)
-            let scale = size.width / BearCanvas.size.width * 0.62
-            var triangle = Path()
-            triangle.move(to: point(584, 486))
-            triangle.addLine(to: point(674, 488))
-            triangle.addLine(to: point(688, 592))
-            triangle.closeSubpath()
-            context.fill(triangle, with: .color(nose))
-            context.stroke(triangle, with: .color(nose), style: StrokeStyle(lineWidth: 16 * scale, lineJoin: .round))
-            let shine = point(630, 506)
-            context.fill(Path(ellipseIn: CGRect(x: shine.x - 14 * scale, y: shine.y - 6 * scale, width: 28 * scale, height: 12 * scale)),
+            let scale = SnoutGeometry.scale(in: size)
+            context.fill(path, with: .color(nose))
+            context.stroke(path, with: .color(nose), style: StrokeStyle(lineWidth: 6 * scale, lineJoin: .round))
+            // The shine moves and shrinks with the nose.
+            let center = SnoutGeometry.mix(CGPoint(x: 488, y: 510), SnoutGeometry.side(CGPoint(x: 630, y: 506), facingRight), profile)
+            let width = (60 + (28 - 60) * profile) * scale, height = (22 + (12 - 22) * profile) * scale
+            let shine = SnoutGeometry.point(center, in: size)
+            context.fill(Path(ellipseIn: CGRect(x: shine.x - width / 2, y: shine.y - height / 2, width: width, height: height)),
                          with: .color(Color(red: 0x4F / 255, green: 0x43 / 255, blue: 0x3E / 255)))
-            var mouth = Path()
-            mouth.move(to: point(688, 622))
-            mouth.addQuadCurve(to: point(604, 664), control: point(678, 684))
-            context.stroke(mouth, with: .color(nose), style: StrokeStyle(lineWidth: 12 * scale, lineCap: .round))
         }
         .allowsHitTesting(false)
+    }
+
+    /// The front outline's three curves (top, right side down to the tip, tip back to the left) each match one
+    /// side of the profile triangle (top, front edge, back), so the outline keeps its order while it changes.
+    private static func outline(profile: CGFloat, facingRight: Bool) -> [CGPoint] {
+        let front: [[CGPoint]] = [
+            [CGPoint(x: 436, y: 522), CGPoint(x: 436, y: 486), CGPoint(x: 588, y: 486), CGPoint(x: 588, y: 522)],
+            [CGPoint(x: 588, y: 522), CGPoint(x: 588, y: 562), CGPoint(x: 548, y: 594), CGPoint(x: 512, y: 598)],
+            [CGPoint(x: 512, y: 598), CGPoint(x: 476, y: 594), CGPoint(x: 436, y: 562), CGPoint(x: 436, y: 522)],
+        ]
+        let corners = [CGPoint(x: 584, y: 486), CGPoint(x: 674, y: 488), CGPoint(x: 688, y: 592)]
+        var points: [CGPoint] = []
+        for segment in 0..<3 {
+            let start = SnoutGeometry.side(corners[segment], facingRight)
+            let end = SnoutGeometry.side(corners[(segment + 1) % 3], facingRight)
+            for step in 0..<samples {
+                let t = CGFloat(step) / CGFloat(samples)
+                let curve = front[segment]
+                // Mirrored with the triangle when facing left, so both outlines run the same way round and the
+                // nose doesn't fold over itself halfway.
+                let a = SnoutGeometry.side(SnoutGeometry.cubic(curve[0], curve[1], curve[2], curve[3], t), facingRight)
+                points.append(SnoutGeometry.mix(a, SnoutGeometry.mix(start, end, t), profile))
+            }
+        }
+        return points
+    }
+}
+
+/// The mouth, from the front a smiling U, in profile half of one at the snout's outer edge; in between it
+/// changes point by point. Drawn like `SnoutNose`.
+private struct SnoutMouth: View {
+    let profile: CGFloat
+    let facingRight: Bool
+
+    private static let samples = 18
+
+    var body: some View {
+        Canvas { context, size in
+            var path = Path()
+            for step in 0...Self.samples {
+                let t = CGFloat(step) / CGFloat(Self.samples)
+                // From the end of the U on the side the bear faces toward the other end.
+                let a = SnoutGeometry.cubic(CGPoint(x: 566, y: 622), CGPoint(x: 548, y: 668), CGPoint(x: 476, y: 668), CGPoint(x: 458, y: 622), t)
+                let b = SnoutGeometry.quad(CGPoint(x: 688, y: 622), CGPoint(x: 678, y: 684), CGPoint(x: 604, y: 664), t)
+                let front = facingRight ? a : CGPoint(x: 1024 - a.x, y: a.y)
+                let point = SnoutGeometry.point(SnoutGeometry.mix(front, SnoutGeometry.side(b, facingRight), profile), in: size)
+                step == 0 ? path.move(to: point) : path.addLine(to: point)
+            }
+            context.stroke(path, with: .color(Color(red: 0x2A / 255, green: 0x21 / 255, blue: 0x1D / 255)),
+                           style: StrokeStyle(lineWidth: 12 * SnoutGeometry.scale(in: size), lineCap: .round, lineJoin: .round))
+        }
+        .allowsHitTesting(false)
+    }
+}
+
+nonisolated private enum SnoutGeometry {
+    /// A point of the head's 1024 box, in a view the size of the bear's canvas.
+    static func point(_ p: CGPoint, in size: CGSize) -> CGPoint {
+        let (x, y) = BearCanvas.head(p.x, p.y)
+        return BearCanvas.point(x, y, in: size)
+    }
+
+    /// How many view points one unit of the head's box is.
+    static func scale(in size: CGSize) -> CGFloat {
+        size.width / BearCanvas.size.width * 0.62
+    }
+
+    /// A profile point for the side the bear faces; the shapes are drawn facing right.
+    static func side(_ p: CGPoint, _ facingRight: Bool) -> CGPoint {
+        facingRight ? p : CGPoint(x: 1024 - p.x, y: p.y)
+    }
+
+    static func mix(_ a: CGPoint, _ b: CGPoint, _ t: CGFloat) -> CGPoint {
+        CGPoint(x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t)
+    }
+
+    static func cubic(_ p0: CGPoint, _ p1: CGPoint, _ p2: CGPoint, _ p3: CGPoint, _ t: CGFloat) -> CGPoint {
+        let u = 1 - t
+        return CGPoint(x: u * u * u * p0.x + 3 * u * u * t * p1.x + 3 * u * t * t * p2.x + t * t * t * p3.x,
+                       y: u * u * u * p0.y + 3 * u * u * t * p1.y + 3 * u * t * t * p2.y + t * t * t * p3.y)
+    }
+
+    static func quad(_ p0: CGPoint, _ p1: CGPoint, _ p2: CGPoint, _ t: CGFloat) -> CGPoint {
+        let u = 1 - t
+        return CGPoint(x: u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x, y: u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y)
     }
 }
 
