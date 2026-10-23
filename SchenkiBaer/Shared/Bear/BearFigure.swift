@@ -129,18 +129,21 @@ struct BearFigure: View {
         ZStack {
             part(.bearBody)
                 .scaleEffect(x: 1, y: pose.breath, anchor: Anchor.feet)
-            // Behind the head, so a raised arm passes behind it to reach the brow.
-            BearArms(pose: pose)
             BearHead(pose: pose)
                 .rotationEffect(.degrees(pose.headTilt), anchor: Anchor.neck)
                 .moved(y: pose.headLift)
-            part(.bearPresent)
-                .scaleEffect(pose.presentScale * (1 + 0.16 * pose.reach), anchor: Anchor.present)
-                .rotationEffect(.degrees(pose.presentTilt), anchor: Anchor.present)
-                .moved(y: pose.handsLift + pose.presentFloat - 0.03 * pose.reach)
-                .opacity(pose.presentOpacity)
-            BearPaw(side: .left, pose: pose)
-            BearPaw(side: .right, pose: pose)
+            // In front of head and body, as arms raised toward the viewer are.
+            BearArms(pose: pose)
+            // The paws tilt with the present they hold, so wiggling it moves them too.
+            ZStack {
+                part(.bearPresent)
+                    .scaleEffect(pose.presentScale * (1 + 0.16 * pose.reach), anchor: Anchor.present)
+                    .moved(y: pose.handsLift + pose.presentFloat - 0.03 * pose.reach)
+                    .opacity(pose.presentOpacity)
+                BearPaw(side: .left, pose: pose)
+                BearPaw(side: .right, pose: pose)
+            }
+            .rotationEffect(.degrees(pose.presentTilt), anchor: Anchor.present)
         }
         .rotationEffect(.degrees(pose.bodyWiggle), anchor: Anchor.feet)
         .aspectRatio(Self.aspectRatio, contentMode: .fit)

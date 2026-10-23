@@ -58,7 +58,7 @@ nonisolated enum BearPoseCatalog {
     /// A salute with the right paw at the brow: "Understood!"
     static let salute: BearPose = {
         var pose = BearPose.emptyPawed
-        pose.rightPaw = PawPose(dx: -39, dy: -649, angle: -40)
+        pose.rightPaw = PawPose(dx: 45, dy: -665, angle: -55)
         pose.headTilt = -4
         pose.browLift = -0.008
         return pose
