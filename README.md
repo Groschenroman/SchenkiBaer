@@ -1,5 +1,5 @@
-<p align="center">
-  <img src="SchenkiBaer/Assets.xcassets/AppIcon.appiconset/AppIcon.png" width="128" alt="SchenkiBär app icon: a bear holding a present" style="border-radius: 10px;">
+<p align="center" style="border-radius: 10px;">
+  <img src="SchenkiBaer/Assets.xcassets/AppIcon.appiconset/AppIcon.png" width="128" alt="SchenkiBär app icon: a bear holding a present">
 </p>
 
 # SchenkiBär
