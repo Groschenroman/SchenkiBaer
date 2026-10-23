@@ -394,6 +394,16 @@
         }
       }
     },
+    "Fastenbrechen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eid al-Fitr"
+          }
+        }
+      }
+    },
     "Feiertage" : {
       "localizations" : {
         "en" : {
@@ -1241,16 +1251,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Turns"
-          }
-        }
-      }
-    },
-    "Zuckerfest" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eid al-Fitr"
           }
         }
       }

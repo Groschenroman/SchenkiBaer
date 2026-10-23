@@ -46,7 +46,7 @@ nonisolated enum Occasion: String, CaseIterable, Identifiable, Codable {
         case .easter: "Ostern"
         case .hanukkah: "Chanukka"
         case .purim: "Purim"
-        case .eidAlFitr: "Zuckerfest"
+        case .eidAlFitr: "Fastenbrechen"
         case .eidAlAdha: "Opferfest"
         case .newroz: "Newroz"
         case .other: "Sonstiges"
