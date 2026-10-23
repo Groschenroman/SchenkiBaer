@@ -33,22 +33,16 @@ final class AppStoreScreenshots: XCTestCase {
                 let url = URL(filePath: folder).appending(path: "\(language.code)-\(name).png")
                 try XCUIScreen.main.screenshot().pngRepresentation.write(to: url)
             }
-            func launch(appearance: String) -> XCUIApplication {
+            func launch(appearance: String, extra: [String] = []) -> XCUIApplication {
                 let app = XCUIApplication()
                 app.launchArguments = ["-uiTesting", "-showcase", "-showcasePhotos", photos, "-AppleLanguages",
-                                       "(\(language.code))", "-AppleLocale", language.locale, "-appearance", appearance]
+                                       "(\(language.code))", "-AppleLocale", language.locale, "-appearance", appearance] + extra
                 app.launch()
                 return app
             }
 
             var app = launch(appearance: "dark")
             try shoot("1-gifts", after: 2)
-
-            // A card swiped right, its status buttons showing.
-            app.cells.containing(.staticText, identifier: language.teapot).firstMatch.swipeRight()
-            try shoot("3-status", after: 1)
-            app.cells.containing(.staticText, identifier: language.teapot).firstMatch.swipeLeft()
-            Thread.sleep(forTimeInterval: 0.6)
 
             app.cells.containing(.staticText, identifier: language.book).firstMatch.tap()
             try shoot("2-gift")
@@ -64,6 +58,13 @@ final class AppStoreScreenshots: XCTestCase {
             let middle = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
             middle.press(forDuration: 0.05, thenDragTo: middle.withOffset(CGVector(dx: 0, dy: -420)), withVelocity: .slow, thenHoldForDuration: 0.2)
             try shoot("5-person")
+            app.terminate()
+
+            // A card swiped right, its status buttons showing, and the bear blushing below, held at that moment.
+            app = launch(appearance: "dark", extra: ["-showcaseBlushingBear", "1.5"])
+            Thread.sleep(forTimeInterval: 1.5)
+            app.cells.containing(.staticText, identifier: language.teapot).firstMatch.swipeRight()
+            try shoot("3-status", after: 1)
             app.terminate()
 
             app = launch(appearance: "light")

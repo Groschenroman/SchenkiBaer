@@ -59,7 +59,7 @@ enum ShowcaseData {
         escapeRoom.contributors = [anjuma]
         _ = gift("Teekanne aus Ton", "Clay teapot", status: .ready, for: clara, .birthday, price: 45)
         let book = gift("Buch: „Beautiful Trouble“", "Book: \u{201C}Beautiful Trouble\u{201D}", status: .ready,
-                        for: orkan, .birthday, price: 25, photo: "pocket-book.jpg")
+                        for: orkan, .eidAlAdha, price: 25, photo: "pocket-book.jpg")
         book.contributors = [hatice]
         book.urlString = "www.example.com/beautiful-trouble"
         book.notes = text("Taschenbuchausgabe, zusammen mit Hatice.", "Paperback edition, together with Hatice.")

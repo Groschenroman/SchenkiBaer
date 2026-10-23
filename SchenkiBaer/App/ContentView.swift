@@ -19,6 +19,11 @@ struct ContentView: View {
             }
         }
         .environment(bearStage)
+        .onAppear {
+            if BearStageView.heldTime != nil {
+                bearStage.play(.blush)
+            }
+        }
     }
 }
 

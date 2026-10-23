@@ -53,7 +53,7 @@ struct BearStageView: View {
         if let performance = stage.performance {
             let timeline = Self.timeline(for: performance.act, reduceMotion: reduceMotion)
             TimelineView(.animation) { context in
-                let frame = timeline.value(time: context.date.timeIntervalSince(performance.start))
+                let frame = timeline.value(time: Self.heldTime ?? context.date.timeIntervalSince(performance.start))
                 BearFigure(pose: frame.pose)
                     .visualEffect { content, geometry in
                         content.offset(y: frame.hidden * geometry.size.height)
@@ -75,10 +75,23 @@ struct BearStageView: View {
                 } catch {
                     return
                 }
+                // A held act stays on screen.
+                if Self.heldTime != nil { return }
                 stage.finish(startedAt: performance.start)
             }
         }
     }
+
+    /// For the App Store screenshots: launching with "-showcaseBlushingBear 1.5" plays the blushing act right away,
+    /// held at that second (see ContentView), so the screenshot of a swiped card shows the bear too.
+    static let heldTime: TimeInterval? = {
+        #if DEBUG
+        // Launch arguments arrive as text.
+        UserDefaults.standard.string(forKey: "showcaseBlushingBear").flatMap(TimeInterval.init)
+        #else
+        nil
+        #endif
+    }()
 
     /// One moment of an act: the bear's pose, how much of it is hidden below the edge, and its opacity.
     nonisolated struct Frame {
