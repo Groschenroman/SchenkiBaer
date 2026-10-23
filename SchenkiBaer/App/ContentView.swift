@@ -3,6 +3,7 @@ import SwiftUI
 
 struct ContentView: View {
     @State private var bearStage = BearStage()
+    @Environment(\.modelContext) private var modelContext
 
     var body: some View {
         TabView {
@@ -19,6 +20,14 @@ struct ContentView: View {
             }
         }
         .environment(bearStage)
+        #if DEBUG
+        .task {
+            // The showcase gifts' photos can only be drawn once the app has launched.
+            if ShowcaseData.isRequested {
+                ShowcaseData.addPhotos(in: modelContext)
+            }
+        }
+        #endif
     }
 }
 

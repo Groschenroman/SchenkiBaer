@@ -53,7 +53,7 @@ struct BearStageView: View {
         if let performance = stage.performance {
             let timeline = Self.timeline(for: performance.act, reduceMotion: reduceMotion)
             TimelineView(.animation) { context in
-                let frame = timeline.value(time: context.date.timeIntervalSince(performance.start))
+                let frame = timeline.value(time: Self.frozenTime ?? context.date.timeIntervalSince(performance.start))
                 BearFigure(pose: frame.pose)
                     .visualEffect { content, geometry in
                         content.offset(y: frame.hidden * geometry.size.height)
@@ -79,6 +79,16 @@ struct BearStageView: View {
             }
         }
     }
+
+    /// For the App Store screenshots: launching with "-freezeBearActs 1.5" holds every act at that second, so a
+    /// screenshot catches the same moment however long the tap and the capture take.
+    private static let frozenTime: TimeInterval? = {
+        #if DEBUG
+        UserDefaults.standard.object(forKey: "freezeBearActs") as? TimeInterval
+        #else
+        nil
+        #endif
+    }()
 
     /// One moment of an act: the bear's pose, how much of it is hidden below the edge, and its opacity.
     nonisolated struct Frame {

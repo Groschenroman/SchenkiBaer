@@ -1,0 +1,25 @@
+# App Store screenshots
+
+`Screenshots/` holds the finished images for App Store Connect: seven per language (`de-…`, `en-…`), 1320 × 2868 pixels, the size of the 6.9" iPhone display, which Apple scales down for smaller iPhones.
+
+To make them again, from the repository root:
+
+```sh
+S=/tmp/schenkibaer-store
+
+# 1. Raw screenshots on the iPhone 18 Pro Max Simulator, with a clean status bar
+xcrun simctl boot "iPhone 18 Pro Max"
+xcrun simctl status_bar "iPhone 18 Pro Max" override --time "9:41" --wifiBars 3 --cellularBars 4 --batteryState charged --batteryLevel 100
+TEST_RUNNER_STORE_SCREENSHOT_DIR=$S/raw xcodebuild test -project SchenkiBaer.xcodeproj -scheme SchenkiBaer \
+  -destination 'platform=iOS Simulator,name=iPhone 18 Pro Max' -only-testing:SchenkiBaerUITests/AppStoreScreenshots
+
+# 2. The bear art
+swiftc -O Design/svg2png.swift -o $S/svg2png
+python3 Design/make_bear.py bear > $S/bear.svg && $S/svg2png $S/bear.svg $S/art/bear.png 900
+python3 Design/make_bear.py birthday > $S/birthday.svg && $S/svg2png $S/birthday.svg $S/art/birthday.png 900
+
+# 3. Frame them: background, caption, phone, bear
+swift Design/AppStore/compose.swift $S/raw $S/art Design/AppStore/Screenshots
+```
+
+Make the folders (`$S/raw`, `$S/art`) first. The captions are in `compose.swift`; the UI test launches the app with `-showcase`, whose sample data (in `SchenkiBaer/Shared/ShowcaseData.swift`) follows the app's language.
