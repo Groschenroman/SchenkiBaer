@@ -6,9 +6,10 @@ import SwiftUI
 /// its giggling face and back.
 struct LivelyBear: View {
     enum Scene {
-        /// No gifts yet: looks at one empty paw, then the other, and shrugs at the viewer.
+        /// No gifts yet: ponders, one arm across its chest, scratching its head, one brow up, mouth twisted.
         case gifts
-        /// No people yet: looks out for someone far to the left and to the right, shading its eyes, and shrugs.
+        /// No people yet: fists on its hips, turns its head to look out to one side, then all the way to the
+        /// other, back to the viewer, and shrugs.
         case people
     }
 
@@ -108,8 +109,9 @@ struct LivelyBear: View {
         let start = rise.duration
         let scripted: [TimeInterval]
         switch scene {
-        case .gifts: scripted = [5.0, 5.3]
-        case .people: scripted = [0.2, 5.9, 6.2, 8.8, 9.1]
+        // Twice while looking out to one side, three times to the other; both scenes end blinking twice.
+        case .gifts: scripted = [2.4, 2.7]
+        case .people: scripted = [1.15, 1.4, 2.7, 2.98, 3.26, 6.0, 6.3]
         }
         var times = scripted.map { start + $0 }
         var time = start + script(for: scene).duration + 1.5
@@ -138,195 +140,83 @@ struct LivelyBear: View {
         }
     }
 
-    /// Looks down at its empty paws, at one, then the other, back up at the viewer, and shrugs.
+    /// Ponders for two seconds: crosses one arm in front of its chest and scratches the side of its head with
+    /// the other paw, one brow raised, eyes up, mouth twisted to one side; then stands still again.
     private static let giftsScript = KeyframeTimeline(initialValue: BearPose.emptyPawed) {
-        KeyframeTrack(\.lookDown) {
-            CubicKeyframe(1, duration: 0.5)
-            LinearKeyframe(1, duration: 1.7)
+        KeyframeTrack(\.leftPaw) {
+            CubicKeyframe(BearPoseCatalog.ponder.leftPaw, duration: 0.4)
+            LinearKeyframe(BearPoseCatalog.ponder.leftPaw, duration: 1.2)
+            CubicKeyframe(PawPose(), duration: 0.4)
+        }
+        // Up to the side of the head, a few little scratches, and down.
+        KeyframeTrack(\.rightPaw) {
+            CubicKeyframe(BearPoseCatalog.ponder.rightPaw, duration: 0.4)
+            CubicKeyframe(Self.scratch, duration: 0.15)
+            CubicKeyframe(BearPoseCatalog.ponder.rightPaw, duration: 0.15)
+            CubicKeyframe(Self.scratch, duration: 0.15)
+            CubicKeyframe(BearPoseCatalog.ponder.rightPaw, duration: 0.15)
+            CubicKeyframe(Self.scratch, duration: 0.15)
+            CubicKeyframe(BearPoseCatalog.ponder.rightPaw, duration: 0.15)
+            CubicKeyframe(Self.scratch, duration: 0.15)
+            CubicKeyframe(BearPoseCatalog.ponder.rightPaw, duration: 0.15)
+            CubicKeyframe(PawPose(), duration: 0.4)
+        }
+        KeyframeTrack(\.browRightLift) {
+            CubicKeyframe(BearPoseCatalog.ponder.browRightLift, duration: 0.35)
+            LinearKeyframe(BearPoseCatalog.ponder.browRightLift, duration: 1.25)
             CubicKeyframe(0, duration: 0.4)
         }
-        KeyframeTrack(\.headPitch) {
-            CubicKeyframe(0.8, duration: 0.6)
-            LinearKeyframe(0.8, duration: 1.6)
-            CubicKeyframe(0, duration: 0.5)
+        KeyframeTrack(\.lookDown) {
+            CubicKeyframe(BearPoseCatalog.ponder.lookDown, duration: 0.35)
+            LinearKeyframe(BearPoseCatalog.ponder.lookDown, duration: 1.25)
+            CubicKeyframe(0, duration: 0.4)
         }
         KeyframeTrack(\.look) {
-            LinearKeyframe(0, duration: 0.6)
-            CubicKeyframe(-0.02, duration: 0.25)
-            LinearKeyframe(-0.02, duration: 0.55)
-            CubicKeyframe(0.02, duration: 0.3)
-            LinearKeyframe(0.02, duration: 0.5)
-            CubicKeyframe(0, duration: 0.3)
-        }
-        KeyframeTrack(\.headTurn) {
-            LinearKeyframe(0, duration: 0.65)
-            CubicKeyframe(-0.35, duration: 0.35)
-            LinearKeyframe(-0.35, duration: 0.4)
-            CubicKeyframe(0.35, duration: 0.45)
-            LinearKeyframe(0.35, duration: 0.35)
+            CubicKeyframe(BearPoseCatalog.ponder.look, duration: 0.35)
+            LinearKeyframe(BearPoseCatalog.ponder.look, duration: 1.25)
             CubicKeyframe(0, duration: 0.4)
         }
-        // Each paw lifts and turns a little while the bear looks at it.
-        KeyframeTrack(\.leftPaw.dy) {
-            LinearKeyframe(0, duration: 0.6)
-            SpringKeyframe(-30, duration: 0.3)
-            LinearKeyframe(-30, duration: 0.5)
-            SpringKeyframe(0, duration: 0.3)
-            LinearKeyframe(0, duration: 1.2)
-            SpringKeyframe(-190, duration: 0.5, spring: .bouncy)
-            LinearKeyframe(-190, duration: 0.8)
-            CubicKeyframe(0, duration: 0.5)
+        KeyframeTrack(\.mouthTwist) {
+            CubicKeyframe(BearPoseCatalog.ponder.mouthTwist, duration: 0.35)
+            LinearKeyframe(BearPoseCatalog.ponder.mouthTwist, duration: 1.25)
+            CubicKeyframe(0, duration: 0.4)
         }
-        KeyframeTrack(\.rightPaw.dy) {
-            LinearKeyframe(0, duration: 1.4)
-            SpringKeyframe(-30, duration: 0.3)
-            LinearKeyframe(-30, duration: 0.5)
-            SpringKeyframe(0, duration: 0.3)
-            LinearKeyframe(0, duration: 0.4)
-            SpringKeyframe(-190, duration: 0.5, spring: .bouncy)
-            LinearKeyframe(-190, duration: 0.8)
-            CubicKeyframe(0, duration: 0.5)
+        KeyframeTrack(\.headTilt) {
+            CubicKeyframe(BearPoseCatalog.ponder.headTilt, duration: 0.35)
+            LinearKeyframe(BearPoseCatalog.ponder.headTilt, duration: 1.25)
+            CubicKeyframe(0, duration: 0.4)
         }
-        KeyframeTrack(\.leftPaw.angle) {
-            LinearKeyframe(0, duration: 0.6)
-            SpringKeyframe(-10, duration: 0.3)
-            LinearKeyframe(-10, duration: 0.5)
-            SpringKeyframe(0, duration: 0.3)
-            LinearKeyframe(0, duration: 1.2)
-            SpringKeyframe(-45, duration: 0.5)
-            LinearKeyframe(-45, duration: 0.8)
-            CubicKeyframe(0, duration: 0.5)
-        }
-        KeyframeTrack(\.rightPaw.angle) {
-            LinearKeyframe(0, duration: 1.4)
-            SpringKeyframe(10, duration: 0.3)
-            LinearKeyframe(10, duration: 0.5)
-            SpringKeyframe(0, duration: 0.3)
-            LinearKeyframe(0, duration: 0.4)
-            SpringKeyframe(45, duration: 0.5)
-            LinearKeyframe(45, duration: 0.8)
-            CubicKeyframe(0, duration: 0.5)
-        }
-        // The shrug: paws out, shoulders up, head tilted, brows raised.
-        KeyframeTrack(\.leftPaw.dx) {
-            LinearKeyframe(0, duration: 2.9)
-            SpringKeyframe(-85, duration: 0.5, spring: .bouncy)
-            LinearKeyframe(-85, duration: 0.8)
-            CubicKeyframe(0, duration: 0.5)
-        }
-        KeyframeTrack(\.rightPaw.dx) {
-            LinearKeyframe(0, duration: 2.9)
-            SpringKeyframe(85, duration: 0.5, spring: .bouncy)
-            LinearKeyframe(85, duration: 0.8)
-            CubicKeyframe(0, duration: 0.5)
-        }
-        Self.shrugHead(after: 2.9)
     }
 
-    /// Blinks, looks out for someone far to the left, shading its eyes with its paw, then to the right, back at
-    /// the viewer, blinks twice and shrugs.
+    /// The scratching paw at the top of a stroke.
+    private static let scratch = PawPose(dx: 76, dy: -638, angle: -42)
+
+    /// Puts its fists on its hips and turns its head to look out to the left, in profile, blinking twice; then
+    /// all the way round to the right, blinking three times; back to the viewer; and shrugs.
     private static let peopleScript = KeyframeTimeline(initialValue: BearPose.emptyPawed) {
+        KeyframeTrack(\.leftPaw) {
+            CubicKeyframe(BearPoseCatalog.akimbo.leftPaw, duration: 0.5)
+            LinearKeyframe(BearPoseCatalog.akimbo.leftPaw, duration: 3.6)
+            SpringKeyframe(BearPoseCatalog.shrug.leftPaw, duration: 0.5, spring: .bouncy)
+            LinearKeyframe(BearPoseCatalog.shrug.leftPaw, duration: 0.6)
+            CubicKeyframe(PawPose(), duration: 0.5)
+        }
+        KeyframeTrack(\.rightPaw) {
+            CubicKeyframe(BearPoseCatalog.akimbo.rightPaw, duration: 0.5)
+            LinearKeyframe(BearPoseCatalog.akimbo.rightPaw, duration: 3.6)
+            SpringKeyframe(BearPoseCatalog.shrug.rightPaw, duration: 0.5, spring: .bouncy)
+            LinearKeyframe(BearPoseCatalog.shrug.rightPaw, duration: 0.6)
+            CubicKeyframe(PawPose(), duration: 0.5)
+        }
         KeyframeTrack(\.headTurn) {
-            LinearKeyframe(0, duration: 0.6)
+            LinearKeyframe(0, duration: 0.5)
             CubicKeyframe(-1, duration: 0.6)
-            LinearKeyframe(-1, duration: 1.4)
-            CubicKeyframe(1, duration: 0.9)
-            LinearKeyframe(1, duration: 1.4)
-            CubicKeyframe(0, duration: 0.7)
-        }
-        KeyframeTrack(\.look) {
-            LinearKeyframe(0, duration: 0.6)
-            CubicKeyframe(-0.03, duration: 0.5)
-            LinearKeyframe(-0.03, duration: 1.5)
-            CubicKeyframe(0.03, duration: 0.8)
-            LinearKeyframe(0.03, duration: 1.5)
-            CubicKeyframe(0, duration: 0.6)
-        }
-        KeyframeTrack(\.squint) {
-            LinearKeyframe(0, duration: 1.0)
-            CubicKeyframe(0.006, duration: 0.3)
-            LinearKeyframe(0.006, duration: 3.6)
-            CubicKeyframe(0, duration: 0.3)
-        }
-        // The left paw goes up around the outside of the head to the brow, and back down the same way.
-        KeyframeTrack(\.leftPaw.dx) {
-            LinearKeyframe(0, duration: 0.6)
-            CubicKeyframe(-80, duration: 0.35)
-            CubicKeyframe(70, duration: 0.35)
-            LinearKeyframe(70, duration: 1.3)
-            CubicKeyframe(-80, duration: 0.3)
-            CubicKeyframe(0, duration: 0.35)
-            // The shrug.
-            LinearKeyframe(0, duration: 3.3)
-            SpringKeyframe(-85, duration: 0.5, spring: .bouncy)
-            LinearKeyframe(-85, duration: 0.8)
+            LinearKeyframe(-1, duration: 0.5)
+            CubicKeyframe(1, duration: 1.0)
+            LinearKeyframe(1, duration: 1.0)
             CubicKeyframe(0, duration: 0.5)
         }
-        KeyframeTrack(\.leftPaw.dy) {
-            LinearKeyframe(0, duration: 0.6)
-            CubicKeyframe(-420, duration: 0.35)
-            CubicKeyframe(-664, duration: 0.35)
-            LinearKeyframe(-664, duration: 1.3)
-            CubicKeyframe(-420, duration: 0.3)
-            CubicKeyframe(0, duration: 0.35)
-            // The shrug.
-            LinearKeyframe(0, duration: 3.3)
-            SpringKeyframe(-190, duration: 0.5, spring: .bouncy)
-            LinearKeyframe(-190, duration: 0.8)
-            CubicKeyframe(0, duration: 0.5)
-        }
-        KeyframeTrack(\.leftPaw.angle) {
-            LinearKeyframe(0, duration: 0.6)
-            CubicKeyframe(40, duration: 0.35)
-            CubicKeyframe(80, duration: 0.35)
-            LinearKeyframe(80, duration: 1.3)
-            CubicKeyframe(40, duration: 0.3)
-            CubicKeyframe(0, duration: 0.35)
-            // The shrug.
-            LinearKeyframe(0, duration: 3.3)
-            SpringKeyframe(-45, duration: 0.5)
-            LinearKeyframe(-45, duration: 0.8)
-            CubicKeyframe(0, duration: 0.5)
-        }
-        // Then the right paw, mirrored.
-        KeyframeTrack(\.rightPaw.dx) {
-            LinearKeyframe(0, duration: 2.9)
-            CubicKeyframe(80, duration: 0.35)
-            CubicKeyframe(-70, duration: 0.35)
-            LinearKeyframe(-70, duration: 1.3)
-            CubicKeyframe(80, duration: 0.3)
-            CubicKeyframe(0, duration: 0.35)
-            // The shrug.
-            LinearKeyframe(0, duration: 1.0)
-            SpringKeyframe(85, duration: 0.5, spring: .bouncy)
-            LinearKeyframe(85, duration: 0.8)
-            CubicKeyframe(0, duration: 0.5)
-        }
-        KeyframeTrack(\.rightPaw.dy) {
-            LinearKeyframe(0, duration: 2.9)
-            CubicKeyframe(-420, duration: 0.35)
-            CubicKeyframe(-664, duration: 0.35)
-            LinearKeyframe(-664, duration: 1.3)
-            CubicKeyframe(-420, duration: 0.3)
-            CubicKeyframe(0, duration: 0.35)
-            LinearKeyframe(0, duration: 1.0)
-            SpringKeyframe(-190, duration: 0.5, spring: .bouncy)
-            LinearKeyframe(-190, duration: 0.8)
-            CubicKeyframe(0, duration: 0.5)
-        }
-        KeyframeTrack(\.rightPaw.angle) {
-            LinearKeyframe(0, duration: 2.9)
-            CubicKeyframe(-40, duration: 0.35)
-            CubicKeyframe(-80, duration: 0.35)
-            LinearKeyframe(-80, duration: 1.3)
-            CubicKeyframe(-40, duration: 0.3)
-            CubicKeyframe(0, duration: 0.35)
-            LinearKeyframe(0, duration: 1.0)
-            SpringKeyframe(45, duration: 0.5)
-            LinearKeyframe(45, duration: 0.8)
-            CubicKeyframe(0, duration: 0.5)
-        }
-        Self.shrugHead(after: 6.6)
+        Self.shrugHead(after: 4.1)
     }
 
     /// The head's part of a shrug starting at `start`: shoulders up (head down between them), head tilted,

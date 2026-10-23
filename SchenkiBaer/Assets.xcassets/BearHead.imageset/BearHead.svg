@@ -66,11 +66,6 @@
       <stop offset="1" stop-color="#C4976E"/>
     </radialGradient>
   </defs><g transform="translate(512 40) scale(0.62) translate(-512 0)">
-    <!-- ears behind the head -->
-    <circle cx="220" cy="180" r="140" fill="url(#ear)"/>
-    <circle cx="804" cy="180" r="140" fill="url(#earRight)"/>
-    <ellipse cx="240" cy="200" rx="78" ry="72" fill="#3C2717"/>
-    <ellipse cx="784" cy="200" rx="78" ry="72" fill="#3C2717"/>
     <!-- head with fur tufts at the cheeks, rounded by its gradient -->
     <path d="M512 90 C760 90 930 200 960 420 C985 600 940 760 860 840 L905 880 L830 878 L852 935 L770 905
              C700 960 600 985 512 985 C424 985 324 960 254 905 L172 935 L194 878 L119 880 L164 840

@@ -13,45 +13,39 @@ nonisolated enum BearPoseCatalog {
         return pose
     }()
 
-    /// Looking down at the left paw on its belly.
-    static let lookAtLeftPaw: BearPose = {
+    /// Pondering: one arm across the chest, the other paw scratching the side of the head, one brow raised,
+    /// eyes up, mouth twisted to one side.
+    static let ponder: BearPose = {
         var pose = BearPose.emptyPawed
-        pose.lookDown = 1
-        pose.headPitch = 0.8
-        pose.look = -0.02
-        pose.headTurn = -0.35
-        pose.leftPaw = PawPose(dy: -30, angle: -10)
+        pose.leftPaw = PawPose(dx: 300, dy: -150, angle: 75, elbowOut: -60)
+        pose.rightPaw = PawPose(dx: 76, dy: -654, angle: -30)
+        pose.browRightLift = -0.022
+        pose.lookDown = -0.7
+        pose.look = 0.012
+        pose.mouthTwist = 1
+        pose.headTilt = -3
         return pose
     }()
 
-    /// Looking down at the right paw.
-    static let lookAtRightPaw: BearPose = {
+    /// Fists on the hips, elbows out.
+    static let akimbo: BearPose = {
         var pose = BearPose.emptyPawed
-        pose.lookDown = 1
-        pose.headPitch = 0.8
-        pose.look = 0.02
-        pose.headTurn = 0.35
-        pose.rightPaw = PawPose(dy: -30, angle: 10)
+        pose.leftPaw = PawPose(dx: -100, dy: -30, angle: -20, size: 0.8, elbowOut: 120)
+        pose.rightPaw = PawPose(dx: 100, dy: -30, angle: 20, size: 0.8, elbowOut: 120)
         return pose
     }()
 
-    /// Looking into the far distance on the left of the screen, shading the eyes with the left paw.
+    /// Fists on the hips, head turned in profile toward the left edge of the screen.
     static let lookOutLeft: BearPose = {
-        var pose = BearPose.emptyPawed
+        var pose = akimbo
         pose.headTurn = -1
-        pose.look = -0.03
-        pose.squint = 0.006
-        pose.leftPaw = PawPose(dx: 70, dy: -664, angle: 80)
         return pose
     }()
 
-    /// The same to the right.
+    /// The same toward the right.
     static let lookOutRight: BearPose = {
-        var pose = BearPose.emptyPawed
+        var pose = akimbo
         pose.headTurn = 1
-        pose.look = 0.03
-        pose.squint = 0.006
-        pose.rightPaw = PawPose(dx: -70, dy: -664, angle: -80)
         return pose
     }()
 
@@ -98,7 +92,7 @@ nonisolated enum BearPoseCatalog {
     }()
 
     static let all: [(String, BearPose)] = [
-        ("0-clasped", clasped), ("1-rest", .emptyPawed), ("2-shrug", shrug), ("3-left-paw", lookAtLeftPaw), ("4-right-paw", lookAtRightPaw),
+        ("0-clasped", clasped), ("1-rest", .emptyPawed), ("2-shrug", shrug), ("3-ponder", ponder), ("4-akimbo", akimbo),
         ("5-out-left", lookOutLeft), ("6-out-right", lookOutRight), ("7-salute", salute), ("8-wipe", wipe), ("9-blush", blush),
     ]
 }

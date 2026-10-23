@@ -9,21 +9,25 @@ nonisolated struct PawPose {
     var angle: Double = 0
     /// 1 is open, smaller curls it into a fist.
     var size: CGFloat = 1
+    /// Bends the elbow further outward (or, negative, inward), in canvas units, e.g. for fists on the hips.
+    var elbowOut: CGFloat = 0
 
     func adding(_ other: PawPose) -> PawPose {
-        PawPose(dx: dx + other.dx, dy: dy + other.dy, angle: angle + other.angle, size: size * other.size)
+        PawPose(dx: dx + other.dx, dy: dy + other.dy, angle: angle + other.angle, size: size * other.size,
+                elbowOut: elbowOut + other.elbowOut)
     }
 }
 
 /// So a whole paw position can be a keyframe.
 nonisolated extension PawPose: Animatable {
-    var animatableData: AnimatablePair<AnimatablePair<CGFloat, CGFloat>, AnimatablePair<Double, CGFloat>> {
-        get { AnimatablePair(AnimatablePair(dx, dy), AnimatablePair(angle, size)) }
+    var animatableData: AnimatablePair<AnimatablePair<CGFloat, CGFloat>, AnimatablePair<Double, AnimatablePair<CGFloat, CGFloat>>> {
+        get { AnimatablePair(AnimatablePair(dx, dy), AnimatablePair(angle, AnimatablePair(size, elbowOut))) }
         set {
             dx = newValue.first.first
             dy = newValue.first.second
             angle = newValue.second.first
-            size = newValue.second.second
+            size = newValue.second.second.first
+            elbowOut = newValue.second.second.second
         }
     }
 }
@@ -35,16 +39,21 @@ nonisolated struct BearPose {
     var breath: CGFloat = 1
     var headLift: CGFloat = 0
     var headTilt: Double = 0
-    /// Turns the head sideways, from -1 (to the left edge of the screen) to 1 (to the right).
+    /// Turns the head sideways, from -1 (in profile, facing the left edge of the screen) to 1 (facing the right).
     var headTurn: CGFloat = 0
     var browLift: CGFloat = 0
+    /// Raises one brow on its own, on top of `browLift`; upwards negative, like `browLift`.
+    var browLeftLift: CGFloat = 0
+    var browRightLift: CGFloat = 0
+    /// Twists the mouth to one side, as when pondering, from -1 to 1.
+    var mouthTwist: CGFloat = 0
     /// 1 is open, 0 closed.
     var eyeOpenness: CGFloat = 1
     /// Closes the eye on the left of the screen alone, from 0 (open) to 1 (shut in a wink).
     var wink: CGFloat = 0
     /// Where the eyes look, sideways, as a fraction of the bear's width; right is positive.
     var look: CGFloat = 0
-    /// How far the eyes look down, from 0 (straight ahead) to 1 (as far down as they go).
+    /// How far the eyes look down, from 0 (straight ahead) to 1 (as far down as they go); negative looks up.
     var lookDown: CGFloat = 0
     /// How far the head tips forward to look down, from 0 to 1.
     var headPitch: CGFloat = 0
@@ -88,6 +97,9 @@ nonisolated struct BearPose {
             headTilt: headTilt + other.headTilt,
             headTurn: headTurn + other.headTurn,
             browLift: browLift + other.browLift,
+            browLeftLift: browLeftLift + other.browLeftLift,
+            browRightLift: browRightLift + other.browRightLift,
+            mouthTwist: mouthTwist + other.mouthTwist,
             eyeOpenness: eyeOpenness * other.eyeOpenness,
             wink: wink + other.wink,
             look: look + other.look,
@@ -177,40 +189,70 @@ nonisolated enum BearCanvas {
     }
 }
 
+/// The head. Turning it sideways is drawn as a pseudo-3D turn in 2D: the face's features slide toward the
+/// side it turns to and narrow, the snout moves out to the edge of the head, the eye turning away fades out,
+/// and the ears slide toward the back of the head.
 private struct BearHead: View {
     let pose: BearPose
 
     var body: some View {
+        let turn = min(1, max(-1, pose.headTurn))
+        let sideways = abs(turn)
+        // The eye on the side the head turns toward goes around the side of the head; it fades out in profile.
+        let farEyeOpacity = Double(1 - min(1, max(0, (sideways - 0.55) / 0.35)))
         ZStack {
+            // The ears slide toward the back of the head.
+            part(.bearEars)
+                .scaleEffect(x: 1 - 0.3 * sideways, anchor: .center)
+                // Tipping forward turns the ears away, so they sink a little behind the head's top.
+                .moved(x: -0.06 * turn, y: 0.006 * pose.headPitch)
             part(.bearHead)
-                // Tipping forward turns the ears away, so they sink a little behind the head's top; turning
-                // the head moves them a little the other way than the face.
-                .moved(x: -0.012 * pose.headTurn, y: 0.006 * pose.headPitch)
+                .scaleEffect(x: 1 - 0.1 * sideways, anchor: .center)
+                .moved(x: -0.02 * turn)
             ZStack {
-                part(.bearBrows)
-                    .moved(y: pose.browLift + 0.006 * pose.lookDown)
+                part(.bearBrowLeft)
+                    .moved(y: pose.browLift + pose.browLeftLift + 0.006 * pose.lookDown)
+                    .opacity(turn < 0 ? farEyeOpacity : 1)
+                part(.bearBrowRight)
+                    .moved(y: pose.browLift + pose.browRightLift + 0.006 * pose.lookDown)
+                    .opacity(turn > 0 ? farEyeOpacity : 1)
                 // Looking down, the eyes turn down, while the light they reflect stays nearly in place.
                 eye(.bearEyeLeft, glints: .bearGlintsLeft, openness: pose.eyeOpenness * (1 - min(1, pose.wink)))
+                    .opacity(turn < 0 ? farEyeOpacity : 1)
                 eye(.bearEyeRight, glints: .bearGlintsRight, openness: pose.eyeOpenness)
+                    .opacity(turn > 0 ? farEyeOpacity : 1)
                 part(.bearCheeks)
                     .moved(y: -pose.squint)
                 FaceDecorations(pose: pose)
-                part(.bearMuzzle)
             }
-            // Tipping forward moves the face down the head; turning moves it sideways.
-            .moved(x: 0.035 * pose.headTurn, y: 0.018 * pose.headPitch)
+            .scaleEffect(x: 1 - 0.25 * sideways, anchor: .center)
+            .moved(x: 0.2 * turn, y: 0.018 * pose.headPitch)
+            // The snout sticks out furthest: in profile it reaches past the head's outline.
+            ZStack {
+                part(.bearMuzzle)
+                part(.bearMouth)
+                    .scaleEffect(x: 1 - 0.25 * abs(pose.mouthTwist), anchor: Self.mouth)
+                    .rotationEffect(.degrees(22 * pose.mouthTwist), anchor: Self.mouth)
+                    .moved(x: 0.03 * pose.mouthTwist, y: -0.004 * abs(pose.mouthTwist))
+            }
+            .scaleEffect(x: 1 - 0.3 * sideways, anchor: .center)
+            // Tipping forward moves the face down the head.
+            .moved(x: 0.3 * turn, y: 0.018 * pose.headPitch)
         }
     }
+
+    /// The middle of the mouth, which it twists around.
+    private static let mouth = BearCanvas.unitPoint(512, 437)
 
     private func eye(_ resource: ImageResource, glints: ImageResource, openness: CGFloat) -> some View {
         let anchor = UnitPoint(x: 0.5, y: 0.245)
         return ZStack {
             part(resource)
                 .scaleEffect(x: 1, y: max(openness, 0.05), anchor: anchor)
-                .moved(x: pose.look + 0.012 * pose.headTurn, y: 0.022 * pose.lookDown)
+                .moved(x: pose.look, y: 0.022 * pose.lookDown)
             part(glints)
                 .scaleEffect(x: 1, y: max(openness, 0.05), anchor: anchor)
-                .moved(x: 0.6 * pose.look + 0.008 * pose.headTurn, y: 0.009 * pose.lookDown)
+                .moved(x: 0.6 * pose.look, y: 0.009 * pose.lookDown)
         }
     }
 }
@@ -363,7 +405,8 @@ private struct BearArms: View {
             guard opacity > 0 else { continue }
             let raised = max(0, side.rest.y - position.y)
             let outward: CGFloat = side == .left ? -1 : 1
-            let elbow = CGPoint(x: (side.shoulder.x + position.x) / 2 + outward * min(240, raised * 0.4),
+            let paw = side.paw(of: pose)
+            let elbow = CGPoint(x: (side.shoulder.x + position.x) / 2 + outward * (min(240, raised * 0.4) + paw.elbowOut),
                                 y: (side.shoulder.y + position.y) / 2 + raised * 0.08)
             var arm = Path()
             arm.move(to: BearCanvas.point(side.shoulder.x, side.shoulder.y, in: size))

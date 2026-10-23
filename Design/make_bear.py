@@ -59,12 +59,13 @@ def face(c):
 
 
 def face_parts(c):
-    """The face as separately movable parts, in drawing order: brows, each eye, each eye's highlights,
-    cheeks (the fur that narrows the eyes from below) and muzzle (with nose, mouth and chin tuft)."""
+    """The face as separately movable parts, in drawing order: each brow, each eye, each eye's highlights,
+    cheeks (the fur that narrows the eyes from below), muzzle (with nose and chin tuft) and mouth."""
     parts = {}
-    parts["Brows"] = f"""
-    <!-- brows, raised high in amazement -->
-    <path d="M302 352 C320 302 382 284 420 314 C384 310 338 324 302 352 Z" fill="{c['shade']}"/>
+    # Each brow on its own, so one can be raised.
+    parts["BrowLeft"] = f"""
+    <path d="M302 352 C320 302 382 284 420 314 C384 310 338 324 302 352 Z" fill="{c['shade']}"/>"""
+    parts["BrowRight"] = f"""
     <path d="M722 352 C704 302 642 284 604 314 C640 310 686 324 722 352 Z" fill="{c['shade']}"/>"""
     # Each eye with its highlights, so one can wink. The highlights move less than the eyes when the bear
     # looks around, as reflections do.
@@ -91,12 +92,14 @@ def face_parts(c):
     <!-- nose -->
     <path d="M436 522 C436 486 588 486 588 522 C588 562 548 594 512 598 C476 594 436 562 436 522 Z" fill="{NOSE}"/>
     <ellipse cx="488" cy="510" rx="30" ry="11" fill="{NOSE_SHINE}"/>
-    <!-- mouth: one smiling curve below the nose -->
-    <path d="M458 622 C476 668 548 668 566 622"
-          fill="none" stroke="{NOSE}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
     <!-- chin tuft -->
     <path d="M428 736 L448 774 L470 748 L490 790 L512 754 L534 790 L554 748 L576 774 L596 736
              C566 744 458 744 428 736 Z" fill="{c['shade']}"/>"""
+    # The mouth on its own, so it can twist while the bear ponders.
+    parts["Mouth"] = f"""
+    <!-- one smiling curve below the nose -->
+    <path d="M458 622 C476 668 548 668 566 622"
+          fill="none" stroke="{NOSE}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>"""
     return parts
 
 
@@ -163,12 +166,21 @@ BEAR_HEAD = "translate(512 40) scale(0.62) translate(-512 0)"
 
 def head(c):
     """Ears and head with fur tufts at the cheeks, in a 1024 box."""
+    return ears(c) + head_shape(c)
+
+
+def ears(c):
+    """The ears, behind the head, in a 1024 box."""
     return f"""
-    <!-- ears behind the head -->
     <circle cx="220" cy="180" r="140" fill="url(#ear)"/>
     <circle cx="804" cy="180" r="140" fill="url(#earRight)"/>
     <ellipse cx="240" cy="200" rx="78" ry="72" fill="{c['deep']}"/>
-    <ellipse cx="784" cy="200" rx="78" ry="72" fill="{c['deep']}"/>
+    <ellipse cx="784" cy="200" rx="78" ry="72" fill="{c['deep']}"/>"""
+
+
+def head_shape(c):
+    """The head itself, without the ears, in a 1024 box."""
+    return f"""
     <!-- head with fur tufts at the cheeks, rounded by its gradient -->
     <path d="M512 90 C760 90 930 200 960 420 C985 600 940 760 860 840 L905 880 L830 878 L852 935 L770 905
              C700 960 600 985 512 985 C424 985 324 960 254 905 L172 935 L194 878 L119 880 L164 840
@@ -192,7 +204,9 @@ def bear_parts():
   <path d="M512 560 C700 560 822 700 832 870 C842 1000 760 1060 512 1060 C264 1060 182 1000 192 870 C202 700 324 560 512 560 Z" fill="url(#body)"/>
   <!-- the head's shadow on the chest -->
   <ellipse cx="512" cy="614" rx="175" ry="50" fill="{c['deep']}" opacity="0.35"/>"""
-    parts["Head"] = f'<g transform="{BEAR_HEAD}">{head(c)}\n  </g>'
+    # Ears apart from the head, so they can shift as the head turns to profile.
+    parts["Ears"] = f'<g transform="{BEAR_HEAD}">{ears(c)}\n  </g>'
+    parts["Head"] = f'<g transform="{BEAR_HEAD}">{head_shape(c)}\n  </g>'
     for name, fragment in face_parts(c).items():
         parts[name] = f'<g transform="{BEAR_HEAD}">{fragment}\n  </g>'
     parts["Present"] = present(372, 790, 280, 210)
