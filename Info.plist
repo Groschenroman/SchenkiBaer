@@ -12,5 +12,9 @@
 		<key>UIColorName</key>
 		<string>Espresso</string>
 	</dict>
+	<!-- The app uses no encryption beyond what iOS itself provides, so App Store Connect needn't ask on every
+	     upload. -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 </dict>
 </plist>
