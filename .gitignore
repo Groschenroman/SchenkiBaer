@@ -3,3 +3,6 @@ xcuserdata/
 DerivedData/
 build/
 *.xcuserstate
+
+# Third-party photos for the App Store screenshots' sample data; not ours to license.
+Design/AppStore/Photos/

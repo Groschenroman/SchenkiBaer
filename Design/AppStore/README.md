@@ -22,4 +22,6 @@ python3 Design/make_bear.py birthday > $S/birthday.svg && $S/svg2png $S/birthday
 swift Design/AppStore/compose.swift $S/raw $S/art Design/AppStore/Screenshots
 ```
 
-Make the folders (`$S/raw`, `$S/art`) first. The captions are in `compose.swift`; the UI test launches the app with `-showcase`, whose sample data (in `SchenkiBaer/Shared/ShowcaseData.swift`) follows the app's language.
+Make the folders (`$S/raw`, `$S/art`) first.
+
+Some sample gifts show real photos, read from `Design/AppStore/Photos/` (`monstera-plant.jpg`, `concert-tickets.jpg`, `pocket-book.jpg`, `escape-room.jpg`, `playing-cards.jpg`, JPEGs at most 1200 pixels wide). They are third-party pictures, so they are kept out of the repository (see `.gitignore`); without them those gifts show their status icon instead. The captions are in `compose.swift`; the UI test launches the app with `-showcase`, whose sample data (in `SchenkiBaer/Shared/ShowcaseData.swift`) follows the app's language.

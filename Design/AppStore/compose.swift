@@ -35,11 +35,11 @@ enum Bear {
 
 let pages: [(name: String, layout: Layout, de: Caption, en: Caption)] = [
     ("1-ideas", .phone(screenshot: "1-gifts", bear: .holdingPresent),
-     Caption(title: "Jede Geschenkidee\nan einem Ort", subtitle: "Notiert, sobald sie dir einfällt."),
-     Caption(title: "Every gift idea\nin one place", subtitle: "Jot it down the moment it strikes.")),
+     Caption(title: "Alle Geschenkideen\nan einem Ort", subtitle: "Notiert, sobald sie dir einfallen."),
+     Caption(title: "All your gift ideas\nin one place", subtitle: "Jot them down the moment they strike.")),
     ("2-status", .phone(screenshot: "3-status", bear: nil),
-     Caption(title: "Status mit\neinem Wisch", subtitle: "Von der Idee bis verschenkt – der Bär fiebert mit."),
-     Caption(title: "Update with\na swipe", subtitle: "From idea to given – the bear cheers along.")),
+     Caption(title: "Vom Denken\nzum Schenken", subtitle: "Aktualisiere ganz einfach den Status\neines Geschenks – der Bär fiebert mit."),
+     Caption(title: "From thinking\nto giving", subtitle: "Update a gift's status with ease –\nthe bear cheers along.")),
     ("3-details", .phone(screenshot: "2-gift", bear: nil),
      Caption(title: "Alles auf\neinen Blick", subtitle: "Foto, Link, Preis, Anlass – und wer mitschenkt."),
      Caption(title: "Everything\nat a glance", subtitle: "Photo, link, price, occasion – and who chips in.")),
@@ -53,8 +53,8 @@ let pages: [(name: String, layout: Layout, de: Caption, en: Caption)] = [
      Caption(title: "Hell oder\ndunkel", subtitle: "Ganz wie du magst."),
      Caption(title: "Light\nor dark", subtitle: "Just the way you like it.")),
     ("7-privacy", .bear,
-     Caption(title: "Deine Ideen\nbleiben bei dir", subtitle: "Kein Konto. Kein Tracking.\nAlles bleibt auf deinem iPhone."),
-     Caption(title: "Your ideas\nstay yours", subtitle: "No account. No tracking.\nEverything stays on your iPhone.")),
+     Caption(title: "Deine Ideen\nbleiben bei dir", subtitle: "Kein Konto. Kein Tracking. Keine Werbung.\nDeine Daten bleiben auf Deinem Gerät."),
+     Caption(title: "Your ideas\nstay yours", subtitle: "No account. No tracking. No ads.\nYour data stays on your device.")),
 ]
 
 // MARK: - Colors and fonts
@@ -190,7 +190,8 @@ for language in ["de", "en"] {
             phone(screenshot, frame: CGRect(x: (canvas.width - width) / 2, y: phoneTop, width: width, height: height), context: context)
             switch bear {
             case .holdingPresent:
-                drawBear(bearArt, height: 820, center: 250, bottom: canvas.height + 30, context: context)
+                // Cut off by the bottom edge just above its feet.
+                drawBear(bearArt, height: 820, center: 205, bottom: canvas.height + 125, context: context)
             case .partyHat:
                 drawBear(birthdayArt, height: 560, center: 1080, bottom: canvas.height - 120, context: context)
             case nil:
@@ -205,8 +206,12 @@ for language in ["de", "en"] {
             phone(frontImage, frame: CGRect(x: canvas.width - width - 90, y: phoneTop + 230, width: width, height: height), context: context)
         case .bear:
             let iconSize: CGFloat = 300
+            let iconBottom = phoneTop + 40 + iconSize
             draw(iconArt, in: CGRect(x: (canvas.width - iconSize) / 2, y: phoneTop + 40, width: iconSize, height: iconSize), context: context)
-            drawBear(bearArt, height: 1500, center: canvas.width / 2, bottom: canvas.height + 40, context: context)
+            // Centered in the space between the icon and the bottom edge.
+            let bearHeight = min(1400, canvas.height - iconBottom - 160)
+            let bearBottom = iconBottom + (canvas.height - iconBottom + bearHeight) / 2
+            drawBear(bearArt, height: bearHeight, center: canvas.width / 2, bottom: bearBottom, context: context)
         }
 
         let url = outFolder.appendingPathComponent("\(language)-\(page.name).png")

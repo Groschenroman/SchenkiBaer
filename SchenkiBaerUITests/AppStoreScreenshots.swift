@@ -8,16 +8,19 @@ final class AppStoreScreenshots: XCTestCase {
     private struct Language {
         let code: String
         let locale: String
-        let tickets: String
-        let starProjector: String
-        let ready: String
+        let book: String
+        let teapot: String
         let anna: String
     }
 
     private let languages = [
-        Language(code: "de", locale: "de_DE", tickets: "Konzertkarten", starProjector: "Sternenprojektor", ready: "Bereit", anna: "Anna Schmidt"),
-        Language(code: "en", locale: "en_US", tickets: "Concert tickets", starProjector: "Star projector", ready: "Ready", anna: "Emma Walker"),
+        Language(code: "de", locale: "de_DE", book: "Buch: „Beautiful Trouble“", teapot: "Teekanne aus Ton", anna: "Anna Schmidt"),
+        Language(code: "en", locale: "en_US", book: "Book: \u{201C}Beautiful Trouble\u{201D}", teapot: "Clay teapot", anna: "Emma Walker"),
     ]
+
+    /// The sample gifts' photos, next to this file's folder in the repository (see Design/AppStore/README.md).
+    private let photos = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        .appending(path: "Design/AppStore/Photos").path()
 
     @MainActor
     func testScreenshots() throws {
@@ -32,9 +35,8 @@ final class AppStoreScreenshots: XCTestCase {
             }
             func launch(appearance: String) -> XCUIApplication {
                 let app = XCUIApplication()
-                // The bear's acts are held at the moment it blushes, eyes shut, for the status screenshot.
-                app.launchArguments = ["-uiTesting", "-showcase", "-AppleLanguages", "(\(language.code))",
-                                       "-AppleLocale", language.locale, "-appearance", appearance, "-freezeBearActs", "1.5"]
+                app.launchArguments = ["-uiTesting", "-showcase", "-showcasePhotos", photos, "-AppleLanguages",
+                                       "(\(language.code))", "-AppleLocale", language.locale, "-appearance", appearance]
                 app.launch()
                 return app
             }
@@ -42,19 +44,16 @@ final class AppStoreScreenshots: XCTestCase {
             var app = launch(appearance: "dark")
             try shoot("1-gifts", after: 2)
 
-            app.cells.containing(.staticText, identifier: language.tickets).firstMatch.tap()
+            // A card swiped right, its status buttons showing.
+            app.cells.containing(.staticText, identifier: language.teapot).firstMatch.swipeRight()
+            try shoot("3-status", after: 1)
+            app.cells.containing(.staticText, identifier: language.teapot).firstMatch.swipeLeft()
+            Thread.sleep(forTimeInterval: 0.6)
+
+            app.cells.containing(.staticText, identifier: language.book).firstMatch.tap()
             try shoot("2-gift")
             app.navigationBars.buttons.firstMatch.tap()
-
-            // The bear blushing for a gift that's ready, caught in the middle of its act.
-            let projector = app.cells.containing(.staticText, identifier: language.starProjector).firstMatch
-            projector.swipeRight()
-            let ready = app.buttons[language.ready]
-            XCTAssertTrue(ready.waitForExistence(timeout: 2))
-            Thread.sleep(forTimeInterval: 0.6)
-            ready.tap()
-            try shoot("3-status", after: 1.2)
-            Thread.sleep(forTimeInterval: 2)
+            Thread.sleep(forTimeInterval: 0.8)
 
             app.tabBars.buttons.element(boundBy: 1).tap()
             try shoot("4-people")
