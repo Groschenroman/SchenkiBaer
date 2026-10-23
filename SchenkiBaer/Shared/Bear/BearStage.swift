@@ -6,11 +6,11 @@ import SwiftUI
 @Observable
 final class BearStage {
     enum Act {
-        /// Pops up, nods happily and ducks away again.
+        /// Pops up with its paws clasped, nods happily and ducks away again.
         case cheer
         /// Holds out the present and lets go of it, and the present floats away.
         case giveAway
-        /// Salutes, as if taking an order: "Understood!"
+        /// Salutes with a wink, as if taking an order: "Understood!"
         case salute
         /// Sweating at work, wipes its forehead with the back of the paw that holds a hammer.
         case wipe
@@ -162,6 +162,13 @@ struct BearStageView: View {
             LinearKeyframe(-0.008, duration: 0.8)
             CubicKeyframe(0, duration: 0.3)
         }
+        // A wink with the eye away from the saluting paw, once the paw is at the brow.
+        KeyframeTrack(\.pose.wink) {
+            LinearKeyframe(0, duration: 0.95)
+            CubicKeyframe(1, duration: 0.12)
+            LinearKeyframe(1, duration: 0.45)
+            CubicKeyframe(0, duration: 0.15)
+        }
     }
 
     /// Up with a hammer in the paw and sweat running down the forehead; the back of the paw wipes it off, from
@@ -273,8 +280,8 @@ struct BearStageView: View {
         }
     }
 
-    /// Up to the present, two happy nods with a big smile, and back down.
-    private static let cheer = KeyframeTimeline(initialValue: Frame()) {
+    /// Up with its paws clasped, two happy nods with a big smile, and back down.
+    private static let cheer = KeyframeTimeline(initialValue: Frame(pose: BearPoseCatalog.clasped)) {
         KeyframeTrack(\.hidden) {
             SpringKeyframe(0.22, duration: 0.5, spring: .bouncy)
             LinearKeyframe(0.22, duration: 1.2)
@@ -345,7 +352,7 @@ struct BearStageView: View {
         }
     }
 
-    private static let cheerFading = KeyframeTimeline(initialValue: Frame(hidden: 0.22, opacity: 0)) {
+    private static let cheerFading = KeyframeTimeline(initialValue: Frame(pose: BearPoseCatalog.clasped, hidden: 0.22, opacity: 0)) {
         KeyframeTrack(\.opacity) {
             LinearKeyframe(1, duration: 0.3)
             LinearKeyframe(1, duration: 1.4)

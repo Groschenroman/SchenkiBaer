@@ -80,13 +80,11 @@
     <!-- brows, raised high in amazement -->
     <path d="M302 352 C320 302 382 284 420 314 C384 310 338 324 302 352 Z" fill="#533823"/>
     <path d="M722 352 C704 302 642 284 604 314 C640 310 686 324 722 352 Z" fill="#533823"/>
-    <!-- eyes -->
     <ellipse cx="366" cy="424" rx="48" ry="56" fill="#211A16"/>
     <ellipse cx="658" cy="424" rx="48" ry="56" fill="#211A16"/>
-    <!-- the light reflected in the eyes; it moves less than the eyes when the bear looks around -->
     <circle cx="349" cy="402" r="17" fill="#FFFFFF" opacity="0.9"/>
-    <circle cx="641" cy="402" r="17" fill="#FFFFFF" opacity="0.9"/>
     <circle cx="383" cy="439" r="7" fill="#FFFFFF" opacity="0.6"/>
+    <circle cx="641" cy="402" r="17" fill="#FFFFFF" opacity="0.9"/>
     <circle cx="675" cy="439" r="7" fill="#FFFFFF" opacity="0.6"/>
     <!-- cheeks narrowing the eyes from below, as in a happy smile -->
     <ellipse cx="366" cy="500" rx="72" ry="44" fill="url(#head)"/>

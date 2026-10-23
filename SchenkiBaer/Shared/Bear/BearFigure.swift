@@ -40,6 +40,8 @@ nonisolated struct BearPose {
     var browLift: CGFloat = 0
     /// 1 is open, 0 closed.
     var eyeOpenness: CGFloat = 1
+    /// Closes the eye on the left of the screen alone, from 0 (open) to 1 (shut in a wink).
+    var wink: CGFloat = 0
     /// Where the eyes look, sideways, as a fraction of the bear's width; right is positive.
     var look: CGFloat = 0
     /// How far the eyes look down, from 0 (straight ahead) to 1 (as far down as they go).
@@ -87,6 +89,7 @@ nonisolated struct BearPose {
             headTurn: headTurn + other.headTurn,
             browLift: browLift + other.browLift,
             eyeOpenness: eyeOpenness * other.eyeOpenness,
+            wink: wink + other.wink,
             look: look + other.look,
             lookDown: lookDown + other.lookDown,
             headPitch: headPitch + other.headPitch,
@@ -187,12 +190,8 @@ private struct BearHead: View {
                 part(.bearBrows)
                     .moved(y: pose.browLift + 0.006 * pose.lookDown)
                 // Looking down, the eyes turn down, while the light they reflect stays nearly in place.
-                part(.bearEyes)
-                    .scaleEffect(x: 1, y: max(pose.eyeOpenness, 0.05), anchor: UnitPoint(x: 0.5, y: 0.245))
-                    .moved(x: pose.look + 0.012 * pose.headTurn, y: 0.022 * pose.lookDown)
-                part(.bearGlints)
-                    .scaleEffect(x: 1, y: max(pose.eyeOpenness, 0.05), anchor: UnitPoint(x: 0.5, y: 0.245))
-                    .moved(x: 0.6 * pose.look + 0.008 * pose.headTurn, y: 0.009 * pose.lookDown)
+                eye(.bearEyeLeft, glints: .bearGlintsLeft, openness: pose.eyeOpenness * (1 - min(1, pose.wink)))
+                eye(.bearEyeRight, glints: .bearGlintsRight, openness: pose.eyeOpenness)
                 part(.bearCheeks)
                     .moved(y: -pose.squint)
                 FaceDecorations(pose: pose)
@@ -200,6 +199,18 @@ private struct BearHead: View {
             }
             // Tipping forward moves the face down the head; turning moves it sideways.
             .moved(x: 0.035 * pose.headTurn, y: 0.018 * pose.headPitch)
+        }
+    }
+
+    private func eye(_ resource: ImageResource, glints: ImageResource, openness: CGFloat) -> some View {
+        let anchor = UnitPoint(x: 0.5, y: 0.245)
+        return ZStack {
+            part(resource)
+                .scaleEffect(x: 1, y: max(openness, 0.05), anchor: anchor)
+                .moved(x: pose.look + 0.012 * pose.headTurn, y: 0.022 * pose.lookDown)
+            part(glints)
+                .scaleEffect(x: 1, y: max(openness, 0.05), anchor: anchor)
+                .moved(x: 0.6 * pose.look + 0.008 * pose.headTurn, y: 0.009 * pose.lookDown)
         }
     }
 }

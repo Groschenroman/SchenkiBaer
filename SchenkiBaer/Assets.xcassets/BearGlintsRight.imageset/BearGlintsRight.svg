@@ -66,10 +66,7 @@
       <stop offset="1" stop-color="#C4976E"/>
     </radialGradient>
   </defs><g transform="translate(512 40) scale(0.62) translate(-512 0)">
-    <!-- the light reflected in the eyes; it moves less than the eyes when the bear looks around -->
-    <circle cx="349" cy="402" r="17" fill="#FFFFFF" opacity="0.9"/>
     <circle cx="641" cy="402" r="17" fill="#FFFFFF" opacity="0.9"/>
-    <circle cx="383" cy="439" r="7" fill="#FFFFFF" opacity="0.6"/>
     <circle cx="675" cy="439" r="7" fill="#FFFFFF" opacity="0.6"/>
   </g>
 </svg>

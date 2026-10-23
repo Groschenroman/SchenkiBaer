@@ -55,9 +55,18 @@ nonisolated enum BearPoseCatalog {
         return pose
     }()
 
-    /// A salute with the right paw at the brow: "Understood!"
+    /// No present, paws clasped in front of the chest, claws interlaced: a happy, content idea.
+    static let clasped: BearPose = {
+        var pose = BearPose.emptyPawed
+        pose.leftPaw = PawPose(dx: 100, dy: -110, angle: 12)
+        pose.rightPaw = PawPose(dx: -100, dy: -110, angle: -12)
+        return pose
+    }()
+
+    /// A salute with the right paw at the brow and a wink: "Understood!"
     static let salute: BearPose = {
         var pose = BearPose.emptyPawed
+        pose.wink = 1
         pose.rightPaw = PawPose(dx: 45, dy: -665, angle: -55)
         pose.headTilt = -4
         pose.browLift = -0.008
@@ -89,7 +98,7 @@ nonisolated enum BearPoseCatalog {
     }()
 
     static let all: [(String, BearPose)] = [
-        ("1-rest", .emptyPawed), ("2-shrug", shrug), ("3-left-paw", lookAtLeftPaw), ("4-right-paw", lookAtRightPaw),
+        ("0-clasped", clasped), ("1-rest", .emptyPawed), ("2-shrug", shrug), ("3-left-paw", lookAtLeftPaw), ("4-right-paw", lookAtRightPaw),
         ("5-out-left", lookOutLeft), ("6-out-right", lookOutRight), ("7-salute", salute), ("8-wipe", wipe), ("9-blush", blush),
     ]
 }
