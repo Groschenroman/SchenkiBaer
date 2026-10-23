@@ -20,8 +20,8 @@ import sys
 out = sys.argv[1]
 
 # Grizzly fur: a light tone where the forms bulge toward the viewer, a mid tone, shade and deep shade.
-LIGHT = dict(light="#8E6E5B", fur="#76594A", shade="#5F4639", deep="#45322A", volume="head")
-DARK = dict(light="#755747", fur="#5E4639", shade="#4A362C", deep="#35251E", volume="head")
+LIGHT = dict(light="#9D6F4C", fur="#835B3D", shade="#6A482E", deep="#4D3522", volume="head")
+DARK = dict(light="#835939", fur="#69482E", shade="#533823", deep="#3C2717", volume="head")
 
 MUZZLE = "#DDB58C"
 MUZZLE_SHADE = "#C4976E"

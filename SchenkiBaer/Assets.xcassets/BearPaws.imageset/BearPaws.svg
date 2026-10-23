@@ -1,64 +1,64 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="150 40 724 1090" width="724" height="1090">
   <defs>
     <radialGradient id="head" gradientUnits="userSpaceOnUse" cx="490" cy="470" r="560" fx="423" fy="369">
-      <stop offset="0" stop-color="#8E6E5B"/>
-      <stop offset="0.55" stop-color="#76594A"/>
-      <stop offset="1" stop-color="#5F4639"/>
+      <stop offset="0" stop-color="#9D6F4C"/>
+      <stop offset="0.55" stop-color="#835B3D"/>
+      <stop offset="1" stop-color="#6A482E"/>
     </radialGradient>
     <radialGradient id="icon" gradientUnits="userSpaceOnUse" cx="490" cy="470" r="720" fx="404" fy="340">
-      <stop offset="0" stop-color="#8E6E5B"/>
-      <stop offset="0.55" stop-color="#76594A"/>
-      <stop offset="1" stop-color="#5F4639"/>
+      <stop offset="0" stop-color="#9D6F4C"/>
+      <stop offset="0.55" stop-color="#835B3D"/>
+      <stop offset="1" stop-color="#6A482E"/>
     </radialGradient>
     <radialGradient id="body" gradientUnits="userSpaceOnUse" cx="470" cy="730" r="330" fx="430" fy="671">
-      <stop offset="0" stop-color="#8E6E5B"/>
-      <stop offset="0.55" stop-color="#76594A"/>
-      <stop offset="1" stop-color="#5F4639"/>
+      <stop offset="0" stop-color="#9D6F4C"/>
+      <stop offset="0.55" stop-color="#835B3D"/>
+      <stop offset="1" stop-color="#6A482E"/>
     </radialGradient>
     <radialGradient id="pawLeft" gradientUnits="userSpaceOnUse" cx="320" cy="840" r="130" fx="304" fy="817">
-      <stop offset="0" stop-color="#8E6E5B"/>
-      <stop offset="0.55" stop-color="#76594A"/>
-      <stop offset="1" stop-color="#5F4639"/>
+      <stop offset="0" stop-color="#9D6F4C"/>
+      <stop offset="0.55" stop-color="#835B3D"/>
+      <stop offset="1" stop-color="#6A482E"/>
     </radialGradient>
     <radialGradient id="pawRight" gradientUnits="userSpaceOnUse" cx="690" cy="840" r="130" fx="674" fy="817">
-      <stop offset="0" stop-color="#8E6E5B"/>
-      <stop offset="0.55" stop-color="#76594A"/>
-      <stop offset="1" stop-color="#5F4639"/>
+      <stop offset="0" stop-color="#9D6F4C"/>
+      <stop offset="0.55" stop-color="#835B3D"/>
+      <stop offset="1" stop-color="#6A482E"/>
     </radialGradient>
     <radialGradient id="footLeft" gradientUnits="userSpaceOnUse" cx="350" cy="1010" r="150" fx="332" fy="983">
-      <stop offset="0" stop-color="#8E6E5B"/>
-      <stop offset="0.55" stop-color="#76594A"/>
-      <stop offset="1" stop-color="#5F4639"/>
+      <stop offset="0" stop-color="#9D6F4C"/>
+      <stop offset="0.55" stop-color="#835B3D"/>
+      <stop offset="1" stop-color="#6A482E"/>
     </radialGradient>
     <radialGradient id="footRight" gradientUnits="userSpaceOnUse" cx="640" cy="1010" r="150" fx="622" fy="983">
-      <stop offset="0" stop-color="#8E6E5B"/>
-      <stop offset="0.55" stop-color="#76594A"/>
-      <stop offset="1" stop-color="#5F4639"/>
+      <stop offset="0" stop-color="#9D6F4C"/>
+      <stop offset="0.55" stop-color="#835B3D"/>
+      <stop offset="1" stop-color="#6A482E"/>
     </radialGradient>
     <radialGradient id="paw" gradientUnits="userSpaceOnUse" cx="250" cy="900" r="260" fx="219" fy="853">
-      <stop offset="0" stop-color="#8E6E5B"/>
-      <stop offset="0.55" stop-color="#76594A"/>
-      <stop offset="1" stop-color="#5F4639"/>
+      <stop offset="0" stop-color="#9D6F4C"/>
+      <stop offset="0.55" stop-color="#835B3D"/>
+      <stop offset="1" stop-color="#6A482E"/>
     </radialGradient>
     <radialGradient id="ear" gradientUnits="userSpaceOnUse" cx="240" cy="170" r="170" fx="220" fy="139">
-      <stop offset="0" stop-color="#8E6E5B"/>
-      <stop offset="0.55" stop-color="#76594A"/>
-      <stop offset="1" stop-color="#5F4639"/>
+      <stop offset="0" stop-color="#9D6F4C"/>
+      <stop offset="0.55" stop-color="#835B3D"/>
+      <stop offset="1" stop-color="#6A482E"/>
     </radialGradient>
     <radialGradient id="earRight" gradientUnits="userSpaceOnUse" cx="784" cy="170" r="170" fx="764" fy="139">
-      <stop offset="0" stop-color="#8E6E5B"/>
-      <stop offset="0.55" stop-color="#76594A"/>
-      <stop offset="1" stop-color="#5F4639"/>
+      <stop offset="0" stop-color="#9D6F4C"/>
+      <stop offset="0.55" stop-color="#835B3D"/>
+      <stop offset="1" stop-color="#6A482E"/>
     </radialGradient>
     <radialGradient id="iconEar" gradientUnits="userSpaceOnUse" cx="112" cy="102" r="150" fx="94" fy="75">
-      <stop offset="0" stop-color="#8E6E5B"/>
-      <stop offset="0.55" stop-color="#76594A"/>
-      <stop offset="1" stop-color="#5F4639"/>
+      <stop offset="0" stop-color="#9D6F4C"/>
+      <stop offset="0.55" stop-color="#835B3D"/>
+      <stop offset="1" stop-color="#6A482E"/>
     </radialGradient>
     <radialGradient id="iconEarRight" gradientUnits="userSpaceOnUse" cx="912" cy="102" r="150" fx="894" fy="75">
-      <stop offset="0" stop-color="#8E6E5B"/>
-      <stop offset="0.55" stop-color="#76594A"/>
-      <stop offset="1" stop-color="#5F4639"/>
+      <stop offset="0" stop-color="#9D6F4C"/>
+      <stop offset="0.55" stop-color="#835B3D"/>
+      <stop offset="1" stop-color="#6A482E"/>
     </radialGradient>
     <radialGradient id="muzzle" gradientUnits="userSpaceOnUse" cx="500" cy="540" r="240">
       <stop offset="0" stop-color="#ECCBA6"/>
@@ -67,8 +67,8 @@
     </radialGradient>
   </defs>
   <!-- paws gripping the present's sides -->
-  <path d="M250 880 C240 820 280 770 340 770 C392 770 420 810 418 860 C416 910 390 950 340 955 C290 958 258 930 250 880 Z" transform="translate(0 14)" fill="#45322A" opacity="0.55"/>
-  <path d="M774 880 C784 820 744 770 684 770 C632 770 604 810 606 860 C608 910 634 950 684 955 C734 958 766 930 774 880 Z" transform="translate(0 14)" fill="#45322A" opacity="0.55"/>
+  <path d="M250 880 C240 820 280 770 340 770 C392 770 420 810 418 860 C416 910 390 950 340 955 C290 958 258 930 250 880 Z" transform="translate(0 14)" fill="#4D3522" opacity="0.55"/>
+  <path d="M774 880 C784 820 744 770 684 770 C632 770 604 810 606 860 C608 910 634 950 684 955 C734 958 766 930 774 880 Z" transform="translate(0 14)" fill="#4D3522" opacity="0.55"/>
   <path d="M250 880 C240 820 280 770 340 770 C392 770 420 810 418 860 C416 910 390 950 340 955 C290 958 258 930 250 880 Z" fill="url(#pawLeft)"/>
   <path d="M774 880 C784 820 744 770 684 770 C632 770 604 810 606 860 C608 910 634 950 684 955 C734 958 766 930 774 880 Z" fill="url(#pawRight)"/>
   <path d="M376 800 C400 812 412 832 414 852 M384 846 C404 858 414 878 412 898 M376 890 C394 902 400 922 396 940

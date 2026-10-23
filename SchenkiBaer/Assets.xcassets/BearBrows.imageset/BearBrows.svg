@@ -1,64 +1,64 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="150 40 724 1090" width="724" height="1090">
   <defs>
     <radialGradient id="head" gradientUnits="userSpaceOnUse" cx="490" cy="470" r="560" fx="423" fy="369">
-      <stop offset="0" stop-color="#8E6E5B"/>
-      <stop offset="0.55" stop-color="#76594A"/>
-      <stop offset="1" stop-color="#5F4639"/>
+      <stop offset="0" stop-color="#9D6F4C"/>
+      <stop offset="0.55" stop-color="#835B3D"/>
+      <stop offset="1" stop-color="#6A482E"/>
     </radialGradient>
     <radialGradient id="icon" gradientUnits="userSpaceOnUse" cx="490" cy="470" r="720" fx="404" fy="340">
-      <stop offset="0" stop-color="#8E6E5B"/>
-      <stop offset="0.55" stop-color="#76594A"/>
-      <stop offset="1" stop-color="#5F4639"/>
+      <stop offset="0" stop-color="#9D6F4C"/>
+      <stop offset="0.55" stop-color="#835B3D"/>
+      <stop offset="1" stop-color="#6A482E"/>
     </radialGradient>
     <radialGradient id="body" gradientUnits="userSpaceOnUse" cx="470" cy="730" r="330" fx="430" fy="671">
-      <stop offset="0" stop-color="#8E6E5B"/>
-      <stop offset="0.55" stop-color="#76594A"/>
-      <stop offset="1" stop-color="#5F4639"/>
+      <stop offset="0" stop-color="#9D6F4C"/>
+      <stop offset="0.55" stop-color="#835B3D"/>
+      <stop offset="1" stop-color="#6A482E"/>
     </radialGradient>
     <radialGradient id="pawLeft" gradientUnits="userSpaceOnUse" cx="320" cy="840" r="130" fx="304" fy="817">
-      <stop offset="0" stop-color="#8E6E5B"/>
-      <stop offset="0.55" stop-color="#76594A"/>
-      <stop offset="1" stop-color="#5F4639"/>
+      <stop offset="0" stop-color="#9D6F4C"/>
+      <stop offset="0.55" stop-color="#835B3D"/>
+      <stop offset="1" stop-color="#6A482E"/>
     </radialGradient>
     <radialGradient id="pawRight" gradientUnits="userSpaceOnUse" cx="690" cy="840" r="130" fx="674" fy="817">
-      <stop offset="0" stop-color="#8E6E5B"/>
-      <stop offset="0.55" stop-color="#76594A"/>
-      <stop offset="1" stop-color="#5F4639"/>
+      <stop offset="0" stop-color="#9D6F4C"/>
+      <stop offset="0.55" stop-color="#835B3D"/>
+      <stop offset="1" stop-color="#6A482E"/>
     </radialGradient>
     <radialGradient id="footLeft" gradientUnits="userSpaceOnUse" cx="350" cy="1010" r="150" fx="332" fy="983">
-      <stop offset="0" stop-color="#8E6E5B"/>
-      <stop offset="0.55" stop-color="#76594A"/>
-      <stop offset="1" stop-color="#5F4639"/>
+      <stop offset="0" stop-color="#9D6F4C"/>
+      <stop offset="0.55" stop-color="#835B3D"/>
+      <stop offset="1" stop-color="#6A482E"/>
     </radialGradient>
     <radialGradient id="footRight" gradientUnits="userSpaceOnUse" cx="640" cy="1010" r="150" fx="622" fy="983">
-      <stop offset="0" stop-color="#8E6E5B"/>
-      <stop offset="0.55" stop-color="#76594A"/>
-      <stop offset="1" stop-color="#5F4639"/>
+      <stop offset="0" stop-color="#9D6F4C"/>
+      <stop offset="0.55" stop-color="#835B3D"/>
+      <stop offset="1" stop-color="#6A482E"/>
     </radialGradient>
     <radialGradient id="paw" gradientUnits="userSpaceOnUse" cx="250" cy="900" r="260" fx="219" fy="853">
-      <stop offset="0" stop-color="#8E6E5B"/>
-      <stop offset="0.55" stop-color="#76594A"/>
-      <stop offset="1" stop-color="#5F4639"/>
+      <stop offset="0" stop-color="#9D6F4C"/>
+      <stop offset="0.55" stop-color="#835B3D"/>
+      <stop offset="1" stop-color="#6A482E"/>
     </radialGradient>
     <radialGradient id="ear" gradientUnits="userSpaceOnUse" cx="240" cy="170" r="170" fx="220" fy="139">
-      <stop offset="0" stop-color="#8E6E5B"/>
-      <stop offset="0.55" stop-color="#76594A"/>
-      <stop offset="1" stop-color="#5F4639"/>
+      <stop offset="0" stop-color="#9D6F4C"/>
+      <stop offset="0.55" stop-color="#835B3D"/>
+      <stop offset="1" stop-color="#6A482E"/>
     </radialGradient>
     <radialGradient id="earRight" gradientUnits="userSpaceOnUse" cx="784" cy="170" r="170" fx="764" fy="139">
-      <stop offset="0" stop-color="#8E6E5B"/>
-      <stop offset="0.55" stop-color="#76594A"/>
-      <stop offset="1" stop-color="#5F4639"/>
+      <stop offset="0" stop-color="#9D6F4C"/>
+      <stop offset="0.55" stop-color="#835B3D"/>
+      <stop offset="1" stop-color="#6A482E"/>
     </radialGradient>
     <radialGradient id="iconEar" gradientUnits="userSpaceOnUse" cx="112" cy="102" r="150" fx="94" fy="75">
-      <stop offset="0" stop-color="#8E6E5B"/>
-      <stop offset="0.55" stop-color="#76594A"/>
-      <stop offset="1" stop-color="#5F4639"/>
+      <stop offset="0" stop-color="#9D6F4C"/>
+      <stop offset="0.55" stop-color="#835B3D"/>
+      <stop offset="1" stop-color="#6A482E"/>
     </radialGradient>
     <radialGradient id="iconEarRight" gradientUnits="userSpaceOnUse" cx="912" cy="102" r="150" fx="894" fy="75">
-      <stop offset="0" stop-color="#8E6E5B"/>
-      <stop offset="0.55" stop-color="#76594A"/>
-      <stop offset="1" stop-color="#5F4639"/>
+      <stop offset="0" stop-color="#9D6F4C"/>
+      <stop offset="0.55" stop-color="#835B3D"/>
+      <stop offset="1" stop-color="#6A482E"/>
     </radialGradient>
     <radialGradient id="muzzle" gradientUnits="userSpaceOnUse" cx="500" cy="540" r="240">
       <stop offset="0" stop-color="#ECCBA6"/>
@@ -67,7 +67,7 @@
     </radialGradient>
   </defs><g transform="translate(512 40) scale(0.62) translate(-512 0)">
     <!-- brows, raised high in amazement -->
-    <path d="M302 352 C320 302 382 284 420 314 C384 310 338 324 302 352 Z" fill="#5F4639"/>
-    <path d="M722 352 C704 302 642 284 604 314 C640 310 686 324 722 352 Z" fill="#5F4639"/>
+    <path d="M302 352 C320 302 382 284 420 314 C384 310 338 324 302 352 Z" fill="#6A482E"/>
+    <path d="M722 352 C704 302 642 284 604 314 C640 310 686 324 722 352 Z" fill="#6A482E"/>
   </g>
 </svg>
