@@ -1,12 +1,78 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="150 40 724 1090" width="724" height="1090">
+  <defs>
+    <radialGradient id="head" gradientUnits="userSpaceOnUse" cx="490" cy="470" r="560" fx="423" fy="369">
+      <stop offset="0" stop-color="#8E6E5B"/>
+      <stop offset="0.55" stop-color="#76594A"/>
+      <stop offset="1" stop-color="#5F4639"/>
+    </radialGradient>
+    <radialGradient id="icon" gradientUnits="userSpaceOnUse" cx="490" cy="470" r="720" fx="404" fy="340">
+      <stop offset="0" stop-color="#8E6E5B"/>
+      <stop offset="0.55" stop-color="#76594A"/>
+      <stop offset="1" stop-color="#5F4639"/>
+    </radialGradient>
+    <radialGradient id="body" gradientUnits="userSpaceOnUse" cx="470" cy="730" r="330" fx="430" fy="671">
+      <stop offset="0" stop-color="#8E6E5B"/>
+      <stop offset="0.55" stop-color="#76594A"/>
+      <stop offset="1" stop-color="#5F4639"/>
+    </radialGradient>
+    <radialGradient id="pawLeft" gradientUnits="userSpaceOnUse" cx="320" cy="840" r="130" fx="304" fy="817">
+      <stop offset="0" stop-color="#8E6E5B"/>
+      <stop offset="0.55" stop-color="#76594A"/>
+      <stop offset="1" stop-color="#5F4639"/>
+    </radialGradient>
+    <radialGradient id="pawRight" gradientUnits="userSpaceOnUse" cx="690" cy="840" r="130" fx="674" fy="817">
+      <stop offset="0" stop-color="#8E6E5B"/>
+      <stop offset="0.55" stop-color="#76594A"/>
+      <stop offset="1" stop-color="#5F4639"/>
+    </radialGradient>
+    <radialGradient id="footLeft" gradientUnits="userSpaceOnUse" cx="350" cy="1010" r="150" fx="332" fy="983">
+      <stop offset="0" stop-color="#8E6E5B"/>
+      <stop offset="0.55" stop-color="#76594A"/>
+      <stop offset="1" stop-color="#5F4639"/>
+    </radialGradient>
+    <radialGradient id="footRight" gradientUnits="userSpaceOnUse" cx="640" cy="1010" r="150" fx="622" fy="983">
+      <stop offset="0" stop-color="#8E6E5B"/>
+      <stop offset="0.55" stop-color="#76594A"/>
+      <stop offset="1" stop-color="#5F4639"/>
+    </radialGradient>
+    <radialGradient id="paw" gradientUnits="userSpaceOnUse" cx="250" cy="900" r="260" fx="219" fy="853">
+      <stop offset="0" stop-color="#8E6E5B"/>
+      <stop offset="0.55" stop-color="#76594A"/>
+      <stop offset="1" stop-color="#5F4639"/>
+    </radialGradient>
+    <radialGradient id="ear" gradientUnits="userSpaceOnUse" cx="240" cy="170" r="170" fx="220" fy="139">
+      <stop offset="0" stop-color="#8E6E5B"/>
+      <stop offset="0.55" stop-color="#76594A"/>
+      <stop offset="1" stop-color="#5F4639"/>
+    </radialGradient>
+    <radialGradient id="earRight" gradientUnits="userSpaceOnUse" cx="784" cy="170" r="170" fx="764" fy="139">
+      <stop offset="0" stop-color="#8E6E5B"/>
+      <stop offset="0.55" stop-color="#76594A"/>
+      <stop offset="1" stop-color="#5F4639"/>
+    </radialGradient>
+    <radialGradient id="iconEar" gradientUnits="userSpaceOnUse" cx="112" cy="102" r="150" fx="94" fy="75">
+      <stop offset="0" stop-color="#8E6E5B"/>
+      <stop offset="0.55" stop-color="#76594A"/>
+      <stop offset="1" stop-color="#5F4639"/>
+    </radialGradient>
+    <radialGradient id="iconEarRight" gradientUnits="userSpaceOnUse" cx="912" cy="102" r="150" fx="894" fy="75">
+      <stop offset="0" stop-color="#8E6E5B"/>
+      <stop offset="0.55" stop-color="#76594A"/>
+      <stop offset="1" stop-color="#5F4639"/>
+    </radialGradient>
+    <radialGradient id="muzzle" gradientUnits="userSpaceOnUse" cx="500" cy="540" r="240">
+      <stop offset="0" stop-color="#ECCBA6"/>
+      <stop offset="0.6" stop-color="#DDB58C"/>
+      <stop offset="1" stop-color="#C4976E"/>
+    </radialGradient>
+  </defs>
   <!-- feet -->
-  <path d="M250 1040 C250 990 300 965 370 965 C440 965 480 995 480 1040 C480 1080 440 1100 365 1100 C290 1100 250 1080 250 1040 Z" fill="#5F4639"/>
-  <path d="M774 1040 C774 990 724 965 654 965 C584 965 544 995 544 1040 C544 1080 584 1100 659 1100 C734 1100 774 1080 774 1040 Z" fill="#5F4639"/>
+  <path d="M250 1040 C250 990 300 965 370 965 C440 965 480 995 480 1040 C480 1080 440 1100 365 1100 C290 1100 250 1080 250 1040 Z" fill="url(#footLeft)"/>
+  <path d="M774 1040 C774 990 724 965 654 965 C584 965 544 995 544 1040 C544 1080 584 1100 659 1100 C734 1100 774 1080 774 1040 Z" fill="url(#footRight)"/>
   <path d="M290 1000 v26 M330 990 v28 M370 996 v26 M734 1000 v26 M694 990 v28 M654 996 v26"
         fill="none" stroke="#33251E" stroke-width="12" stroke-linecap="round"/>
   <!-- body -->
-  <path d="M512 560 C700 560 822 700 832 870 C842 1000 760 1060 512 1060 C264 1060 182 1000 192 870 C202 700 324 560 512 560 Z" fill="#76594A"/>
-  <path d="M832 870 C842 1000 760 1060 512 1060 C640 1030 760 960 790 700 C818 750 828 810 832 870 Z" fill="#5F4639"/>
-    <!-- fur texture -->
-    <path d="M500 651 Q499 640 494 627 M512 651 Q512 640 512 627 M524 651 Q525 640 530 627 M388 681 Q385 670 375 657 M400 681 Q398 670 393 657 M412 681 Q411 670 411 657 M612 681 Q613 670 613 657 M624 681 Q626 670 631 657 M636 681 Q639 670 649 657 M278 731 Q274 720 262 707 M290 731 Q287 720 280 707 M302 731 Q300 720 298 707 M238 1011 Q235 1000 225 987 M250 1011 Q248 1000 243 987 M262 1011 Q261 1000 261 987 M458 1046 Q456 1035 450 1022 M470 1046 Q469 1035 468 1022 M482 1046 Q482 1035 486 1022 M548 1046 Q548 1035 544 1022 M560 1046 Q561 1035 562 1022 M572 1046 Q574 1035 580 1022" fill="none" stroke="#5F4639" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+  <path d="M512 560 C700 560 822 700 832 870 C842 1000 760 1060 512 1060 C264 1060 182 1000 192 870 C202 700 324 560 512 560 Z" fill="url(#body)"/>
+  <!-- the head's shadow on the chest -->
+  <ellipse cx="512" cy="614" rx="175" ry="50" fill="#45322A" opacity="0.35"/>
 </svg>
