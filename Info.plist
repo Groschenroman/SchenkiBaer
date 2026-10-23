@@ -2,19 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- Merged with the keys Xcode generates from the build settings. Kept outside the SchenkiBaer folder,
-	     whose files are all copied into the app. -->
-	<!-- The launch screen can't know the in-app appearance setting, so it uses the dark background of the
-	     default "Dunkel" setting, whatever the iPhone's own setting is. iOS caches the launch screen per build
-	     number (CURRENT_PROJECT_VERSION): raise it when changing this, or installed copies keep the old one. -->
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>
 		<string>Espresso</string>
 	</dict>
-	<!-- The app uses no encryption beyond what iOS itself provides, so App Store Connect needn't ask on every
-	     upload. -->
-	<key>ITSAppUsesNonExemptEncryption</key>
-	<false/>
 </dict>
 </plist>
