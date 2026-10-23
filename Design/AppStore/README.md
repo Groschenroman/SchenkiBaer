@@ -1,6 +1,12 @@
 # App Store screenshots
 
-`Screenshots/` holds the finished images for App Store Connect: seven per language (`de-…`, `en-…`), 1320 × 2868 pixels, the size of the 6.9" iPhone display, which Apple scales down for smaller iPhones.
+`Screenshots/` holds the finished images: seven per language (`de-…`, `en-…`), 1320 × 2868 pixels (6.9" iPhone).
+
+`Screenshots-1206x2622/` holds the same images at 1206 × 2622 (6.3" iPhone), the size App Store Connect's required "iPhone with Dynamic Island (medium display)" slot accepts. Make them from the large ones with:
+
+```sh
+for f in Design/AppStore/Screenshots/*.png; do sips -z 2622 1206 "$f" --out "Design/AppStore/Screenshots-1206x2622/$(basename "$f")"; done
+```
 
 To make them again, from the repository root:
 
