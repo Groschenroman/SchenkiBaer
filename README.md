@@ -74,4 +74,4 @@ The bear is drawn by `Design/make_bear.py`, which writes it as vector images: se
 
 ## License
 
-SchenkiBär, including its code, the bear and the app icon, is © 2026 [Groschenroman](https://github.com/Groschenroman) and licensed under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/). You may share and adapt it for non-commercial purposes, as long as you credit the author and share your changes under the same license. See [LICENSE](LICENSE) for the full text.
+SchenkiBär, including its code, the bear and the app icon, is vibe-coded 2026 by [Groschenroman](https://github.com/Groschenroman) using Anthropic's CLAUDE CODE model "Opus 5.5" and licensed under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/). You may share and adapt it for non-commercial purposes, as long as you credit the author and share your changes under the same license. See [LICENSE](LICENSE) for the full text.
