@@ -13,11 +13,11 @@ nonisolated enum BearPoseCatalog {
         return pose
     }()
 
-    /// Pondering: one arm across the chest, the other paw scratching the side of the head, one brow raised,
-    /// eyes up, mouth twisted to one side.
+    /// Pondering: one fist on the hip, the other paw scratching the side of the head, one brow raised, eyes
+    /// up, mouth twisted to one side.
     static let ponder: BearPose = {
         var pose = BearPose.emptyPawed
-        pose.leftPaw = PawPose(dx: 300, dy: -150, angle: 75, elbowOut: -60)
+        pose.leftPaw = PawPose(dx: -100, dy: -30, angle: -20, size: 0.8, elbowOut: 120)
         pose.rightPaw = PawPose(dx: 76, dy: -654, angle: -30)
         pose.browRightLift = -0.022
         pose.lookDown = -0.7

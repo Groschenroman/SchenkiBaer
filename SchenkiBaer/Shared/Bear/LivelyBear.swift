@@ -6,7 +6,7 @@ import SwiftUI
 /// its giggling face and back.
 struct LivelyBear: View {
     enum Scene {
-        /// No gifts yet: ponders, one arm across its chest, scratching its head, one brow up, mouth twisted.
+        /// No gifts yet: ponders, one fist on its hip, scratching its head, one brow up, mouth twisted.
         case gifts
         /// No people yet: fists on its hips, turns its head to look out to one side, then all the way to the
         /// other, back to the viewer, and shrugs.
@@ -140,51 +140,53 @@ struct LivelyBear: View {
         }
     }
 
-    /// Ponders for two seconds: crosses one arm in front of its chest and scratches the side of its head with
-    /// the other paw, one brow raised, eyes up, mouth twisted to one side; then stands still again.
+    /// Ponders for two seconds: one fist on its hip, it scratches the side of its head with the other paw, one
+    /// brow raised, eyes up, mouth twisted to one side; then goes straight back to standing still.
+    // Eased, not cubic, keyframes: cubic ones overshoot around a hold, and the head would wobble on its way
+    // back to the final posture.
     private static let giftsScript = KeyframeTimeline(initialValue: BearPose.emptyPawed) {
         KeyframeTrack(\.leftPaw) {
-            CubicKeyframe(BearPoseCatalog.ponder.leftPaw, duration: 0.4)
+            LinearKeyframe(BearPoseCatalog.ponder.leftPaw, duration: 0.4, timingCurve: .easeInOut)
             LinearKeyframe(BearPoseCatalog.ponder.leftPaw, duration: 1.2)
-            CubicKeyframe(PawPose(), duration: 0.4)
+            LinearKeyframe(PawPose(), duration: 0.3, timingCurve: .easeInOut)
         }
-        // Up to the side of the head, a few little scratches, and down.
+        // Up to the side of the head, a few little scratches, and straight back down.
         KeyframeTrack(\.rightPaw) {
-            CubicKeyframe(BearPoseCatalog.ponder.rightPaw, duration: 0.4)
-            CubicKeyframe(Self.scratch, duration: 0.15)
-            CubicKeyframe(BearPoseCatalog.ponder.rightPaw, duration: 0.15)
-            CubicKeyframe(Self.scratch, duration: 0.15)
-            CubicKeyframe(BearPoseCatalog.ponder.rightPaw, duration: 0.15)
-            CubicKeyframe(Self.scratch, duration: 0.15)
-            CubicKeyframe(BearPoseCatalog.ponder.rightPaw, duration: 0.15)
-            CubicKeyframe(Self.scratch, duration: 0.15)
-            CubicKeyframe(BearPoseCatalog.ponder.rightPaw, duration: 0.15)
-            CubicKeyframe(PawPose(), duration: 0.4)
+            LinearKeyframe(BearPoseCatalog.ponder.rightPaw, duration: 0.4, timingCurve: .easeInOut)
+            LinearKeyframe(Self.scratch, duration: 0.15, timingCurve: .easeInOut)
+            LinearKeyframe(BearPoseCatalog.ponder.rightPaw, duration: 0.15, timingCurve: .easeInOut)
+            LinearKeyframe(Self.scratch, duration: 0.15, timingCurve: .easeInOut)
+            LinearKeyframe(BearPoseCatalog.ponder.rightPaw, duration: 0.15, timingCurve: .easeInOut)
+            LinearKeyframe(Self.scratch, duration: 0.15, timingCurve: .easeInOut)
+            LinearKeyframe(BearPoseCatalog.ponder.rightPaw, duration: 0.15, timingCurve: .easeInOut)
+            LinearKeyframe(Self.scratch, duration: 0.15, timingCurve: .easeInOut)
+            LinearKeyframe(BearPoseCatalog.ponder.rightPaw, duration: 0.15, timingCurve: .easeInOut)
+            LinearKeyframe(PawPose(), duration: 0.3, timingCurve: .easeInOut)
         }
         KeyframeTrack(\.browRightLift) {
-            CubicKeyframe(BearPoseCatalog.ponder.browRightLift, duration: 0.35)
+            LinearKeyframe(BearPoseCatalog.ponder.browRightLift, duration: 0.35, timingCurve: .easeInOut)
             LinearKeyframe(BearPoseCatalog.ponder.browRightLift, duration: 1.25)
-            CubicKeyframe(0, duration: 0.4)
+            LinearKeyframe(0, duration: 0.3, timingCurve: .easeInOut)
         }
         KeyframeTrack(\.lookDown) {
-            CubicKeyframe(BearPoseCatalog.ponder.lookDown, duration: 0.35)
+            LinearKeyframe(BearPoseCatalog.ponder.lookDown, duration: 0.35, timingCurve: .easeInOut)
             LinearKeyframe(BearPoseCatalog.ponder.lookDown, duration: 1.25)
-            CubicKeyframe(0, duration: 0.4)
+            LinearKeyframe(0, duration: 0.3, timingCurve: .easeInOut)
         }
         KeyframeTrack(\.look) {
-            CubicKeyframe(BearPoseCatalog.ponder.look, duration: 0.35)
+            LinearKeyframe(BearPoseCatalog.ponder.look, duration: 0.35, timingCurve: .easeInOut)
             LinearKeyframe(BearPoseCatalog.ponder.look, duration: 1.25)
-            CubicKeyframe(0, duration: 0.4)
+            LinearKeyframe(0, duration: 0.3, timingCurve: .easeInOut)
         }
         KeyframeTrack(\.mouthTwist) {
-            CubicKeyframe(BearPoseCatalog.ponder.mouthTwist, duration: 0.35)
+            LinearKeyframe(BearPoseCatalog.ponder.mouthTwist, duration: 0.35, timingCurve: .easeInOut)
             LinearKeyframe(BearPoseCatalog.ponder.mouthTwist, duration: 1.25)
-            CubicKeyframe(0, duration: 0.4)
+            LinearKeyframe(0, duration: 0.3, timingCurve: .easeInOut)
         }
         KeyframeTrack(\.headTilt) {
-            CubicKeyframe(BearPoseCatalog.ponder.headTilt, duration: 0.35)
+            LinearKeyframe(BearPoseCatalog.ponder.headTilt, duration: 0.35, timingCurve: .easeInOut)
             LinearKeyframe(BearPoseCatalog.ponder.headTilt, duration: 1.25)
-            CubicKeyframe(0, duration: 0.4)
+            LinearKeyframe(0, duration: 0.3, timingCurve: .easeInOut)
         }
     }
 
