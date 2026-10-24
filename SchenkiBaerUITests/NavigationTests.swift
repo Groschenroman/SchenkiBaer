@@ -31,7 +31,8 @@ final class NavigationTests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Geschenke"].waitForExistence(timeout: 2))
     }
 
-    /// From a person's page, a gift opens as a step to the left; going back and forth never piles up pages.
+    /// From a person's page, a gift opens as a step to the left, and back returns to the person; going back and
+    /// forth never piles up pages.
     @MainActor
     func testGoingBackAndForthBetweenAPersonAndAGift() {
         let app = launch()
@@ -45,7 +46,10 @@ final class NavigationTests: XCTestCase {
         app.staticTexts["Wollschal"].tap()
         XCTAssertTrue(app.navigationBars["Wollschal"].waitForExistence(timeout: 2))
 
-        // Only the people list is behind the gift now.
+        // Back goes to the person's page, then to the people list.
+        app.navigationBars.buttons["Zurück"].tap()
+        XCTAssertTrue(app.buttons["Bestehendes Geschenk zuordnen"].waitForExistence(timeout: 2))
+        XCTAssertFalse(app.navigationBars["Wollschal"].exists)
         app.navigationBars.buttons.firstMatch.tap()
         XCTAssertTrue(app.navigationBars["Personen"].waitForExistence(timeout: 2))
     }

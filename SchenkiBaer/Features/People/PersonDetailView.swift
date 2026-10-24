@@ -5,7 +5,7 @@ struct PersonDetailView: View {
     let person: Person
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.leftwardNavigation) private var leftwardNavigation
+    @Environment(RouteNavigation.self) private var navigation: RouteNavigation?
     @State private var isEditing = false
     @State private var isConfirmingDelete = false
     @State private var isAddingGift = false
@@ -155,7 +155,7 @@ struct PersonDetailView: View {
     /// A row leading to a gift's page, with an arrow to the left: the gift slides in from the left.
     private func leftwardLink(to gift: Gift, @ViewBuilder label: () -> some View) -> some View {
         Button {
-            leftwardNavigation.open(.gift(gift))
+            navigation?.openLeftward(.gift(gift))
         } label: {
             HStack(spacing: 10) {
                 Image(systemName: "chevron.left")

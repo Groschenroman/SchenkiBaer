@@ -7,7 +7,7 @@ struct PersonListView: View {
     @State private var sortOrder = PersonSortOrder.name
     @State private var searchText = ""
     /// The gift and people pages open in this tab.
-    @State private var path: [Route] = []
+    @State private var navigation = RouteNavigation()
     @State private var isAddingPerson = false
     @State private var personToDelete: Person?
 
@@ -16,7 +16,7 @@ struct PersonListView: View {
     }
 
     var body: some View {
-        NavigationStack(path: $path.withoutLoops) {
+        NavigationStack(path: navigation.pathBinding) {
             List {
                 ForEach(visiblePeople) { person in
                     NavigationLink(value: Route.person(person)) {
@@ -83,8 +83,8 @@ struct PersonListView: View {
             }
         }
         // Only on the list itself; on a person's or gift's page, swiping right goes back.
-        .swipesBetweenTabs(isEnabled: path.isEmpty)
-        .environment(\.leftwardNavigation, LeftwardNavigation(path: $path))
+        .swipesBetweenTabs(isEnabled: navigation.path.isEmpty)
+        .environment(navigation)
     }
 
     @ViewBuilder

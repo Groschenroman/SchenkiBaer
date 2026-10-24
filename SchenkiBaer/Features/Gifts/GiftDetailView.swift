@@ -6,6 +6,7 @@ struct GiftDetailView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @Environment(BearStage.self) private var bearStage: BearStage?
+    @Environment(RouteNavigation.self) private var navigation: RouteNavigation?
     @State private var isEditing = false
     @State private var isConfirmingDelete = false
 
@@ -94,9 +95,19 @@ struct GiftDetailView: View {
                 }
                 // One row per recipient, each leading to their page.
                 ForEach(gift.sortedRecipients) { recipient in
-                    NavigationLink(value: Route.person(recipient)) {
-                        LabeledContent("Für", value: recipient.name)
+                    Button {
+                        navigation?.open(.person(recipient))
+                    } label: {
+                        HStack(spacing: 10) {
+                            LabeledContent("Für", value: recipient.name)
+                            Image(systemName: "chevron.forward")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(.tertiary)
+                                .accessibilityHidden(true)
+                        }
+                        .contentShape(Rectangle())
                     }
+                    .buttonStyle(.plain)
                 }
                 if let contributors = gift.contributorNames {
                     LabeledContent("Gemeinsam mit", value: contributors)

@@ -7,7 +7,7 @@ struct GiftListView: View {
     @State private var statusFilter: GiftStatus?
     @State private var searchText = ""
     /// The gift and people pages open in this tab.
-    @State private var path: [Route] = []
+    @State private var navigation = RouteNavigation()
     @State private var isAddingGift = false
     @State private var giftToDelete: Gift?
     /// The gift whose status buttons are showing, if any.
@@ -22,7 +22,7 @@ struct GiftListView: View {
     }
 
     var body: some View {
-        NavigationStack(path: $path.withoutLoops) {
+        NavigationStack(path: navigation.pathBinding) {
             List {
                 ForEach(filteredGifts) { gift in
                     row(for: gift)
@@ -81,8 +81,8 @@ struct GiftListView: View {
             }
         }
         // Only on the list itself; on a gift's or person's page, swiping right goes back.
-        .swipesBetweenTabs(isEnabled: path.isEmpty)
-        .environment(\.leftwardNavigation, LeftwardNavigation(path: $path))
+        .swipesBetweenTabs(isEnabled: navigation.path.isEmpty)
+        .environment(navigation)
     }
 
     private func row(for gift: Gift) -> some View {
