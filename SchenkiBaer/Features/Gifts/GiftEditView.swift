@@ -39,6 +39,8 @@ struct GiftEditView: View {
                         TextField("Anlass", text: $draft.occasionNote, prompt: Text("z. B. Abschied"))
                     } else if draft.occasion != nil {
                         TextField("Details zum Anlass", text: $draft.occasionNote, prompt: Text("Details (optional)"))
+                            // Details are written like notes, unlike the names and titles around them.
+                            .autocorrectionDisabled(false)
                     }
                     Toggle("Datum festlegen", isOn: $draft.hasGiftDate.animation())
                     if draft.hasGiftDate {

@@ -37,7 +37,8 @@ struct PersonListView: View {
                 }
             }
             .listStyle(.plain)
-            .bearPeeksWhenPulledDown()
+            // The empty list and the search without results have their own bear.
+            .bearPeeksWhenPulledDown(isEnabled: !visiblePeople.isEmpty)
             .warmListBackground()
             .navigationTitle("Personen")
             .routeDestinations()

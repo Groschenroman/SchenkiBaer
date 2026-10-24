@@ -8,12 +8,15 @@ extension View {
     ///
     /// The finger moves the list, so revealing the bear is no animation. With Reduce Motion the bear also fades
     /// in as the space opens, keeps looking straight ahead, and fades to holding out its present and back.
-    func bearPeeksWhenPulledDown() -> some View {
-        modifier(PullDownBear())
+    ///
+    /// Not while `isEnabled` is false: when the screen already shows a bear in front, such as on an empty list.
+    func bearPeeksWhenPulledDown(isEnabled: Bool = true) -> some View {
+        modifier(PullDownBear(isEnabled: isEnabled))
     }
 }
 
 private struct PullDownBear: ViewModifier {
+    let isEnabled: Bool
     @State private var pull: CGFloat = 0
     @State private var topInset: CGFloat = 0
     /// When the bear started showing its present; it does so once per pull.
@@ -46,7 +49,7 @@ private struct PullDownBear: ViewModifier {
             }
             // Behind the navigation bar's title, in front of the list's background.
             .background(alignment: .top) {
-                if pull > 0 {
+                if isEnabled, pull > 0 {
                     bear
                         .frame(height: height)
                         .frame(maxWidth: .infinity, maxHeight: pull, alignment: .top)
