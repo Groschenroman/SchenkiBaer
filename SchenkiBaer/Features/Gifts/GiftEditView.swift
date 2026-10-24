@@ -29,11 +29,7 @@ struct GiftEditView: View {
                 }
 
                 Section {
-                    Picker("Status", selection: $draft.status) {
-                        ForEach(GiftStatus.allCases) { status in
-                            status.label.tag(status)
-                        }
-                    }
+                    StatusPicker(selection: $draft.status)
                     OccasionPicker(selection: $draft.occasion.animation())
                     if draft.occasion == .builtIn(.other) {
                         TextField("Anlass", text: $draft.occasionNote, prompt: Text("z. B. Abschied"))

@@ -58,4 +58,17 @@ final class AssignmentTests: XCTestCase {
         app.tabBars.buttons["Geschenke"].tap()
         XCTAssertTrue(app.staticTexts["Kochbuch „Levante“"].waitForExistence(timeout: 2), "Still in the gift list")
     }
+
+    /// The form's status menu sets the new gift's status.
+    @MainActor
+    func testANewGiftGetsTheStatusChosenInTheForm() {
+        let app = launch()
+        app.buttons["Neues Geschenk"].tap()
+        app.textFields["Titel"].typeText("Teekanne")
+        app.buttons["Status"].tap()
+        app.buttons["Bestellt"].tap()
+        XCTAssertEqual(app.buttons["Status"].value as? String, "Bestellt")
+        app.buttons["Sichern"].tap()
+        XCTAssertTrue(app.cells.containing(.staticText, identifier: "Teekanne").staticTexts["Bestellt"].waitForExistence(timeout: 2))
+    }
 }

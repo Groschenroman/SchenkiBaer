@@ -37,47 +37,20 @@ struct GiftDetailView: View {
             .listRowBackground(Color.clear)
 
             Section {
-                // A menu with its own label rather than a plain picker: the picker's value puts the status icon
-                // right against its name.
-                Menu {
-                    Picker("Status", selection: $gift.status) {
-                        ForEach(GiftStatus.allCases) { status in
-                            status.label.tag(status)
-                        }
-                    }
-                    .pickerStyle(.inline)
-                } label: {
-                    LabeledContent {
-                        HStack(spacing: 4) {
-                            // Icon and name side by side rather than as a `Label`: a menu lays out its label's
-                            // labels itself, ignoring their style, and puts the icon right against the name.
-                            HStack(spacing: 10) {
-                                Image(systemName: gift.status.systemImage)
-                                Text(gift.status.title)
-                            }
-                            Image(systemName: "chevron.up.chevron.down")
-                                .imageScale(.small)
-                                .accessibilityHidden(true)
-                        }
-                        .foregroundStyle(.secondary)
-                    } label: {
-                        // Without a photo the header shows the status icon; with one, it goes here.
-                        if gift.photoData != nil {
-                            Label {
-                                Text("Status")
-                            } icon: {
-                                // The menu tints its label like text; the icon keeps the accent color.
-                                StatusIcon(status: gift.status, size: 17)
-                                    .tint(.accentColor)
-                            }
-                        } else {
+                StatusPicker(selection: $gift.status) {
+                    // Without a photo the header shows the status icon; with one, it goes here.
+                    if gift.photoData != nil {
+                        Label {
                             Text("Status")
+                        } icon: {
+                            // The menu tints its label like text; the icon keeps the accent color.
+                            StatusIcon(status: gift.status, size: 17)
+                                .tint(.accentColor)
                         }
+                    } else {
+                        Text("Status")
                     }
                 }
-                .tint(.primary)
-                .accessibilityLabel(Text("Status"))
-                .accessibilityValue(Text(gift.status.title))
                 OccasionPicker(selection: $gift.occasionChoice)
                 // The note is kept when the occasion changes, so show it on its own.
                 if gift.occasionChoice != nil, let note = gift.occasionNote, !note.isEmpty {
