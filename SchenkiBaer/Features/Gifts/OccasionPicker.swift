@@ -12,6 +12,34 @@ struct OccasionPicker: View {
     @AppStorage(OccasionOrder.storageKey) private var builtInOrderText = ""
 
     var body: some View {
+        LabeledContent {
+            menu
+        } label: {
+            Text("Anlass")
+        }
+        .alert("Eigener Anlass", isPresented: $isAdding) {
+            TextField("Name", text: $newName)
+                // Occasion names keep autocorrect, unlike the forms around them.
+                .autocorrectionDisabled(false)
+            Button("Abbrechen", role: .cancel) {}
+            Button("Hinzufügen", action: addOccasion)
+        } message: {
+            Text("z. B. Diwali oder Ruhestand")
+        }
+        .sheet(isPresented: $isManaging) {
+            OccasionsView()
+        }
+        .onChange(of: customOccasions) {
+            // The selected custom occasion was deleted in the manager.
+            if case .custom(let occasion) = selection, !customOccasions.contains(occasion) {
+                selection = nil
+            }
+        }
+    }
+
+    /// Only the value opens the menu, as with a system picker: with the whole row as its label, the menu would
+    /// morph back into the row when closing, wobbling if the list scrolls meanwhile.
+    private var menu: some View {
         Menu {
             option(nil, title: String(localized: "Kein Anlass"))
             Section("Persönlich") {
@@ -40,35 +68,17 @@ struct OccasionPicker: View {
                 }
             }
         } label: {
-            LabeledContent("Anlass") {
-                HStack(spacing: 4) {
-                    Text(selection?.title ?? String(localized: "Kein Anlass"))
-                    Image(systemName: "chevron.up.chevron.down")
-                        .imageScale(.small)
-                        .accessibilityHidden(true)
-                }
-                .foregroundStyle(.secondary)
+            HStack(spacing: 4) {
+                Text(selection?.title ?? String(localized: "Kein Anlass"))
+                Image(systemName: "chevron.up.chevron.down")
+                    .imageScale(.small)
+                    .accessibilityHidden(true)
             }
+            .foregroundStyle(.secondary)
         }
         .tint(.primary)
-        .alert("Eigener Anlass", isPresented: $isAdding) {
-            TextField("Name", text: $newName)
-                // Occasion names keep autocorrect, unlike the forms around them.
-                .autocorrectionDisabled(false)
-            Button("Abbrechen", role: .cancel) {}
-            Button("Hinzufügen", action: addOccasion)
-        } message: {
-            Text("z. B. Diwali oder Ruhestand")
-        }
-        .sheet(isPresented: $isManaging) {
-            OccasionsView()
-        }
-        .onChange(of: customOccasions) {
-            // The selected custom occasion was deleted in the manager.
-            if case .custom(let occasion) = selection, !customOccasions.contains(occasion) {
-                selection = nil
-            }
-        }
+        .accessibilityLabel(Text("Anlass"))
+        .accessibilityValue(Text(selection?.title ?? String(localized: "Kein Anlass")))
     }
 
     private func builtInOptions(in category: Occasion.Category) -> some View {
