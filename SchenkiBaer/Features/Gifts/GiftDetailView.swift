@@ -164,8 +164,8 @@ struct GiftDetailView: View {
             .buttonStyle(.plain)
             // Each row says what the person is, for VoiceOver too, e.g. "Für, Ben Wagner".
             .accessibilityLabel(Text(label) + Text(verbatim: ", \(person.name)"))
-            .alignmentGuide(.listRowSeparatorLeading) { row in
-                index < people.count - 1 ? row.width / 3 : row[.leading]
+            .alignmentGuide(.listRowSeparatorLeading) { [isLast = index == people.count - 1] row in
+                isLast ? row[.leading] : row.width / 3
             }
         }
     }
