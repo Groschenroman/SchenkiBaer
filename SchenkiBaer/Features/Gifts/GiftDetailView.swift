@@ -49,12 +49,12 @@ struct GiftDetailView: View {
                 } label: {
                     LabeledContent {
                         HStack(spacing: 4) {
-                            Label {
-                                Text(gift.status.title)
-                            } icon: {
+                            // Icon and name side by side rather than as a `Label`: a menu lays out its label's
+                            // labels itself, ignoring their style, and puts the icon right against the name.
+                            HStack(spacing: 10) {
                                 Image(systemName: gift.status.systemImage)
+                                Text(gift.status.title)
                             }
-                            .labelStyle(SpacedLabelStyle(spacing: 8))
                             Image(systemName: "chevron.up.chevron.down")
                                 .imageScale(.small)
                                 .accessibilityHidden(true)

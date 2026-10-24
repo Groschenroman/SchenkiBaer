@@ -45,7 +45,7 @@ struct StatusBackground: View {
     private static func colors(for status: GiftStatus) -> (darker: Color, brighter: Color) {
         switch status {
         case .idea:
-            (Color(light: 0xF2D060, dark: 0x4A3008), Color(light: 0xFCEBA8, dark: 0x684610))
+            (Color(light: 0xF5C842, dark: 0x4D3C00), Color(light: 0xFFE68A, dark: 0x665400))
         case .ordered:
             (Color(light: 0xF4A9C4, dark: 0x4A1630), Color(light: 0xFBD3E2, dark: 0x7A2950))
         case .inProgress:
