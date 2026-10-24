@@ -19,9 +19,9 @@ extension Gift {
         return names.isEmpty ? nil : names.formatted(.list(type: .and))
     }
 
-    var contributorNames: String? {
-        let names = (contributors ?? []).map(\.name).sorted()
-        return names.isEmpty ? nil : names.formatted(.list(type: .and))
+    /// The people giving the gift together with you, sorted by name.
+    var sortedContributors: [Person] {
+        Person.sorted(contributors ?? [], by: .name)
     }
 
     /// Whether the gift shows up in the list for the given status filter and search text.

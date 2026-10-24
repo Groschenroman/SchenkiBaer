@@ -54,6 +54,16 @@ final class NavigationTests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Personen"].waitForExistence(timeout: 2))
     }
 
+    /// Each person giving a gift together with you links to their page, like its recipients do.
+    @MainActor
+    func testAGiftLinksToThePeopleGivingItTogether() {
+        let app = launch()
+        app.cells.containing(.staticText, identifier: "Konzertkarten").firstMatch.tap()
+        app.buttons["Gemeinsam mit, Clara Becker"].tap()
+        XCTAssertTrue(app.staticTexts["Clara Becker"].waitForExistence(timeout: 2))
+        XCTAssertTrue(app.staticTexts["Schenkt mit"].exists)
+    }
+
     /// Swipes on the background, below the cards, move through the tabs and back.
     @MainActor
     func testSwipingOnTheBackgroundMovesBetweenTabs() {

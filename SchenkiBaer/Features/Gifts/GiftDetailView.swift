@@ -93,24 +93,12 @@ struct GiftDetailView: View {
                         Text(giftDate, format: .dateTime.day().month(.wide).year())
                     }
                 }
-                // One row per recipient, each leading to their page.
+                // One row per person, each leading to their page.
                 ForEach(gift.sortedRecipients) { recipient in
-                    Button {
-                        navigation?.open(.person(recipient))
-                    } label: {
-                        HStack(spacing: 10) {
-                            LabeledContent("Für", value: recipient.name)
-                            Image(systemName: "chevron.forward")
-                                .font(.footnote.weight(.semibold))
-                                .foregroundStyle(.tertiary)
-                                .accessibilityHidden(true)
-                        }
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
+                    personLink("Für", to: recipient)
                 }
-                if let contributors = gift.contributorNames {
-                    LabeledContent("Gemeinsam mit", value: contributors)
+                ForEach(gift.sortedContributors) { contributor in
+                    personLink("Gemeinsam mit", to: contributor)
                 }
             }
 
@@ -153,6 +141,23 @@ struct GiftDetailView: View {
                 modelContext.delete(gift)
             }
         }
+    }
+
+    /// A row with `label` and the person's name, leading to their page.
+    private func personLink(_ label: LocalizedStringKey, to person: Person) -> some View {
+        Button {
+            navigation?.open(.person(person))
+        } label: {
+            HStack(spacing: 10) {
+                LabeledContent(label, value: person.name)
+                Image(systemName: "chevron.forward")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 }
 
