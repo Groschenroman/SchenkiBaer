@@ -507,25 +507,42 @@ private struct BearHammer: View {
             context.stroke(grain, with: .color(Self.color(0x8F5A30).opacity(0.55)), lineWidth: 3 * unit)
             context.stroke(handle, with: .color(Self.color(0x7A4A26)), lineWidth: 3 * unit)
 
-            // The steel head, over the handle's top so there's no gap: a flared striking face on the left,
-            // a tapering claw on the right.
-            var head = Path(roundedRect: rect(618, 652, 146, 58), cornerRadius: 10 * unit)
-            head.addPath(Path(roundedRect: rect(604, 644, 24, 74), cornerRadius: 8 * unit))
+            // The steel head, shaped like the app's hammer icon held upright: a rounded block over the handle's
+            // top, so there's no gap, a claw curving down on the left, and a neck out to a squared striking face
+            // on the right.
+            var block = Path()
+            block.move(to: point(650, 712))
+            block.addLine(to: point(650, 664))
+            block.addQuadCurve(to: point(676, 646), control: point(652, 646))
+            block.addLine(to: point(708, 646))
+            block.addQuadCurve(to: point(724, 662), control: point(724, 646))
+            block.addLine(to: point(724, 712))
+            block.closeSubpath()
             var claw = Path()
-            claw.move(to: point(758, 654))
-            claw.addLine(to: point(798, 664))
-            claw.addQuadCurve(to: point(798, 698), control: point(806, 681))
-            claw.addLine(to: point(758, 708))
+            claw.move(to: point(656, 650))
+            claw.addCurve(to: point(574, 718), control1: point(606, 646), control2: point(574, 676))
+            claw.addQuadCurve(to: point(592, 716), control: point(584, 724))
+            claw.addCurve(to: point(656, 690), control1: point(600, 692), control2: point(626, 686))
             claw.closeSubpath()
-            head.addPath(claw)
-            context.fill(head, with: .linearGradient(
+            let neck = Path(rect(718, 662, 34, 36))
+            let face = Path(roundedRect: rect(748, 648, 40, 64), cornerRadius: 8 * unit)
+            let parts = [block, claw, neck, face]
+            // The outline first, all parts filled over it: only the head's outer edge stays visible.
+            for part in parts {
+                context.stroke(part, with: .color(Self.color(0x4A525C)), style: StrokeStyle(lineWidth: 6 * unit, lineJoin: .round))
+            }
+            let steel = GraphicsContext.Shading.linearGradient(
                 Gradient(colors: [Self.color(0xB8C0C9), Self.color(0x87909B), Self.color(0x5F6873)]),
-                startPoint: point(0, 644), endPoint: point(0, 718)))
+                startPoint: point(0, 646), endPoint: point(0, 718))
+            for part in parts {
+                context.fill(part, with: steel)
+            }
             var shine = Path()
-            shine.move(to: point(630, 662))
-            shine.addLine(to: point(752, 662))
+            shine.move(to: point(664, 658))
+            shine.addLine(to: point(712, 658))
+            shine.move(to: point(756, 660))
+            shine.addLine(to: point(780, 660))
             context.stroke(shine, with: .color(.white.opacity(0.45)), style: StrokeStyle(lineWidth: 4 * unit, lineCap: .round))
-            context.stroke(head, with: .color(Self.color(0x4A525C)), lineWidth: 3 * unit)
         }
         .allowsHitTesting(false)
     }
