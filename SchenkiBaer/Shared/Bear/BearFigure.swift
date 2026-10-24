@@ -165,6 +165,9 @@ struct BearFigure: View {
         }
         .rotationEffect(.degrees(pose.bodyWiggle), anchor: Anchor.feet)
         .aspectRatio(Self.aspectRatio, contentMode: .fit)
+        // Moves as one when the screen around it animates, as when the keyboard pushes it up. Without it, the
+        // parts that place themselves from their own geometry would arrive late, and the bear fall apart.
+        .geometryGroup()
         // Decorative: wherever it appears, text next to it says what's going on.
         .accessibilityHidden(true)
     }

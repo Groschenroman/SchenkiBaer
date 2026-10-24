@@ -1,6 +1,26 @@
 {
   "sourceLanguage" : "de",
   "strings" : {
+    "„%@“ löschen?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete “%@”?"
+          }
+        }
+      }
+    },
+    "„Automatisch“ folgt der Einstellung deines iPhones." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Automatic” follows your iPhone’s setting."
+          }
+        }
+      }
+    },
     "%@ %@ · %@" : {
       "shouldTranslate" : false
     },
@@ -43,6 +63,9 @@
           }
         }
       }
+    },
+    "€" : {
+      "shouldTranslate" : false
     },
     "0,00" : {
       "localizations" : {
@@ -655,6 +678,46 @@
         }
       }
     },
+    "in %lld Tagen" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "in %lld Tag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "in %lld Tagen"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "in %lld day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "in %lld days"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "In Arbeit" : {
       "localizations" : {
         "en" : {
@@ -825,6 +888,16 @@
         }
       }
     },
+    "Nächster Geburtstag" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next Birthday"
+          }
+        }
+      }
+    },
     "Name" : {
       "localizations" : {
         "en" : {
@@ -915,16 +988,6 @@
         }
       }
     },
-    "Nächster Geburtstag" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Next Birthday"
-          }
-        }
-      }
-    },
     "Opferfest" : {
       "localizations" : {
         "en" : {
@@ -951,16 +1014,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Easter"
-          }
-        }
-      }
-    },
-    "PLZ" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Postal Code"
           }
         }
       }
@@ -1011,6 +1064,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Personal"
+          }
+        }
+      }
+    },
+    "PLZ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Postal Code"
           }
         }
       }
@@ -1255,56 +1318,6 @@
         }
       }
     },
-    "Zuordnung entfernen" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unassign"
-          }
-        }
-      }
-    },
-    "in %lld Tagen" : {
-      "localizations" : {
-        "de" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "in %lld Tag"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "in %lld Tagen"
-                }
-              }
-            }
-          }
-        },
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "in %lld day"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "in %lld days"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "z. B. Abschied" : {
       "localizations" : {
         "en" : {
@@ -1345,28 +1358,25 @@
         }
       }
     },
-    "„%@“ löschen?" : {
+    "Zuordnung entfernen" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete “%@”?"
+            "value" : "Unassign"
           }
         }
       }
     },
-    "„Automatisch“ folgt der Einstellung deines iPhones." : {
+    "Zurück" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“Automatic” follows your iPhone’s setting."
+            "value" : "Back"
           }
         }
       }
-    },
-    "€" : {
-      "shouldTranslate" : false
     }
   },
   "version" : "1.0"
