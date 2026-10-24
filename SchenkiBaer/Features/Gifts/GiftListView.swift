@@ -32,8 +32,8 @@ struct GiftListView: View {
                 }
             }
             .listStyle(.plain)
-            // The empty list and the search without results have their own bear.
-            .bearPeeksWhenPulledDown(isEnabled: !(gifts.isEmpty || (filteredGifts.isEmpty && !searchText.isEmpty)))
+            // The empty screens have their own bear.
+            .bearPeeksWhenPulledDown(isEnabled: !filteredGifts.isEmpty)
             // Any tap in the list or any scrolling puts a revealed row back. The tap gesture is only
             // active while a row is revealed: otherwise it would swallow the taps that open a gift.
             .simultaneousGesture(
@@ -207,7 +207,7 @@ struct GiftListView: View {
             SearchWithoutResults(searchText: searchText)
         } else if filteredGifts.isEmpty {
             ContentUnavailableView {
-                Label("Keine Geschenke mit diesem Status", systemImage: "line.3.horizontal.decrease.circle")
+                BearLabel(title: Text("Keine Geschenke mit diesem Status"), scene: .noMatches)
             } actions: {
                 Button("Alle anzeigen") {
                     statusFilter = nil

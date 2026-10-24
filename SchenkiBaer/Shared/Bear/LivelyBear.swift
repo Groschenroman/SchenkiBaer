@@ -11,6 +11,8 @@ struct LivelyBear: View {
         /// No people yet: fists on its hips, turns its head to look out to one side, then all the way to the
         /// other, back to the viewer, and shrugs.
         case people
+        /// Nothing with the chosen status: shakes its head, "No".
+        case noMatches
     }
 
     let scene: Scene
@@ -106,9 +108,10 @@ struct LivelyBear: View {
         let start = rise.duration
         let scripted: [TimeInterval]
         switch scene {
-        // Twice while looking out to one side, three times to the other; both scenes end blinking twice.
+        // Twice while looking out to one side, three times to the other; both end blinking twice.
         case .gifts: scripted = [2.4, 2.7]
-        case .people: scripted = [1.15, 1.4, 2.7, 2.98, 3.26, 6.0, 6.3]
+        case .people: scripted = [0.9, 1.15, 2.0, 2.28, 2.56, 5.1, 5.4]
+        case .noMatches: scripted = []
         }
         var times = scripted.map { start + $0 }
         var time = start + script(for: scene).duration + 1.5
@@ -134,6 +137,7 @@ struct LivelyBear: View {
         switch scene {
         case .gifts: giftsScript
         case .people: peopleScript
+        case .noMatches: noMatchesScript
         }
     }
 
@@ -195,27 +199,39 @@ struct LivelyBear: View {
     private static let peopleScript = KeyframeTimeline(initialValue: BearPose.emptyPawed) {
         KeyframeTrack(\.leftPaw) {
             CubicKeyframe(BearPoseCatalog.akimbo.leftPaw, duration: 0.5)
-            LinearKeyframe(BearPoseCatalog.akimbo.leftPaw, duration: 3.6)
+            LinearKeyframe(BearPoseCatalog.akimbo.leftPaw, duration: 2.7)
             SpringKeyframe(BearPoseCatalog.shrug.leftPaw, duration: 0.5, spring: .bouncy)
             LinearKeyframe(BearPoseCatalog.shrug.leftPaw, duration: 0.6)
             CubicKeyframe(PawPose(), duration: 0.5)
         }
         KeyframeTrack(\.rightPaw) {
             CubicKeyframe(BearPoseCatalog.akimbo.rightPaw, duration: 0.5)
-            LinearKeyframe(BearPoseCatalog.akimbo.rightPaw, duration: 3.6)
+            LinearKeyframe(BearPoseCatalog.akimbo.rightPaw, duration: 2.7)
             SpringKeyframe(BearPoseCatalog.shrug.rightPaw, duration: 0.5, spring: .bouncy)
             LinearKeyframe(BearPoseCatalog.shrug.rightPaw, duration: 0.6)
             CubicKeyframe(PawPose(), duration: 0.5)
         }
+        // Quick turns between the looks; eased, as cubic keyframes would swing past the profile at this pace.
         KeyframeTrack(\.headTurn) {
             LinearKeyframe(0, duration: 0.5)
-            CubicKeyframe(-1, duration: 0.6)
+            LinearKeyframe(-1, duration: 0.35, timingCurve: .easeInOut)
             LinearKeyframe(-1, duration: 0.5)
-            CubicKeyframe(1, duration: 1.0)
+            LinearKeyframe(1, duration: 0.55, timingCurve: .easeInOut)
             LinearKeyframe(1, duration: 1.0)
-            CubicKeyframe(0, duration: 0.5)
+            LinearKeyframe(0, duration: 0.3, timingCurve: .easeInOut)
         }
-        Self.shrugHead(after: 4.1)
+        Self.shrugHead(after: 3.2)
+    }
+
+    /// Shakes its head a few times, a little less each time, and stands still again.
+    private static let noMatchesScript = KeyframeTimeline(initialValue: BearPose.emptyPawed) {
+        KeyframeTrack(\.headTurn) {
+            LinearKeyframe(-0.35, duration: 0.18, timingCurve: .easeInOut)
+            LinearKeyframe(0.35, duration: 0.26, timingCurve: .easeInOut)
+            LinearKeyframe(-0.28, duration: 0.24, timingCurve: .easeInOut)
+            LinearKeyframe(0.2, duration: 0.22, timingCurve: .easeInOut)
+            LinearKeyframe(0, duration: 0.2, timingCurve: .easeInOut)
+        }
     }
 
     /// The head's part of a shrug starting at `start`: shoulders up (head down between them), head tilted,
