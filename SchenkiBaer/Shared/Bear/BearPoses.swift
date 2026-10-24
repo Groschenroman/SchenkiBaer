@@ -70,7 +70,7 @@ nonisolated enum BearPoseCatalog {
     /// Wiping the sweat off the forehead with the back of the right paw, which holds a hammer.
     static let wipe: BearPose = {
         var pose = BearPose.emptyPawed
-        pose.rightPaw = PawPose(dx: -60, dy: -680, angle: -150)
+        pose.rightPaw = PawPose(dx: -60, dy: -680, angle: -170)
         // The fist is turned palm down, so the hammer it holds hangs head down.
         pose.hammerOpacity = 1
         pose.sweat = 0.4

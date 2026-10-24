@@ -463,32 +463,75 @@ private struct BearPaw: View {
         let position = side.position(in: pose)
         let anchor = BearCanvas.unitPoint(side.rest.x, side.rest.y)
         ZStack {
+            // Behind the paw, in front of the arm: the handle runs through the fist.
             if side == .right, pose.hammerOpacity > 0 {
-                // Handle through the paw, head up and outward, turning with the paw.
-                Image(systemName: "hammer.fill")
-                    .resizable()
-                    .scaledToFit()
-                    .foregroundStyle(Color(red: 0.42, green: 0.45, blue: 0.5))
-                    .visualEffect { content, geometry in
-                        let point = BearCanvas.point(side.rest.x, side.rest.y, in: geometry.size)
-                        let width = 300 / BearCanvas.size.width * geometry.size.width
-                        return content
-                            .scaleEffect(width / geometry.size.width)
-                            .offset(x: point.x - geometry.size.width / 2 + width * 0.1, y: point.y - geometry.size.height / 2 - width * 0.12)
-                    }
+                BearHammer()
                     .opacity(pose.hammerOpacity)
-                    .rotationEffect(.degrees(paw.angle), anchor: anchor)
             }
             Image(side == .left ? .bearPawLeft : .bearPawRight)
                 .resizable()
                 .scaledToFit()
                 .scaleEffect(paw.size * (1 + 0.16 * pose.reach), anchor: anchor)
-                .rotationEffect(.degrees(paw.angle), anchor: anchor)
         }
+        // Paw and hammer turn as one, so the hammer stays firmly held.
+        .rotationEffect(.degrees(paw.angle), anchor: anchor)
         .visualEffect { content, geometry in
             content.offset(x: (position.x - side.rest.x) / BearCanvas.size.width * geometry.size.width,
                            y: (position.y - side.rest.y) / BearCanvas.size.height * geometry.size.height)
         }
+    }
+}
+
+/// A hammer held upright in the right paw at rest: a wooden handle through the fist, a little sticking out
+/// below it, and a steel head fitted on top. Drawn on the bear's canvas, so it turns with the paw.
+private struct BearHammer: View {
+    var body: some View {
+        Canvas { context, size in
+            func point(_ x: CGFloat, _ y: CGFloat) -> CGPoint { BearCanvas.point(x, y, in: size) }
+            func rect(_ x: CGFloat, _ y: CGFloat, _ width: CGFloat, _ height: CGFloat) -> CGRect {
+                CGRect(origin: point(x, y), size: CGSize(width: width / BearCanvas.size.width * size.width,
+                                                         height: height / BearCanvas.size.height * size.height))
+            }
+            let unit = size.width / BearCanvas.size.width
+
+            // The handle, light wood with a darker grain, rounded at its end.
+            let handle = Path(roundedRect: rect(668, 690, 34, 290), cornerRadius: 17 * unit)
+            context.fill(handle, with: .linearGradient(
+                Gradient(colors: [Self.color(0xB27440), Self.color(0xE0AA6E), Self.color(0xC78A50)]),
+                startPoint: point(668, 0), endPoint: point(702, 0)))
+            var grain = Path()
+            grain.move(to: point(679, 720))
+            grain.addCurve(to: point(678, 960), control1: point(683, 800), control2: point(674, 880))
+            grain.move(to: point(691, 740))
+            grain.addCurve(to: point(692, 950), control1: point(688, 820), control2: point(695, 890))
+            context.stroke(grain, with: .color(Self.color(0x8F5A30).opacity(0.55)), lineWidth: 3 * unit)
+            context.stroke(handle, with: .color(Self.color(0x7A4A26)), lineWidth: 3 * unit)
+
+            // The steel head, over the handle's top so there's no gap: a flared striking face on the left,
+            // a tapering claw on the right.
+            var head = Path(roundedRect: rect(618, 652, 146, 58), cornerRadius: 10 * unit)
+            head.addPath(Path(roundedRect: rect(604, 644, 24, 74), cornerRadius: 8 * unit))
+            var claw = Path()
+            claw.move(to: point(758, 654))
+            claw.addLine(to: point(798, 664))
+            claw.addQuadCurve(to: point(798, 698), control: point(806, 681))
+            claw.addLine(to: point(758, 708))
+            claw.closeSubpath()
+            head.addPath(claw)
+            context.fill(head, with: .linearGradient(
+                Gradient(colors: [Self.color(0xB8C0C9), Self.color(0x87909B), Self.color(0x5F6873)]),
+                startPoint: point(0, 644), endPoint: point(0, 718)))
+            var shine = Path()
+            shine.move(to: point(630, 662))
+            shine.addLine(to: point(752, 662))
+            context.stroke(shine, with: .color(.white.opacity(0.45)), style: StrokeStyle(lineWidth: 4 * unit, lineCap: .round))
+            context.stroke(head, with: .color(Self.color(0x4A525C)), lineWidth: 3 * unit)
+        }
+        .allowsHitTesting(false)
+    }
+
+    private static func color(_ hex: Int) -> Color {
+        Color(red: Double(hex >> 16 & 0xFF) / 255, green: Double(hex >> 8 & 0xFF) / 255, blue: Double(hex & 0xFF) / 255)
     }
 }
 
