@@ -226,11 +226,11 @@ struct LivelyBear: View {
     /// Shakes its head a few times, a little less each time, and stands still again.
     private static let noMatchesScript = KeyframeTimeline(initialValue: BearPose.emptyPawed) {
         KeyframeTrack(\.headTurn) {
-            LinearKeyframe(-0.35, duration: 0.18, timingCurve: .easeInOut)
-            LinearKeyframe(0.35, duration: 0.26, timingCurve: .easeInOut)
-            LinearKeyframe(-0.28, duration: 0.24, timingCurve: .easeInOut)
-            LinearKeyframe(0.2, duration: 0.22, timingCurve: .easeInOut)
-            LinearKeyframe(0, duration: 0.2, timingCurve: .easeInOut)
+            LinearKeyframe(-0.25, duration: 0.14, timingCurve: .easeInOut)
+            LinearKeyframe(0.25, duration: 0.2, timingCurve: .easeInOut)
+            LinearKeyframe(-0.2, duration: 0.18, timingCurve: .easeInOut)
+            LinearKeyframe(0.14, duration: 0.16, timingCurve: .easeInOut)
+            LinearKeyframe(0, duration: 0.14, timingCurve: .easeInOut)
         }
     }
 
