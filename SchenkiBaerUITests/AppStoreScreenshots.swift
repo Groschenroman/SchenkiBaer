@@ -11,11 +11,14 @@ final class AppStoreScreenshots: XCTestCase {
         let book: String
         let teapot: String
         let anna: String
+        let escapeRoom: String
     }
 
     private let languages = [
-        Language(code: "de", locale: "de_DE", book: "Buch: „Beautiful Trouble“", teapot: "Teekanne aus Ton", anna: "Anna Schmidt"),
-        Language(code: "en", locale: "en_US", book: "Book: \u{201C}Beautiful Trouble\u{201D}", teapot: "Clay teapot", anna: "Emma Walker"),
+        Language(code: "de", locale: "de_DE", book: "Buch: „Beautiful Trouble“", teapot: "Teekanne aus Ton", anna: "Anna Schmidt",
+                 escapeRoom: "Escape Room „Babylon Berlin“"),
+        Language(code: "en", locale: "en_US", book: "Book: \u{201C}Beautiful Trouble\u{201D}", teapot: "Clay teapot", anna: "Emma Walker",
+                 escapeRoom: "Escape room \u{201C}Babylon Berlin\u{201D}"),
     ]
 
     /// The sample gifts' photos, next to this file's folder in the repository (see Design/AppStore/README.md).
@@ -46,6 +49,12 @@ final class AppStoreScreenshots: XCTestCase {
 
             app.cells.containing(.staticText, identifier: language.book).firstMatch.tap()
             try shoot("2-gift")
+            app.navigationBars.buttons.firstMatch.tap()
+            Thread.sleep(forTimeInterval: 0.8)
+
+            // A gift for two people, given together with two more.
+            app.cells.containing(.staticText, identifier: language.escapeRoom).firstMatch.tap()
+            try shoot("7-together")
             app.navigationBars.buttons.firstMatch.tap()
             Thread.sleep(forTimeInterval: 0.8)
 

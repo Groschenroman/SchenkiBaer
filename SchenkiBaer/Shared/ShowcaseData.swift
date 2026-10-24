@@ -55,8 +55,10 @@ enum ShowcaseData {
         }
 
         let escapeRoom = gift("Escape Room „Babylon Berlin“", "Escape room \u{201C}Babylon Berlin\u{201D}", status: .ordered,
-                              for: abdoulaye, .birthday, price: 75, photo: "escape-room.jpg")
-        escapeRoom.contributors = [anjuma]
+                              for: abdoulaye, .wedding, price: 75, photo: "escape-room.jpg")
+        // A gift for a couple, given together with friends, for the screenshot of several people on one gift.
+        escapeRoom.recipients = [abdoulaye, anjuma]
+        escapeRoom.contributors = [hatice, orkan]
         _ = gift("Teekanne aus Ton", "Clay teapot", status: .ready, for: clara, .birthday, price: 45)
         let book = gift("Buch: „Beautiful Trouble“", "Book: \u{201C}Beautiful Trouble\u{201D}", status: .ready,
                         for: orkan, .eidAlAdha, price: 25, photo: "pocket-book.jpg")
