@@ -31,14 +31,14 @@ struct GiftHeader: View {
 }
 
 /// The background behind a gift's status icon when it has no photo: a soft gradient in the status's color,
-/// darker at the bottom left and brighter at the top right. Light in light mode and deep in dark mode, so the
+/// darker at the bottom right and brighter at the top left. Light in light mode and deep in dark mode, so the
 /// violet icon stands out on each.
 struct StatusBackground: View {
     let status: GiftStatus
 
     var body: some View {
         let colors = Self.colors(for: status)
-        LinearGradient(colors: [colors.darker, colors.brighter], startPoint: .bottomLeading, endPoint: .topTrailing)
+        LinearGradient(colors: [colors.darker, colors.brighter], startPoint: .bottomTrailing, endPoint: .topLeading)
             .animation(.easeInOut(duration: 0.4), value: status)
     }
 
