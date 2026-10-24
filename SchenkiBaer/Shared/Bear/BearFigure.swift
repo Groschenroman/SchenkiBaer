@@ -79,10 +79,8 @@ nonisolated struct BearPose {
     /// Each paw on its own; "left" is the one on the left of the screen.
     var leftPaw = PawPose()
     var rightPaw = PawPose()
-    /// A hammer in the right paw, from 0 (none) to 1. It turns with the paw, plus `hammerAngle` degrees, e.g.
-    /// to hang head down from a fist turned palm down.
+    /// A hammer in the right paw, from 0 (none) to 1. It turns with the paw, held firmly.
     var hammerOpacity: CGFloat = 0
-    var hammerAngle: Double = 0
     /// Rocks the whole bear from its feet, in degrees.
     var bodyWiggle: Double = 0
 
@@ -119,7 +117,6 @@ nonisolated struct BearPose {
             leftPaw: leftPaw.adding(other.leftPaw),
             rightPaw: rightPaw.adding(other.rightPaw),
             hammerOpacity: hammerOpacity + other.hammerOpacity,
-            hammerAngle: hammerAngle + other.hammerAngle,
             bodyWiggle: bodyWiggle + other.bodyWiggle
         )
     }
@@ -480,7 +477,7 @@ private struct BearPaw: View {
                             .offset(x: point.x - geometry.size.width / 2 + width * 0.1, y: point.y - geometry.size.height / 2 - width * 0.12)
                     }
                     .opacity(pose.hammerOpacity)
-                    .rotationEffect(.degrees(paw.angle + pose.hammerAngle), anchor: anchor)
+                    .rotationEffect(.degrees(paw.angle), anchor: anchor)
             }
             Image(side == .left ? .bearPawLeft : .bearPawRight)
                 .resizable()

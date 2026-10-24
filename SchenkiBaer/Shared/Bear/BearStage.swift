@@ -229,21 +229,14 @@ struct BearStageView: View {
             CubicKeyframe(-420, duration: 0.3)
             CubicKeyframe(0, duration: 0.4)
         }
+        // The hammer turns with the fist alone, so it stays firmly held; turned palm down for the wipe, the
+        // fist lets it hang head down.
         KeyframeTrack(\.pose.rightPaw.angle) {
             LinearKeyframe(0, duration: 1.2)
             CubicKeyframe(-60, duration: 0.35)
             CubicKeyframe(-150, duration: 0.35)
             LinearKeyframe(-150, duration: 1.35)
             CubicKeyframe(-60, duration: 0.3)
-            CubicKeyframe(0, duration: 0.4)
-        }
-        // With the fist turned palm down for the wipe, the hammer hangs head down.
-        KeyframeTrack(\.pose.hammerAngle) {
-            LinearKeyframe(0, duration: 1.2)
-            CubicKeyframe(-30, duration: 0.35)
-            CubicKeyframe(-60, duration: 0.35)
-            LinearKeyframe(-60, duration: 1.35)
-            CubicKeyframe(-30, duration: 0.3)
             CubicKeyframe(0, duration: 0.4)
         }
     }
