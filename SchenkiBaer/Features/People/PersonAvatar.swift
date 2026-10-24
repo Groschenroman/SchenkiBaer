@@ -18,7 +18,7 @@ struct PersonAvatar: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background {
                         let colors = AvatarColors(hue: person.avatarHue ?? 0.75)
-                        LinearGradient(colors: [colors.darker, colors.brighter], startPoint: .bottomLeading, endPoint: .topTrailing)
+                        LinearGradient(colors: [colors.darker, colors.brighter], startPoint: .bottomTrailing, endPoint: .topLeading)
                     }
             }
         }
@@ -29,7 +29,7 @@ struct PersonAvatar: View {
     }
 }
 
-/// An avatar's colors for its hue, like the gifts' status colors: a gradient, darker at the bottom left, pale in
+/// An avatar's colors for its hue, like the gifts' status colors: a gradient, darker at the bottom right, pale in
 /// light mode and deep in dark mode, with the initials in a strong shade of the same hue.
 private struct AvatarColors {
     let darker: Color
