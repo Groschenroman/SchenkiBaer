@@ -10,6 +10,7 @@ enum PreviewData {
             configurations: ModelConfiguration(isStoredInMemoryOnly: true)
         )
         insertSamples(into: container.mainContext)
+        AvatarHues.assignMissing(in: container.mainContext)
         return container
     }()
 

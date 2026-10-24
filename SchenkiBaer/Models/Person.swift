@@ -15,6 +15,9 @@ final class Person {
     var contactIdentifier: String?
     @Attribute(.externalStorage) var photoData: Data?
     var createdAt: Date = Date.now
+    /// The hue of the person's avatar without a photo, from 0 to 1. Picked when the person is added and kept
+    /// (see `AvatarHues`).
+    var avatarHue: Double?
 
     /// Gifts this person receives, alone or with others. Inverse of `Gift.recipients`.
     var giftsReceived: [Gift]? = []

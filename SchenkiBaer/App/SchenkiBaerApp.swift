@@ -21,6 +21,7 @@ struct SchenkiBaerApp: App {
             } else if !CommandLine.arguments.contains("-noSamples") {
                 PreviewData.insertSamples(into: container.mainContext)
             }
+            AvatarHues.assignMissing(in: container.mainContext)
             return container
         }
         #endif
@@ -33,6 +34,7 @@ struct SchenkiBaerApp: App {
             PreviewData.insertSamples(into: container.mainContext)
         }
         #endif
+        AvatarHues.assignMissing(in: container.mainContext)
         return container
     }()
 

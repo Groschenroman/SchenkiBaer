@@ -22,3 +22,19 @@ extension View {
             .listRowInsets(EdgeInsets(top: 5, leading: 16, bottom: 5, trailing: 16))
     }
 }
+
+extension Color {
+    /// A color for light and one for dark mode, each as 0xRRGGBB.
+    init(light: Int, dark: Int) {
+        func uiColor(_ hex: Int) -> UIColor {
+            UIColor(red: CGFloat(hex >> 16 & 0xFF) / 255, green: CGFloat(hex >> 8 & 0xFF) / 255,
+                    blue: CGFloat(hex & 0xFF) / 255, alpha: 1)
+        }
+        self.init(light: uiColor(light), dark: uiColor(dark))
+    }
+
+    /// A color for light and one for dark mode.
+    init(light: UIColor, dark: UIColor) {
+        self.init(uiColor: UIColor { $0.userInterfaceStyle == .dark ? dark : light })
+    }
+}

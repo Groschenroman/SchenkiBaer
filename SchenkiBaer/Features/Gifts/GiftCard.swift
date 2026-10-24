@@ -45,27 +45,16 @@ struct StatusBackground: View {
     private static func colors(for status: GiftStatus) -> (darker: Color, brighter: Color) {
         switch status {
         case .idea:
-            (Color(light: 0xEBD58A, dark: 0x3D2C10), Color(light: 0xF8EBB8, dark: 0x5E4519))
+            (Color(light: 0xF2D060, dark: 0x4A3008), Color(light: 0xFCEBA8, dark: 0x684610))
         case .ordered:
-            (Color(light: 0xEDBFD0, dark: 0x3B1D2A), Color(light: 0xF8DCE6, dark: 0x5A2E40))
+            (Color(light: 0xF4A9C4, dark: 0x4A1630), Color(light: 0xFBD3E2, dark: 0x7A2950))
         case .inProgress:
-            (Color(light: 0xD3C0EE, dark: 0x2C1E40), Color(light: 0xE9DEF7, dark: 0x45305F))
+            (Color(light: 0xC9A8F2, dark: 0x351A5C), Color(light: 0xE6D6FB, dark: 0x56318C))
         case .ready:
-            (Color(light: 0xB0E2DB, dark: 0x133331), Color(light: 0xD4F1ED, dark: 0x1F4E4A))
+            (Color(light: 0x86DDD0, dark: 0x0B3D38), Color(light: 0xC2F1EA, dark: 0x115650))
         case .given:
-            (Color(light: 0xC0E2B0, dark: 0x1D3117), Color(light: 0xDDF0D4, dark: 0x2E4A24))
+            (Color(light: 0xA6DE8C, dark: 0x173C10), Color(light: 0xD3F2C4, dark: 0x245819))
         }
-    }
-}
-
-private extension Color {
-    /// A color for light and one for dark mode, each as 0xRRGGBB.
-    init(light: Int, dark: Int) {
-        func uiColor(_ hex: Int) -> UIColor {
-            UIColor(red: CGFloat(hex >> 16 & 0xFF) / 255, green: CGFloat(hex >> 8 & 0xFF) / 255,
-                    blue: CGFloat(hex & 0xFF) / 255, alpha: 1)
-        }
-        self.init(uiColor: UIColor { $0.userInterfaceStyle == .dark ? uiColor(dark) : uiColor(light) })
     }
 }
 

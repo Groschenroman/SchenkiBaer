@@ -113,6 +113,8 @@ struct PersonEditView: View {
     private func save() {
         let target = person ?? Person(name: draft.trimmedName)
         if person == nil {
+            // A color of its own, apart from everyone else's.
+            target.avatarHue = AvatarHues.fresh(in: modelContext)
             modelContext.insert(target)
         }
         draft.apply(to: target)
