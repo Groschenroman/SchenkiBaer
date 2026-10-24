@@ -96,14 +96,13 @@ struct LivelyBear: View {
     // MARK: - Blinking
 
     /// The eyes' openness at `time`, given when blinks start.
-    private static func eyeOpenness(at time: TimeInterval, blinks: [TimeInterval]) -> CGFloat {
+    static func eyeOpenness(at time: TimeInterval, blinks: [TimeInterval]) -> CGFloat {
         let duration = 0.16
         guard let blink = blinks.last(where: { $0 <= time }), time - blink < duration else { return 1 }
         return 1 - sin((time - blink) / duration * .pi)
     }
 
-    /// The scene's own blinks, then blinks at a natural, random pace: mostly every few seconds, sometimes
-    /// after a long stare, sometimes twice in a row.
+    /// The scene's own blinks, then blinks at a natural pace once the scene is over.
     private static func blinkTimes(for scene: Scene) -> [TimeInterval] {
         let start = rise.duration
         let scripted: [TimeInterval]
@@ -113,8 +112,14 @@ struct LivelyBear: View {
         case .people: scripted = [0.9, 1.15, 2.0, 2.28, 2.56, 5.1, 5.4]
         case .noMatches: scripted = []
         }
-        var times = scripted.map { start + $0 }
-        var time = start + script(for: scene).duration + 1.5
+        return scripted.map { start + $0 } + naturalBlinks(after: start + script(for: scene).duration)
+    }
+
+    /// Blinks at a natural, random pace from a little after `start`: mostly every few seconds, sometimes after
+    /// a long stare, sometimes twice in a row.
+    static func naturalBlinks(after start: TimeInterval) -> [TimeInterval] {
+        var times: [TimeInterval] = []
+        var time = start + 1.5
         while time < 3600 {
             times.append(time)
             if Double.random(in: 0..<1) < 0.2 {
@@ -122,7 +127,7 @@ struct LivelyBear: View {
             }
             time += min(1.2 - log(Double.random(in: 0.001..<1)) * 2.8, 10)
         }
-        return times.sorted()
+        return times
     }
 
     // MARK: - Movements

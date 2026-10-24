@@ -61,7 +61,7 @@ final class AppStoreScreenshots: XCTestCase {
             app.terminate()
 
             // A card swiped right, its status buttons showing, and the bear blushing below, held at that moment.
-            app = launch(appearance: "dark", extra: ["-showcaseBlushingBear", "1.5"])
+            app = launch(appearance: "dark", extra: ["-showcaseBlushingBear", "1.0"])
             Thread.sleep(forTimeInterval: 1.5)
             app.cells.containing(.staticText, identifier: language.teapot).firstMatch.swipeRight()
             try shoot("3-status", after: 1)

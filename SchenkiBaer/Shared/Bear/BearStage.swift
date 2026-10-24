@@ -82,7 +82,7 @@ struct BearStageView: View {
         }
     }
 
-    /// For the App Store screenshots: launching with "-showcaseBlushingBear 1.5" plays the blushing act right away,
+    /// For the App Store screenshots: launching with "-showcaseBlushingBear 1.0" plays the blushing act right away,
     /// held at that second (see ContentView), so the screenshot of a swiped card shows the bear too.
     static let heldTime: TimeInterval? = {
         #if DEBUG
@@ -252,47 +252,48 @@ struct BearStageView: View {
     private static let blush = KeyframeTimeline(initialValue: Frame(pose: .emptyPawed)) {
         KeyframeTrack(\.hidden) {
             SpringKeyframe(0.22, duration: 0.5, spring: .bouncy)
-            LinearKeyframe(0.22, duration: 2.0)
+            LinearKeyframe(0.22, duration: 1.25)
             CubicKeyframe(1, duration: 0.4)
         }
+        // The fists go to the chin while the bear is still coming up.
         KeyframeTrack(\.pose.leftPaw) {
-            LinearKeyframe(PawPose(), duration: 0.5)
-            CubicKeyframe(PawPose(dx: 125, dy: -330, angle: 20, size: 0.75), duration: 0.4)
-            LinearKeyframe(PawPose(dx: 125, dy: -330, angle: 20, size: 0.75), duration: 1.2)
-            CubicKeyframe(PawPose(), duration: 0.4)
+            LinearKeyframe(PawPose(), duration: 0.3)
+            CubicKeyframe(PawPose(dx: 125, dy: -330, angle: 20, size: 0.75), duration: 0.3)
+            LinearKeyframe(PawPose(dx: 125, dy: -330, angle: 20, size: 0.75), duration: 0.85)
+            CubicKeyframe(PawPose(), duration: 0.3)
         }
         KeyframeTrack(\.pose.rightPaw) {
-            LinearKeyframe(PawPose(), duration: 0.5)
-            CubicKeyframe(PawPose(dx: -125, dy: -330, angle: -20, size: 0.75), duration: 0.4)
-            LinearKeyframe(PawPose(dx: -125, dy: -330, angle: -20, size: 0.75), duration: 1.2)
-            CubicKeyframe(PawPose(), duration: 0.4)
+            LinearKeyframe(PawPose(), duration: 0.3)
+            CubicKeyframe(PawPose(dx: -125, dy: -330, angle: -20, size: 0.75), duration: 0.3)
+            LinearKeyframe(PawPose(dx: -125, dy: -330, angle: -20, size: 0.75), duration: 0.85)
+            CubicKeyframe(PawPose(), duration: 0.3)
         }
         KeyframeTrack(\.pose.eyeOpenness) {
-            LinearKeyframe(1, duration: 0.7)
-            CubicKeyframe(0.05, duration: 0.2)
-            LinearKeyframe(0.05, duration: 1.2)
-            CubicKeyframe(1, duration: 0.2)
+            LinearKeyframe(1, duration: 0.45)
+            CubicKeyframe(0.05, duration: 0.15)
+            LinearKeyframe(0.05, duration: 0.8)
+            CubicKeyframe(1, duration: 0.15)
         }
         KeyframeTrack(\.pose.squint) {
-            LinearKeyframe(0, duration: 0.7)
-            CubicKeyframe(0.012, duration: 0.2)
-            LinearKeyframe(0.012, duration: 1.2)
-            CubicKeyframe(0, duration: 0.2)
+            LinearKeyframe(0, duration: 0.45)
+            CubicKeyframe(0.012, duration: 0.15)
+            LinearKeyframe(0.012, duration: 0.8)
+            CubicKeyframe(0, duration: 0.15)
         }
         KeyframeTrack(\.pose.blush) {
-            LinearKeyframe(0, duration: 0.8)
-            CubicKeyframe(1, duration: 0.35)
-            LinearKeyframe(1, duration: 0.95)
+            LinearKeyframe(0, duration: 0.5)
+            CubicKeyframe(1, duration: 0.25)
+            LinearKeyframe(1, duration: 0.6)
             CubicKeyframe(0, duration: 0.3)
         }
         KeyframeTrack(\.pose.bodyWiggle) {
-            LinearKeyframe(0, duration: 1.0)
-            CubicKeyframe(-3, duration: 0.15)
-            CubicKeyframe(3, duration: 0.15)
-            CubicKeyframe(-3, duration: 0.15)
-            CubicKeyframe(3, duration: 0.15)
-            CubicKeyframe(-2, duration: 0.15)
-            CubicKeyframe(0, duration: 0.15)
+            LinearKeyframe(0, duration: 0.6)
+            CubicKeyframe(-3, duration: 0.12)
+            CubicKeyframe(3, duration: 0.12)
+            CubicKeyframe(-3, duration: 0.12)
+            CubicKeyframe(3, duration: 0.12)
+            CubicKeyframe(-2, duration: 0.12)
+            CubicKeyframe(0, duration: 0.12)
         }
     }
 
