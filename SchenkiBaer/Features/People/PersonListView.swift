@@ -83,6 +83,7 @@ struct PersonListView: View {
         }
         // Only on the list itself; on a person's or gift's page, swiping right goes back.
         .swipesBetweenTabs(isEnabled: path.isEmpty)
+        .environment(\.leftwardNavigation, LeftwardNavigation(path: $path))
     }
 
     @ViewBuilder

@@ -5,6 +5,7 @@ struct PersonDetailView: View {
     let person: Person
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.leftwardNavigation) private var leftwardNavigation
     @State private var isEditing = false
     @State private var isConfirmingDelete = false
     @State private var isAddingGift = false
@@ -126,7 +127,7 @@ struct PersonDetailView: View {
         if let contributed = person.contributedGifts, !contributed.isEmpty {
             Section("Schenkt mit") {
                 ForEach(contributed.sorted { $0.createdAt > $1.createdAt }) { gift in
-                    NavigationLink(value: Route.gift(gift)) {
+                    leftwardLink(to: gift) {
                         GiftRow(gift: gift)
                     }
                     .swipeActions {
@@ -140,7 +141,7 @@ struct PersonDetailView: View {
     }
 
     private func giftLink(_ gift: Gift) -> some View {
-        NavigationLink(value: Route.gift(gift)) {
+        leftwardLink(to: gift) {
             GiftRow(gift: gift, showsRecipient: false)
         }
         // Takes the gift off this person's page; the gift itself stays.
@@ -149,6 +150,23 @@ struct PersonDetailView: View {
                 gift.recipients = (gift.recipients ?? []).filter { $0 != person }
             }
         }
+    }
+
+    /// A row leading to a gift's page, with an arrow to the left: the gift slides in from the left.
+    private func leftwardLink(to gift: Gift, @ViewBuilder label: () -> some View) -> some View {
+        Button {
+            leftwardNavigation.open(.gift(gift))
+        } label: {
+            HStack(spacing: 10) {
+                Image(systemName: "chevron.left")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
+                label()
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 
     private func unassignButton(action: @escaping () -> Void) -> some View {

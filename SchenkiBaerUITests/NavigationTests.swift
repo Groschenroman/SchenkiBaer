@@ -31,6 +31,25 @@ final class NavigationTests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Geschenke"].waitForExistence(timeout: 2))
     }
 
+    /// From a person's page, a gift opens as a step to the left; going back and forth never piles up pages.
+    @MainActor
+    func testGoingBackAndForthBetweenAPersonAndAGift() {
+        let app = launch()
+        app.tabBars.buttons["Personen"].tap()
+        app.cells.containing(.staticText, identifier: "Anna Schmidt").firstMatch.tap()
+        app.staticTexts["Wollschal"].tap()
+        XCTAssertTrue(app.navigationBars["Wollschal"].waitForExistence(timeout: 2))
+
+        app.buttons["Für, Anna Schmidt"].tap()
+        XCTAssertTrue(app.staticTexts["Wollschal"].waitForExistence(timeout: 2))
+        app.staticTexts["Wollschal"].tap()
+        XCTAssertTrue(app.navigationBars["Wollschal"].waitForExistence(timeout: 2))
+
+        // Only the people list is behind the gift now.
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(app.navigationBars["Personen"].waitForExistence(timeout: 2))
+    }
+
     /// Swipes on the background, below the cards, move through the tabs and back.
     @MainActor
     func testSwipingOnTheBackgroundMovesBetweenTabs() {

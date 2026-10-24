@@ -81,6 +81,7 @@ struct GiftListView: View {
         }
         // Only on the list itself; on a gift's or person's page, swiping right goes back.
         .swipesBetweenTabs(isEnabled: path.isEmpty)
+        .environment(\.leftwardNavigation, LeftwardNavigation(path: $path))
     }
 
     private func row(for gift: Gift) -> some View {
