@@ -93,13 +93,8 @@ struct GiftDetailView: View {
                         Text(giftDate, format: .dateTime.day().month(.wide).year())
                     }
                 }
-                // One row per person, each leading to their page.
-                ForEach(gift.sortedRecipients) { recipient in
-                    personLink("Für", to: recipient)
-                }
-                ForEach(gift.sortedContributors) { contributor in
-                    personLink("Gemeinsam mit", to: contributor)
-                }
+                personLinks("Für", to: gift.sortedRecipients)
+                personLinks("Gemeinsam mit", to: gift.sortedContributors)
             }
 
             if let url = gift.url {
@@ -143,21 +138,36 @@ struct GiftDetailView: View {
         }
     }
 
-    /// A row with `label` and the person's name, leading to their page.
-    private func personLink(_ label: LocalizedStringKey, to person: Person) -> some View {
-        Button {
-            navigation?.open(.person(person))
-        } label: {
-            HStack(spacing: 10) {
-                LabeledContent(label, value: person.name)
-                Image(systemName: "chevron.forward")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.tertiary)
-                    .accessibilityHidden(true)
+    /// One row per person, each leading to their page. `label` stands only next to the first, and the lines
+    /// between them are shorter than the one after the last, so the rows read as one list.
+    private func personLinks(_ label: LocalizedStringKey, to people: [Person]) -> some View {
+        ForEach(Array(people.enumerated()), id: \.element.id) { index, person in
+            Button {
+                navigation?.open(.person(person))
+            } label: {
+                HStack(spacing: 10) {
+                    // Laid out like `LabeledContent`, which would move the name to the left without a label.
+                    if index == 0 {
+                        Text(label)
+                    }
+                    Spacer(minLength: 8)
+                    Text(person.name)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.trailing)
+                    Image(systemName: "chevron.forward")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                        .accessibilityHidden(true)
+                }
+                .contentShape(Rectangle())
             }
-            .contentShape(Rectangle())
+            .buttonStyle(.plain)
+            // Each row says what the person is, for VoiceOver too, e.g. "Für, Ben Wagner".
+            .accessibilityLabel(Text(label) + Text(verbatim: ", \(person.name)"))
+            .alignmentGuide(.listRowSeparatorLeading) { row in
+                index < people.count - 1 ? row.width / 3 : row[.leading]
+            }
         }
-        .buttonStyle(.plain)
     }
 }
 
