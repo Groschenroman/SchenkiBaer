@@ -555,51 +555,60 @@ private struct BearHammer: View {
 /// The arms, from the shoulders to the paws. They only show once a paw leaves the belly; resting, the
 /// paws seem to grow out of it, as the bear is drawn. The higher a paw is raised, the further the elbow
 /// bends outward, so the arm goes around the head instead of across the face.
+///
+/// Shapes rather than a `Canvas`: shapes are drawn together with the paws they lead to, while a canvas is
+/// painted by the app on its own and, when the phone is busy (e.g. recording the screen), can show a frame
+/// late, its arms off from the paws.
 private struct BearArms: View {
     let pose: BearPose
 
-    /// How far the arms may reach past the bear's outline, as a fraction of its size on each side.
-    private static let margin = CGSize(width: 0.5, height: 0.25)
-
     var body: some View {
-        // The canvas is larger than the bear, as a raised arm curves out past its outline and a canvas can't
-        // draw beyond its own edges.
         GeometryReader { geometry in
-            let figure = geometry.size
-            let margin = CGSize(width: figure.width * Self.margin.width, height: figure.height * Self.margin.height)
-            Canvas { context, _ in
-                context.translateBy(x: margin.width, y: margin.height)
-                draw(in: &context, figure: figure)
+            let width = 118 / BearCanvas.size.width * geometry.size.width
+            ZStack {
+                ForEach([PawSide.left, .right], id: \.self) { side in
+                    let arm = BearArm(side: side, pose: pose)
+                    // A shape draws past its frame, so a raised arm can curve out beyond the bear's outline.
+                    ZStack {
+                        arm.stroke(Self.outline, style: StrokeStyle(lineWidth: width, lineCap: .round))
+                        arm.stroke(Self.fur, style: StrokeStyle(lineWidth: width * 0.84, lineCap: .round))
+                    }
+                    .opacity(arm.opacity)
+                }
             }
-            .frame(width: figure.width + 2 * margin.width, height: figure.height + 2 * margin.height)
-            .offset(x: -margin.width, y: -margin.height)
         }
         .allowsHitTesting(false)
     }
 
-    private func draw(in context: inout GraphicsContext, figure size: CGSize) {
-        for side in [PawSide.left, .right] {
-            let position = side.position(in: pose)
-            let distance = hypot(position.x - side.rest.x, position.y - side.rest.y)
-            let opacity = min(1, max(0, (distance - 30) / 80))
-            guard opacity > 0 else { continue }
-            let raised = max(0, side.rest.y - position.y)
-            let outward: CGFloat = side == .left ? -1 : 1
-            let paw = side.paw(of: pose)
-            let elbow = CGPoint(x: (side.shoulder.x + position.x) / 2 + outward * (min(240, raised * 0.4) + paw.elbowOut),
-                                y: (side.shoulder.y + position.y) / 2 + raised * 0.08)
-            var arm = Path()
-            arm.move(to: BearCanvas.point(side.shoulder.x, side.shoulder.y, in: size))
-            arm.addQuadCurve(to: BearCanvas.point(position.x, position.y, in: size),
-                             control: BearCanvas.point(elbow.x, elbow.y, in: size))
-            let width = 118 / BearCanvas.size.width * size.width
-            var drawing = context
-            drawing.opacity = opacity
-            drawing.stroke(arm, with: .color(Color(red: 0x53 / 255, green: 0x38 / 255, blue: 0x23 / 255)),
-                           style: StrokeStyle(lineWidth: width, lineCap: .round))
-            drawing.stroke(arm, with: .color(Color(red: 0x69 / 255, green: 0x48 / 255, blue: 0x2E / 255)),
-                           style: StrokeStyle(lineWidth: width * 0.84, lineCap: .round))
-        }
+    private static let outline = Color(red: 0x53 / 255, green: 0x38 / 255, blue: 0x23 / 255)
+    private static let fur = Color(red: 0x69 / 255, green: 0x48 / 255, blue: 0x2E / 255)
+}
+
+/// One arm's line, from the shoulder to the paw, on the bear's canvas.
+nonisolated private struct BearArm: Shape {
+    let side: PawSide
+    let pose: BearPose
+
+    /// Fades in as the paw leaves the belly.
+    var opacity: Double {
+        let position = side.position(in: pose)
+        let distance = hypot(position.x - side.rest.x, position.y - side.rest.y)
+        return min(1, max(0, (distance - 30) / 80))
+    }
+
+    func path(in rect: CGRect) -> Path {
+        let size = rect.size
+        let position = side.position(in: pose)
+        let raised = max(0, side.rest.y - position.y)
+        let outward: CGFloat = side == .left ? -1 : 1
+        let paw = side.paw(of: pose)
+        let elbow = CGPoint(x: (side.shoulder.x + position.x) / 2 + outward * (min(240, raised * 0.4) + paw.elbowOut),
+                            y: (side.shoulder.y + position.y) / 2 + raised * 0.08)
+        var arm = Path()
+        arm.move(to: BearCanvas.point(side.shoulder.x, side.shoulder.y, in: size))
+        arm.addQuadCurve(to: BearCanvas.point(position.x, position.y, in: size),
+                         control: BearCanvas.point(elbow.x, elbow.y, in: size))
+        return arm
     }
 }
 
