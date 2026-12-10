@@ -55,6 +55,7 @@ FACE = "#F8EEDF"
 MUZZLE = "#FFF8EE"
 ALPACA_DARK = "#4E3F36"
 EAR_INNER = "#E7B8A0"
+TONGUE = "#E87A8E"  # the bear's tongue's pink
 
 
 def wrap_layers():
@@ -137,10 +138,12 @@ def alpaca_layers():
   <ellipse cx="1000" cy="286" rx="62" ry="48" fill="{MUZZLE}"/>
   <!-- the fluffy topknot over the forehead -->
   {topknot}
-  <!-- nose and mouth: a small dark split lip -->
+  <!-- nose, the split lip below it, and an open, laughing mouth with the tongue showing -->
   <path d="M984 270 C990 262 1010 262 1016 270 C1010 278 990 278 984 270 Z" fill="{ALPACA_DARK}"/>
-  <path d="M1000 276 L1000 296 M1000 296 C992 306 980 306 974 300 M1000 296 C1008 306 1020 306 1026 300"
-        fill="none" stroke="{ALPACA_DARK}" stroke-width="6" stroke-linecap="round"/>
+  <path d="M1000 276 L1000 294" fill="none" stroke="{ALPACA_DARK}" stroke-width="6" stroke-linecap="round"/>
+  <path d="M979 292 C989 298 1011 298 1021 292 C1021 308 1012 318 1000 318 C988 318 979 308 979 292 Z"
+        fill="{ALPACA_DARK}" stroke="{ALPACA_DARK}" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M989 312 C992 305 1008 305 1011 312 C1007 316 993 316 989 312 Z" fill="{TONGUE}"/>
   <!-- rosy cheeks -->
   <ellipse cx="934" cy="262" rx="20" ry="12" fill="{EAR_INNER}" opacity="0.7"/>
   <ellipse cx="1066" cy="262" rx="20" ry="12" fill="{EAR_INNER}" opacity="0.7"/>"""
