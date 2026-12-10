@@ -146,11 +146,12 @@ def alpaca_layers():
   <ellipse cx="1066" cy="262" rx="20" ry="12" fill="{EAR_INNER}" opacity="0.7"/>"""
     # Laugh lines at each eye's outer corner: two short lines meeting near the eye, like a "<" pointing at it,
     # each sagging a little so its outer end turns up. Given for the left eye; the right one is mirrored.
-    laugh_lines = [((943, 224), (938, 221), (929, 214)), ((943, 224), (937, 232), (928, 229))]
+    # They touch the eye at its widest point.
+    laugh_lines = [((946, 226), (941, 223), (932, 216)), ((946, 226), (940, 234), (931, 231))]
     def laugh_path(mirror):
         x = (lambda v: 2000 - v) if mirror else (lambda v: v)
         return " ".join(f"M{x(a[0])} {a[1]} Q{x(c[0])} {c[1]} {x(b[0])} {b[1]}" for a, c, b in laugh_lines)
-    eye = dict(cut=14, cheek_rx=22, cheek_ry=15)
+    eye = dict(cut=17, cheek_rx=17, cheek_ry=18)
     layers["AlpacaEyes"] = f"""
   <!-- round eyes, curved up from below like the bear's, for a happy smile -->
   <path d="{smiling_eye(962, 226, **eye)}" fill="{ALPACA_DARK}"/>

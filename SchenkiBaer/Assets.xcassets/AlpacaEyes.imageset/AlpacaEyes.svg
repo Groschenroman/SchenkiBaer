@@ -67,12 +67,12 @@
     </radialGradient>
   </defs><g transform="translate(-60 0)">
   <!-- round eyes, curved up from below like the bear's, for a happy smile -->
-  <path d="M948.3 233.3 A15 18 0 1 1 975.7 233.3 A22 15 0 0 0 948.3 233.3 Z" fill="#4E3F36"/>
-  <path d="M1024.3 233.3 A15 18 0 1 1 1051.7 233.3 A22 15 0 0 0 1024.3 233.3 Z" fill="#4E3F36"/>
+  <path d="M948.6 234.0 A15 18 0 1 1 975.4 234.0 A17 18 0 0 0 948.6 234.0 Z" fill="#4E3F36"/>
+  <path d="M1024.6 234.0 A15 18 0 1 1 1051.4 234.0 A17 18 0 0 0 1024.6 234.0 Z" fill="#4E3F36"/>
   <circle cx="957" cy="218" r="5" fill="#FFFFFF" opacity="0.9"/>
   <circle cx="1033" cy="218" r="5" fill="#FFFFFF" opacity="0.9"/>
   <!-- laugh lines at the outer corners -->
-  <path d="M943 224 Q938 221 929 214 M943 224 Q937 232 928 229 M1057 224 Q1062 221 1071 214 M1057 224 Q1063 232 1072 229"
+  <path d="M946 226 Q941 223 932 216 M946 226 Q940 234 931 231 M1054 226 Q1059 223 1068 216 M1054 226 Q1060 234 1069 231"
         fill="none" stroke="#4E3F36" stroke-width="4" stroke-linecap="round"/>
   </g>
 </svg>
