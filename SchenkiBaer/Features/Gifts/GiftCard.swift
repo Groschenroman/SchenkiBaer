@@ -17,7 +17,8 @@ struct GiftCard: View {
         // Only the background changes with the status, so the row keeps its identity and the status icon's
         // animation plays out.
         HStack(spacing: 0) {
-            GiftThumbnail(gift: gift, size: nil)
+            // At the largest text sizes the card grows tall: the whole bear stands in the middle of the strip.
+            GiftThumbnail(gift: gift, size: nil, bearFraming: dynamicTypeSize.isAccessibilitySize ? .wholeCentered : .upperBody)
                 .frame(width: isGiven ? 64 : 84)
                 .frame(maxHeight: .infinity)
             GiftRow(

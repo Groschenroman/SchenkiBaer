@@ -81,6 +81,9 @@ struct StatusBear: View {
         case upperBody
         /// The whole bear, standing on the bottom edge.
         case whole
+        /// The whole bear in the middle, for a tall, narrow view, where the upper body on the bottom edge would
+        /// leave a long empty strip above it.
+        case wholeCentered
     }
 
     let status: GiftStatus
@@ -89,7 +92,7 @@ struct StatusBear: View {
 
     var body: some View {
         GeometryReader { geometry in
-            let placement = StatusScene.Placement(region: region, in: geometry.size)
+            let placement = StatusScene.Placement(region: region, in: geometry.size, centered: framing == .wholeCentered)
             ZStack(alignment: .topLeading) {
                 StatusScene(status: status, placement: placement, layer: .behind)
                 BearFigure(pose: BearPoseCatalog.pose(for: status))
@@ -124,7 +127,7 @@ struct StatusBear: View {
             }
             let base = CGRect(x: 150, y: -6, width: 724, height: bottom + 6)
             return props.map { base.union($0.insetBy(dx: -12, dy: -12)) } ?? base
-        case .whole:
+        case .whole, .wholeCentered:
             let base = CGRect(x: 150, y: -45, width: 724, height: 1181)
             return props.map { base.union($0.insetBy(dx: -24, dy: -24)) } ?? base
         }
@@ -153,10 +156,12 @@ private struct StatusScene: View {
 
         /// Fits `region` of the canvas into a view of `size`, centered sideways, on the bottom edge: in a view
         /// taller than the region, the room left over goes above, and the bear's body runs on to the bottom.
-        init(region: CGRect, in size: CGSize) {
+        /// `centered` puts the region in the middle instead, with the room shared above and below.
+        init(region: CGRect, in size: CGSize, centered: Bool = false) {
             let scale = min(size.width / region.width, size.height / region.height)
             let left = (size.width - region.width * scale) / 2
-            let top = size.height - region.height * scale
+            let room = size.height - region.height * scale
+            let top = centered ? room / 2 : room
             self.scale = scale
             origin = CGPoint(x: left - (region.minX - BearCanvas.origin.x) * scale,
                              y: top - (region.minY - BearCanvas.origin.y) * scale)

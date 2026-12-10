@@ -6,6 +6,8 @@ struct GiftThumbnail: View {
     /// A square of this size with rounded corners; `nil` fills the space it's given, edge to edge, as at the
     /// left of a card, whose corners round it.
     var size: CGFloat? = 48
+    /// How the bear is framed when there's no photo.
+    var bearFraming = StatusBear.Framing.upperBody
 
     var body: some View {
         content
@@ -28,7 +30,7 @@ struct GiftThumbnail: View {
                 .clipped()
         } else {
             // The bear's upper body in its status's pose, on its status's color.
-            StatusBear(status: gift.status, framing: .upperBody)
+            StatusBear(status: gift.status, framing: bearFraming)
                 .background(StatusBackground(status: gift.status))
         }
     }
