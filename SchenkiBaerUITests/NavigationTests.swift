@@ -84,4 +84,23 @@ final class NavigationTests: XCTestCase {
         swipe(from: left, to: background)
         XCTAssertTrue(app.navigationBars["Geschenke"].waitForExistence(timeout: 2))
     }
+
+    /// The hint below the last card is a list row too, but swiping on it changes tabs like the background.
+    @MainActor
+    func testSwipingOnTheSwipeHintMovesBetweenTabs() {
+        let app = launch()
+        // The cookbook is the last card; the hint follows right below it.
+        let lastCard = app.cells.containing(.staticText, identifier: "Kochbuch „Levante“").firstMatch
+        XCTAssertTrue(lastCard.waitForExistence(timeout: 5))
+        for _ in 0..<4 where !lastCard.isHittable {
+            app.swipeUp()
+        }
+        let hint = lastCard.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 1))
+            .withOffset(CGVector(dx: 0, dy: 30))
+        let left = lastCard.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 1))
+            .withOffset(CGVector(dx: 0, dy: 30))
+
+        hint.press(forDuration: 0.05, thenDragTo: left, withVelocity: .fast, thenHoldForDuration: 0)
+        XCTAssertTrue(app.navigationBars["Personen"].waitForExistence(timeout: 2))
+    }
 }

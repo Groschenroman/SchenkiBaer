@@ -19,7 +19,8 @@ extension EnvironmentValues {
 
 extension View {
     /// A horizontal swipe on the page's background, outside its rows, slides to the neighboring tab. Swipes
-    /// on rows keep their own meaning (changing a gift's status, deleting).
+    /// on rows keep their own meaning (changing a gift's status, deleting). Rows that are only decoration,
+    /// such as a hint below the cards, use this modifier themselves to count as background.
     func swipesBetweenTabs(isEnabled: Bool = true) -> some View {
         modifier(TabSwipeModifier(isEnabled: isEnabled))
     }

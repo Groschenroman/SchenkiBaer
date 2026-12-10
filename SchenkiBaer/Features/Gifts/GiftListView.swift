@@ -157,6 +157,9 @@ struct GiftListView: View {
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
         .padding(.vertical, 12)
+        .contentShape(Rectangle())
+        // A row like the cards, but swiping on it changes tabs like the background does.
+        .swipesBetweenTabs()
         .listRowBackground(Color.clear)
         .listRowSeparator(.hidden)
         .accessibilityHidden(true)
