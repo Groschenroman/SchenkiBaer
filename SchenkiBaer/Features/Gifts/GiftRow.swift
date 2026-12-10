@@ -25,7 +25,7 @@ struct GiftRow: View {
                         .lineLimit(1)
                         .accessibilityLabel(details.replacingOccurrences(of: " · ", with: ", "))
                 }
-                // Without a photo the thumbnail shows the status icon; with one, it goes next to the status.
+                // Without a photo the thumbnail shows the status in the bear's pose; with one, the icon goes next to the status.
                 HStack(spacing: 4) {
                     if gift.photoData != nil {
                         StatusIcon(status: gift.status, size: statusIconSize)

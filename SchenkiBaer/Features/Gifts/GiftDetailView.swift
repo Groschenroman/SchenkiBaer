@@ -38,7 +38,7 @@ struct GiftDetailView: View {
 
             Section {
                 StatusPicker(selection: $gift.status) {
-                    // Without a photo the header shows the status icon; with one, it goes here.
+                    // Without a photo the header shows the status in the bear's pose; with one, the icon goes here.
                     if gift.photoData != nil {
                         Label {
                             Text("Status")

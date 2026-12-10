@@ -8,23 +8,33 @@ struct GiftCard: View {
     var isCompact = false
 
     var body: some View {
+        // Only the background changes with the status, so the row keeps its identity and the status icon's
+        // animation plays out.
         GiftRow(gift: gift, isCompact: isCompact)
-            .card()
+            .padding(12)
+            .background {
+                // Plain while squeezed by the status buttons too: the status line then moves into the tints.
+                if gift.status == .given || isCompact {
+                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .fill(Color.cardBackground)
+                } else {
+                    // Not given yet: a soft gradient of its own, so the open gifts stand out.
+                    GiftHighlight(seed: gift.highlightSeed)
+                        .transition(.opacity)
+                }
+            }
     }
 }
 
-/// The top of the page of a gift without a photo: its status icon, large, on its status's color.
+/// The top of the page of a gift without a photo: the whole bear in its status's pose, on its status's color.
 struct GiftHeader: View {
     let gift: Gift
 
     var body: some View {
-        StatusBackground(status: gift.status)
-            .clipShape(.rect(cornerRadius: 22, style: .continuous))
-            // Not clipped, so the icon's animations can spill out around it.
-            .overlay {
-                StatusIcon(status: gift.status, size: 44)
-            }
+        StatusBear(status: gift.status)
             .frame(maxWidth: .infinity)
+            .background(StatusBackground(status: gift.status))
+            .clipShape(.rect(cornerRadius: 22, style: .continuous))
             // Decorative: the status is shown as text below.
             .accessibilityHidden(true)
     }

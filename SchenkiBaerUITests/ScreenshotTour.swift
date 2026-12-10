@@ -135,6 +135,10 @@ final class ScreenshotTour: XCTestCase {
             }
 
             XCTAssertTrue(app.navigationBars["Geschenke"].waitForExistence(timeout: 5))
+            // A gift without a photo: the whole bear in its status's pose at the top of its page.
+            app.cells.containing(.staticText, identifier: "Konzertkarten").firstMatch.tap()
+            try shoot("0-detail-without-photo")
+            app.navigationBars.buttons.firstMatch.tap()
             app.buttons["Filter"].tap()
             try shoot("1-filter-menu")
             app.buttons["Idee"].tap()

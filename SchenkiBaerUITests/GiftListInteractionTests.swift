@@ -31,6 +31,12 @@ final class GiftListInteractionTests: XCTestCase {
         return cell
     }
 
+    /// The card's status line, e.g. "Idee · 14. März 2027": the status comes first, the date after it.
+    @MainActor
+    private func statusLine(_ status: String, in cell: XCUIElement) -> XCUIElement {
+        cell.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", status)).firstMatch
+    }
+
     @MainActor
     func testSwipingRightShowsTheOtherStatusesAndAppliesOne() throws {
         let app = launch()
@@ -48,7 +54,7 @@ final class GiftListInteractionTests: XCTestCase {
         try AccessibilityAuditTests.audit(app)
 
         ordered.tap()
-        XCTAssertTrue(cookbook(in: app).staticTexts["Bestellt"].waitForExistence(timeout: 2))
+        XCTAssertTrue(statusLine("Bestellt", in: cookbook(in: app)).waitForExistence(timeout: 2))
         XCTAssertFalse(app.buttons["In Arbeit"].exists, "The buttons go away after choosing")
     }
 
@@ -62,7 +68,7 @@ final class GiftListInteractionTests: XCTestCase {
         XCTAssertTrue(app.buttons["Bestellt"].waitForExistence(timeout: 2))
 
         // Tap the squeezed gift itself: the row goes back without opening the gift.
-        cell.staticTexts["Idee"].tap()
+        statusLine("Idee", in: cell).tap()
         XCTAssertFalse(app.buttons["Bestellt"].waitForExistence(timeout: 1))
         XCTAssertFalse(app.buttons["Bearbeiten"].exists)
     }
