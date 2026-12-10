@@ -42,14 +42,15 @@
   <ellipse class="st3" cx="967" cy="811" rx="13" ry="9"/>
   <ellipse class="st3" cx="989" cy="811" rx="13" ry="9"/>
   <circle class="st0" cx="1060" cy="600" r="105"/>
-  <ellipse class="st0" cx="1117.3" cy="590" rx="99.3" ry="130"/>
-  <circle class="st4" cx="1084.7" cy="576.4" r="131.8"/>
+  <ellipse class="st0" cx="1128.8" cy="580.9" rx="106.2" ry="139.1"/>
+  <circle class="st4" cx="1093.9" cy="566.4" r="141" transform="translate(-80.1 939.4) rotate(-45)"/>
   <circle class="st4" cx="940" cy="520" r="120"/>
-  <circle class="st0" cx="1054" cy="579.1" r="119.1"/>
-  <circle class="st4" cx="1049.1" cy="569.1" r="119.1"/>
+  <circle class="st0" cx="1035.4" cy="560.8" r="150.2"/>
+  <circle class="st4" cx="1035.2" cy="553.2" r="150.2"/>
   <circle class="st4" cx="890" cy="600" r="110"/>
   <ellipse class="st0" cx="996" cy="606" rx="110" ry="105"/>
   <circle class="st4" cx="990" cy="600" r="110"/>
   <circle class="st4" cx="940" cy="612" r="104"/>
+  <ellipse class="st4" cx="1187" cy="473.3" rx="27" ry="52" transform="translate(-77.6 656.9) rotate(-30)"/>
   <ellipse class="st2" cx="940" cy="500" rx="90" ry="30"/>
 </svg>
