@@ -15,7 +15,7 @@ struct GiftRow: View {
             GiftThumbnail(gift: gift)
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(gift.title)
+                title
                     .font(.headline)
                     .lineLimit(isCompact ? 1 : nil)
                 if let details {
@@ -55,9 +55,19 @@ struct GiftRow: View {
         }
     }
 
+    /// The title, with the number of pieces in front when there are several: "3× Socken".
+    private var title: Text {
+        if let quantity = gift.quantity, quantity > 1 {
+            Text(verbatim: "\(quantity)× ").foregroundStyle(.secondary) + Text(gift.title)
+        } else {
+            Text(gift.title)
+        }
+    }
+
+    /// For all pieces together.
     @ViewBuilder
     private var price: some View {
-        if !isCompact, let price = gift.price {
+        if !isCompact, let price = gift.totalPrice {
             Text(price, format: .currency(code: "EUR"))
                 .font(.subheadline)
                 .monospacedDigit()

@@ -138,4 +138,24 @@ struct GiftDraftTests {
         #expect(gift.recipients == [anna, ben])
         #expect(gift.contributors == [clara])
     }
+
+    @Test func quantityOfOneIsStoredAsNoneAndThePriceIsPerPiece() throws {
+        let context = try makeContext()
+        let gift = Gift(title: "Socken")
+        context.insert(gift)
+        var draft = GiftDraft(gift: gift, locale: german)
+        #expect(draft.quantity == 1)
+
+        draft.quantity = 3
+        draft.priceText = "12,90"
+        draft.apply(to: gift, locale: german)
+        #expect(gift.quantity == 3)
+        #expect(gift.totalPrice == Decimal(string: "38.7"))
+        #expect(GiftDraft(gift: gift, locale: german).quantity == 3)
+
+        draft.quantity = 1
+        draft.apply(to: gift, locale: german)
+        #expect(gift.quantity == nil)
+        #expect(gift.totalPrice == Decimal(string: "12.9"))
+    }
 }

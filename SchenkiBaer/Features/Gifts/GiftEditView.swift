@@ -71,7 +71,12 @@ struct GiftEditView: View {
                 }
 
                 Section {
-                    LabeledContent("Preis") {
+                    Picker("Menge", selection: $draft.quantity.animation()) {
+                        ForEach(GiftDraft.quantities, id: \.self) { quantity in
+                            Text(quantity, format: .number).tag(quantity)
+                        }
+                    }
+                    LabeledContent(draft.quantity > 1 ? "Preis pro Stück" : "Preis") {
                         HStack {
                             TextField("Preis", text: $draft.priceText, prompt: Text("0,00"))
                                 .keyboardType(.decimalPad)

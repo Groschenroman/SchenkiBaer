@@ -1407,6 +1407,29 @@
           }
         }
       }
+    },
+    "Menge" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quantity"
+          }
+        }
+      }
+    },
+    "Preis pro Stück" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Price per Piece"
+          }
+        }
+      }
+    },
+    "%lld × %@ = %@" : {
+      "shouldTranslate" : false
     }
   },
   "version" : "1.0"

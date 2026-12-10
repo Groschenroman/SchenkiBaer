@@ -7,6 +7,8 @@ struct GiftDraft: Equatable {
     var photoData: Data?
     var urlString = ""
     var priceText = ""
+    /// 1 to `quantities.upperBound`; stored as `nil` when it's 1.
+    var quantity = 1
     var status: GiftStatus = .idea
     var occasion: OccasionChoice?
     var occasionNote = ""
@@ -25,6 +27,7 @@ struct GiftDraft: Equatable {
         photoData = gift.photoData
         urlString = gift.urlString ?? ""
         priceText = gift.price.map { Self.priceText(for: $0, locale: locale) } ?? ""
+        quantity = gift.quantity ?? 1
         status = gift.status
         occasion = gift.occasionChoice
         occasionNote = gift.occasionNote ?? ""
@@ -33,6 +36,9 @@ struct GiftDraft: Equatable {
         recipients = Set(gift.recipients ?? [])
         contributors = Set(gift.contributors ?? [])
     }
+
+    /// The choices in the form's quantity menu.
+    static let quantities = 1...20
 
     var trimmedTitle: String {
         title.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -53,6 +59,7 @@ struct GiftDraft: Equatable {
         let url = urlString.trimmingCharacters(in: .whitespacesAndNewlines)
         gift.urlString = url.isEmpty ? nil : url
         gift.price = Self.parsePrice(priceText, locale: locale)
+        gift.quantity = quantity > 1 ? quantity : nil
         gift.occasionChoice = occasion
         let note = occasionNote.trimmingCharacters(in: .whitespacesAndNewlines)
         gift.occasionNote = occasion == nil || note.isEmpty ? nil : note

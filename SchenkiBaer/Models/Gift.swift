@@ -8,8 +8,10 @@ final class Gift {
     var notes: String = ""
     @Attribute(.externalStorage) var photoData: Data?
     var urlString: String?
-    /// Price in Euro.
+    /// Price in Euro, for one piece when the gift has a `quantity`.
     var price: Decimal?
+    /// How many pieces the gift has, e.g. three pairs of socks. `nil` means one.
+    var quantity: Int?
     var statusRaw: String = GiftStatus.idea.rawValue
     var occasionRaw: String?
     /// Set instead of `occasionRaw` when the occasion is one the user added. Use `occasionChoice` to keep the two apart.
@@ -68,6 +70,11 @@ final class Gift {
                 customOccasion = nil
             }
         }
+    }
+
+    /// The price of all pieces together.
+    var totalPrice: Decimal? {
+        price.map { $0 * Decimal(quantity ?? 1) }
     }
 
     /// The website as a URL. Adds `https://` when the user typed only a domain.

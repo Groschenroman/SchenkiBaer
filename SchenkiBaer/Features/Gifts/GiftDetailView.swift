@@ -56,9 +56,18 @@ struct GiftDetailView: View {
                 if gift.occasionChoice != nil, let note = gift.occasionNote, !note.isEmpty {
                     LabeledContent(gift.occasionChoice == .builtIn(.other) ? "Was" : "Details", value: note)
                 }
-                if let price = gift.price {
+                if let quantity = gift.quantity, quantity > 1 {
+                    LabeledContent("Menge") {
+                        Text(quantity, format: .number)
+                    }
+                }
+                if let price = gift.price, let total = gift.totalPrice {
                     LabeledContent("Preis") {
-                        Text(price, format: .currency(code: "EUR"))
+                        if let quantity = gift.quantity, quantity > 1 {
+                            Text("\(quantity) × \(price, format: .currency(code: "EUR")) = \(total, format: .currency(code: "EUR"))")
+                        } else {
+                            Text(price, format: .currency(code: "EUR"))
+                        }
                     }
                 }
                 if let due = gift.due() {
