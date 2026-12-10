@@ -1,12 +1,14 @@
 import SwiftData
 import SwiftUI
 
-/// The reminders in the settings: one switch for all, how long before, and which occasions.
+/// The reminders in the settings: one switch for all, how long before, at what time, and which occasions.
 struct ReminderSettingsSection: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage(ReminderSettings.enabledKey) private var isEnabled = false
     @AppStorage(ReminderSettings.leadDaysKey) private var leadDays = ReminderSettings.defaultLeadDays
+    /// Minutes after midnight.
+    @AppStorage(ReminderSettings.timeKey) private var time = ReminderSettings.defaultTime
     @AppStorage(ReminderSettings.mutedKey) private var mutedText = ""
     /// `false` when notifications are off for the app in the iPhone's settings.
     @State private var isAllowed = true
@@ -23,6 +25,7 @@ struct ReminderSettingsSection: View {
                         Text(ReminderSettings.leadTitle(days: days)).tag(days)
                     }
                 }
+                DatePicker("Uhrzeit", selection: timeBinding, displayedComponents: .hourAndMinute)
                 NavigationLink {
                     ReminderOccasionsView()
                 } label: {
@@ -41,19 +44,30 @@ struct ReminderSettingsSection: View {
                         .font(.footnote.weight(.semibold))
                 }
             } else {
-                Text("SchenkiBär erinnert dich um 9 Uhr an alle Geburtstage und an Anlässe mit Datum, für die noch Geschenke offen sind.")
+                Text("SchenkiBär erinnert dich an alle Geburtstage und an Anlässe mit Datum, für die noch Geschenke offen sind.")
             }
         }
         .task(id: scenePhase) {
             isAllowed = await ReminderScheduler.isAllowed()
         }
         .onChange(of: leadDays) { refresh() }
+        .onChange(of: time) { refresh() }
         .onChange(of: mutedText) { refresh() }
         .alert("Mitteilungen sind ausgeschaltet", isPresented: $isShowingDenied) {
             Button("Einstellungen öffnen", action: ReminderScheduler.openNotificationSettings)
             Button("Abbrechen", role: .cancel) {}
         } message: {
             Text("Damit SchenkiBär dich erinnern kann, erlaube Mitteilungen in den iPhone-Einstellungen.")
+        }
+    }
+
+    /// The time of day as a date today, for the time picker.
+    private var timeBinding: Binding<Date> {
+        Binding {
+            Calendar.current.date(bySettingHour: time / 60, minute: time % 60, second: 0, of: .now) ?? .now
+        } set: { date in
+            let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
+            time = (parts.hour ?? 10) * 60 + (parts.minute ?? 0)
         }
     }
 

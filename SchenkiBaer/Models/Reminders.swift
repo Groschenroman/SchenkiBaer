@@ -11,8 +11,9 @@ nonisolated enum ReminderSettings {
     static let defaultLeadDays = 7
     /// The choices for how long before an occasion the reminder comes.
     static let leadDayChoices = [0, 1, 3, 7, 14, 28]
-    /// The hour of the day reminders come at.
-    static let hour = 9
+    /// The time of day reminders come at, in minutes after midnight.
+    static let timeKey = "reminderTime"
+    static let defaultTime = 10 * 60
 
     static func decodeMuted(_ text: String) -> Set<String> {
         Set(text.split(separator: ",").map(String.init))
@@ -132,18 +133,18 @@ enum ReminderPlanner {
         return events.sorted { $0.date < $1.date }
     }
 
-    /// The reminders for `events`, `leadDays` before each at `ReminderSettings.hour`, leaving out muted
+    /// The reminders for `events`, `leadDays` before each at `time` (minutes after midnight), leaving out muted
     /// occasions and reminders whose time has passed. At most `limit`, the soonest: iOS keeps only 64 pending
     /// notifications per app, and the rest get scheduled on a later launch.
     static func reminders(
-        for events: [ReminderEvent], leadDays: Int, muted: Set<String>,
+        for events: [ReminderEvent], leadDays: Int, muted: Set<String>, time: Int = ReminderSettings.defaultTime,
         now: Date = .now, calendar: Calendar = .current, limit: Int = 60
     ) -> [PlannedReminder] {
         events
             .filter { !muted.contains($0.occasion.key) }
             .compactMap { event -> (Date, PlannedReminder)? in
                 guard let day = calendar.date(byAdding: .day, value: -leadDays, to: event.date),
-                      let fire = calendar.date(bySettingHour: ReminderSettings.hour, minute: 0, second: 0, of: day),
+                      let fire = calendar.date(bySettingHour: time / 60, minute: time % 60, second: 0, of: day),
                       fire > now
                 else { return nil }
                 let when: String = switch leadDays {

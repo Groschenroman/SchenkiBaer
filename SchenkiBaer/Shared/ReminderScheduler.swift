@@ -32,11 +32,12 @@ enum ReminderScheduler {
         guard defaults.bool(forKey: ReminderSettings.enabledKey), await isAllowed() else { return }
         let leadDays = defaults.object(forKey: ReminderSettings.leadDaysKey) as? Int ?? ReminderSettings.defaultLeadDays
         let muted = ReminderSettings.decodeMuted(defaults.string(forKey: ReminderSettings.mutedKey) ?? "")
+        let time = defaults.object(forKey: ReminderSettings.timeKey) as? Int ?? ReminderSettings.defaultTime
 
         let people = (try? context.fetch(FetchDescriptor<Person>())) ?? []
         let gifts = (try? context.fetch(FetchDescriptor<Gift>())) ?? []
         let events = ReminderPlanner.events(people: people, gifts: gifts)
-        for reminder in ReminderPlanner.reminders(for: events, leadDays: leadDays, muted: muted) {
+        for reminder in ReminderPlanner.reminders(for: events, leadDays: leadDays, muted: muted, time: time) {
             let content = UNMutableNotificationContent()
             content.title = reminder.title
             content.body = reminder.body

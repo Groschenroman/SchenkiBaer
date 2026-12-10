@@ -58,19 +58,25 @@ struct ReminderTests {
         #expect(events.map(\.occasion) == [.builtIn(.wedding)])
     }
 
-    @Test func remindersComeAtNineTheChosenDaysBeforeAndSkipMutedOrPastOnes() {
+    @Test func remindersComeAtTenTheChosenDaysBeforeAndSkipMutedOrPastOnes() {
         let christmas = ReminderEvent(id: "x", date: date(2026, 12, 24), occasion: .builtIn(.christmas), title: "Weihnachten", details: "Noch offen: Schal")
         let soon = ReminderEvent(id: "y", date: date(2026, 12, 3), occasion: .builtIn(.birthday), title: "Geburtstag von Anna", details: "Noch keine Geschenkidee.")
 
         let reminders = ReminderPlanner.reminders(for: [christmas, soon], leadDays: 7, muted: [], now: now, calendar: utcCalendar)
         // Anna's birthday is in two days: a week before has passed.
         #expect(reminders.map(\.id) == ["x"])
-        #expect(reminders.first?.fireDate == DateComponents(year: 2026, month: 12, day: 17, hour: 9, minute: 0))
+        #expect(reminders.first?.fireDate == DateComponents(year: 2026, month: 12, day: 17, hour: 10, minute: 0))
         #expect(reminders.first?.body == "In 7 Tagen · Noch offen: Schal")
 
         #expect(ReminderPlanner.reminders(for: [christmas], leadDays: 7, muted: ["christmas"], now: now, calendar: utcCalendar).isEmpty)
         #expect(ReminderPlanner.reminders(for: [soon], leadDays: 0, muted: [], now: now, calendar: utcCalendar).first?.body
             == "Heute · Noch keine Geschenkidee.")
+    }
+
+    @Test func remindersComeAtTheChosenTime() {
+        let christmas = ReminderEvent(id: "x", date: date(2026, 12, 24), occasion: .builtIn(.christmas), title: "Weihnachten", details: "Noch offen: Schal")
+        let reminders = ReminderPlanner.reminders(for: [christmas], leadDays: 1, muted: [], time: 18 * 60 + 30, now: now, calendar: utcCalendar)
+        #expect(reminders.first?.fireDate == DateComponents(year: 2026, month: 12, day: 23, hour: 18, minute: 30))
     }
 
     @Test func atMostTheLimitAndTheSoonestFirst() {
