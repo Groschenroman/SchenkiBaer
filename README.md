@@ -10,12 +10,15 @@ The app is in German and English. All data stays on the device.
 
 ## Features
 
-- **Gifts** with photo, link, price, notes and occasion. Sixteen built-in occasions, from birthdays to Hanukkah and Eid, plus your own, in an order you choose.
+- **Gifts** with photo, link, price, quantity, notes and occasion. Sixteen built-in occasions, from birthdays to Hanukkah and Eid, plus your own, in an order you choose.
+- **Dates by themselves:** a holiday gift falls on the holiday's next day (Christmas Eve, Western Easter Sunday, the first day of Hanukkah, Purim and the Eids, Newroz), a birthday gift on its recipient's next birthday, unless it has a date of its own.
+- **Reminders** of every birthday and of dated occasions with gifts still open, from the day itself to four weeks ahead, switchable per occasion.
 - **A status for every gift:** Idee, Bestellt, In Arbeit, Bereit, Verschenkt (idea, ordered, in progress, ready, given). Swipe a gift to the right to change it; each status icon has its own small animation.
 - **People** with birthday, address and notes, entered by hand or taken from Contacts. A person's page lists their gift ideas and what they received, year by year.
 - **Gifts given together:** a gift has one recipient and any number of people chipping in.
-- **Search** with suggestions, and a status filter.
-- **A bear** that lives in the app: it breathes and blinks on empty screens, giggles when tapped, cheers new gifts, hands over given ones, shrugs at searches without results, and wears a party hat for upcoming birthdays.
+- **Search** with suggestions, a filter for any mix of statuses, and sorting by date added, next date, person or occasion; both are kept.
+- **A bear** that lives in the app: it breathes and blinks on empty screens, giggles when tapped, cheers new gifts, hands over given ones, shrugs at searches without results, and wears a party hat for upcoming birthdays. Gifts without a photo show it in their status's pose; at the end of the lists it wraps a present, or sits in a café with an alpaca.
+- **What's new:** a short slideshow on the first launch of a new version, for people who used the app before.
 - **Dark and light appearance**, Dynamic Type up to the largest sizes, VoiceOver support, and calmer fades instead of motion when Reduce Motion is on.
 
 ## Requirements
@@ -70,7 +73,7 @@ The data model is kept compatible with CloudKit, so iCloud sync can be added lat
 
 ## The bear
 
-The bear is drawn by `Design/make_bear.py`, which writes it as vector images: separate layers (body, head, eyes, paws, present and so on) that the app stacks and animates, and the app icon. The fur has one palette for light and dark mode. After changing the drawing, regenerate the assets from the repository root; the commands are at the top of the script.
+The bear is drawn by `Design/make_bear.py`, which writes it as vector images: separate layers (body, head, eyes, paws, present and so on) that the app stacks and animates, and the app icon. `Design/make_scenes.py` draws the scenes at the end of the lists in the same style: the present being wrapped, and the café with the alpaca. The fur has one palette for light and dark mode. After changing the drawing, regenerate the assets from the repository root; the commands are at the top of the script.
 
 ## License
 

@@ -206,4 +206,55 @@ final class ScreenshotTour: XCTestCase {
             app.terminate()
         }
     }
+
+    /// The scenes at the end of the gift and people lists. Skipped like the tour; run alone with
+    /// `-only-testing:SchenkiBaerUITests/ScreenshotTour/testListEndScenes`.
+    @MainActor
+    func testListEndScenes() throws {
+        guard let folder = ProcessInfo.processInfo.environment["SCREENSHOT_DIR"] else {
+            throw XCTSkip("Set TEST_RUNNER_SCREENSHOT_DIR to take screenshots.")
+        }
+        for appearance in ["dark", "light"] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-uiTesting", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE", "-appearance", appearance]
+            app.launch()
+            func shoot(_ name: String, after delay: TimeInterval = 1) throws {
+                Thread.sleep(forTimeInterval: delay)
+                let url = URL(filePath: folder).appending(path: "\(appearance)-scenes-\(name).png")
+                try XCUIScreen.main.screenshot().pngRepresentation.write(to: url)
+            }
+            XCTAssertTrue(app.navigationBars["Geschenke"].waitForExistence(timeout: 5))
+            app.swipeUp()
+            app.swipeUp()
+            try shoot("1-gifts", after: 4)
+            app.buttons["Personen"].tap()
+            app.swipeUp()
+            try shoot("2-people", after: 4)
+            app.terminate()
+        }
+    }
+
+    /// Every page of the what's-new slideshow. Skipped like the tour; run alone with
+    /// `-only-testing:SchenkiBaerUITests/ScreenshotTour/testWhatsNew`.
+    @MainActor
+    func testWhatsNew() throws {
+        guard let folder = ProcessInfo.processInfo.environment["SCREENSHOT_DIR"] else {
+            throw XCTSkip("Set TEST_RUNNER_SCREENSHOT_DIR to take screenshots.")
+        }
+        for appearance in ["dark", "light"] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-uiTesting", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE", "-appearance", appearance, "-whatsNew"]
+            app.launch()
+            for page in 1...6 {
+                Thread.sleep(forTimeInterval: 1.2)
+                let url = URL(filePath: folder).appending(path: "\(appearance)-whatsnew-\(page).png")
+                try XCUIScreen.main.screenshot().pngRepresentation.write(to: url)
+                if page < 6 { app.buttons["Weiter"].tap() }
+            }
+            XCTAssertTrue(app.buttons["Erinnerungen einschalten"].exists)
+            app.buttons["Jetzt nicht"].tap()
+            XCTAssertTrue(app.navigationBars["Geschenke"].waitForExistence(timeout: 3))
+            app.terminate()
+        }
+    }
 }

@@ -9,6 +9,14 @@ struct ContentView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.modelContext) private var modelContext
+    @Query private var people: [Person]
+    /// The what's-new slideshow, or its reminders page alone, when it's showing.
+    @State private var whatsNew: WhatsNewSheet?
+
+    private enum WhatsNewSheet: Identifiable {
+        case slideshow, remindersOnly
+        var id: Self { self }
+    }
 
     var body: some View {
         GeometryReader { geometry in
@@ -35,6 +43,21 @@ struct ContentView: View {
             if BearStageView.heldTime != nil {
                 bearStage.play(.blush)
             }
+            let hasGifts = ((try? modelContext.fetchCount(FetchDescriptor<Gift>())) ?? 0) > 0
+            if WhatsNew.isDue(hasData: hasGifts || !people.isEmpty) {
+                whatsNew = .slideshow
+            }
+        }
+        // A new user who saves the first birthday is offered reminders, once the form has closed.
+        .onChange(of: people.contains { $0.birthday != nil }) { _, hasBirthday in
+            guard WhatsNew.reminderPromptIsDue(hasBirthday: hasBirthday) else { return }
+            Task {
+                try? await Task.sleep(for: .seconds(0.8))
+                whatsNew = .remindersOnly
+            }
+        }
+        .sheet(item: $whatsNew) { sheet in
+            WhatsNewView(remindersOnly: sheet == .remindersOnly)
         }
         // Coming to the front, the reminders catch up with the date; going to the back, with the changes made.
         .onChange(of: scenePhase) { _, phase in

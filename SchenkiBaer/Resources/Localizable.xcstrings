@@ -1836,6 +1836,176 @@
           }
         }
       }
+    },
+    "Überspringen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skip"
+          }
+        }
+      }
+    },
+    "Weiter" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue"
+          }
+        }
+      }
+    },
+    "Neu in SchenkiBär" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New in SchenkiBär"
+          }
+        }
+      }
+    },
+    "Termine von selbst" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dates by Themselves"
+          }
+        }
+      }
+    },
+    "Filtern und sortieren" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filter and Sort"
+          }
+        }
+      }
+    },
+    "Mehrere Stück" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Several Pieces"
+          }
+        }
+      }
+    },
+    "Mehr Bär" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More Bear"
+          }
+        }
+      }
+    },
+    "Nichts mehr verpassen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Never Miss a Date"
+          }
+        }
+      }
+    },
+    "Ein paar Dinge sind dazugekommen. Wisch dich durch, es dauert nicht lange." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A few things are new. Swipe through, it won’t take long."
+          }
+        }
+      }
+    },
+    "Weihnachten, Ostern, Chanukka und die anderen Feiertage bekommen ihr nächstes Datum automatisch, Geburtstagsgeschenke den Geburtstag der beschenkten Person." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Christmas, Easter, Hanukkah and the other holidays get their next date automatically, and birthday gifts the birthday of the person receiving them."
+          }
+        }
+      }
+    },
+    "Blende beliebige Status aus und sortiere nach dem nächsten Termin, nach Person oder nach Anlass. SchenkiBär merkt sich deine Wahl." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide any statuses and sort by next date, by person or by occasion. SchenkiBär remembers your choice."
+          }
+        }
+      }
+    },
+    "Drei Paar Socken? Gib eine Menge an, und SchenkiBär rechnet den Gesamtpreis aus." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Three pairs of socks? Enter a quantity, and SchenkiBär works out the total."
+          }
+        }
+      }
+    },
+    "Geschenke ohne Foto zeigen den Bären in der Pose ihres Status, offene Geschenke leuchten dezent, und am Ende der Listen wartet eine kleine Szene." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gifts without a photo show the bear in the pose of their status, open gifts glow softly, and a little scene waits at the end of the lists."
+          }
+        }
+      }
+    },
+    "SchenkiBär kann dich an Geburtstage und Anlässe erinnern, eine Woche vorher um 9 Uhr. Den Zeitpunkt und die Anlässe wählst du in den Einstellungen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SchenkiBär can remind you of birthdays and occasions, a week ahead at 9 a.m. You choose when and for which occasions in Settings."
+          }
+        }
+      }
+    },
+    "Erinnerungen einschalten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn On Reminders"
+          }
+        }
+      }
+    },
+    "Jetzt nicht" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not Now"
+          }
+        }
+      }
+    },
+    "Seite %lld von %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page %lld of %lld"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
