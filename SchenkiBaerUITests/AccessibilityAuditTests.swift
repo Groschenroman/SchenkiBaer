@@ -131,8 +131,8 @@ final class AccessibilityAuditTests: XCTestCase {
     private func occasionsManager(_ app: XCUIApplication) {
         app.buttons["Einstellungen"].tap()
         let manage = app.buttons["Anlässe verwalten"]
-        // At large text sizes the button starts below the visible area.
-        if !manage.exists {
+        // At large text sizes the button starts below the visible area, further down since the reminders.
+        for _ in 0..<3 where !(manage.exists && manage.isHittable) {
             app.swipeUp()
         }
         manage.tap()
