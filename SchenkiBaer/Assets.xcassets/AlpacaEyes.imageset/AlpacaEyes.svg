@@ -67,12 +67,12 @@
     </radialGradient>
   </defs><g transform="translate(-60 0)">
   <!-- round eyes, curved up from below like the bear's, for a happy smile -->
-  <path d="M949.4 235.8 A15 18 0 1 1 974.6 235.8 A26 14 0 0 0 949.4 235.8 Z" fill="#4E3F36"/>
-  <path d="M1025.4 235.8 A15 18 0 1 1 1050.6 235.8 A26 14 0 0 0 1025.4 235.8 Z" fill="#4E3F36"/>
-  <circle cx="957" cy="219" r="5" fill="#FFFFFF" opacity="0.9"/>
-  <circle cx="1033" cy="219" r="5" fill="#FFFFFF" opacity="0.9"/>
-  <!-- three short lashes at each eye's outer corner -->
-  <path d="M948 220 L934 216 M948 228 L934 230 M1052 220 L1066 216 M1052 228 L1066 230"
-        stroke="#4E3F36" stroke-width="4" stroke-linecap="round"/>
+  <path d="M948.3 233.3 A15 18 0 1 1 975.7 233.3 A22 15 0 0 0 948.3 233.3 Z" fill="#4E3F36"/>
+  <path d="M1024.3 233.3 A15 18 0 1 1 1051.7 233.3 A22 15 0 0 0 1024.3 233.3 Z" fill="#4E3F36"/>
+  <circle cx="957" cy="218" r="5" fill="#FFFFFF" opacity="0.9"/>
+  <circle cx="1033" cy="218" r="5" fill="#FFFFFF" opacity="0.9"/>
+  <!-- laugh lines at the outer corners -->
+  <path d="M943 224 Q938 221 929 214 M943 224 Q937 232 928 229 M1057 224 Q1062 221 1071 214 M1057 224 Q1063 232 1072 229"
+        fill="none" stroke="#4E3F36" stroke-width="4" stroke-linecap="round"/>
   </g>
 </svg>

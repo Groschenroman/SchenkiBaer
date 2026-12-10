@@ -137,22 +137,29 @@ def alpaca_layers():
   <ellipse cx="1000" cy="286" rx="62" ry="48" fill="{MUZZLE}"/>
   <!-- the fluffy topknot over the forehead -->
   {topknot}
-  <!-- nose and mouth: a dark split lip in a wide smile, its corners turned up -->
+  <!-- nose and mouth: a small dark split lip -->
   <path d="M984 270 C990 262 1010 262 1016 270 C1010 278 990 278 984 270 Z" fill="{ALPACA_DARK}"/>
-  <path d="M1000 276 L1000 294 M1000 294 C990 316 964 318 952 298 M1000 294 C1010 316 1036 318 1048 298"
-        fill="none" stroke="{ALPACA_DARK}" stroke-width="7" stroke-linecap="round"/>
+  <path d="M1000 276 L1000 296 M1000 296 C992 306 980 306 974 300 M1000 296 C1008 306 1020 306 1026 300"
+        fill="none" stroke="{ALPACA_DARK}" stroke-width="6" stroke-linecap="round"/>
   <!-- rosy cheeks -->
   <ellipse cx="934" cy="262" rx="20" ry="12" fill="{EAR_INNER}" opacity="0.7"/>
   <ellipse cx="1066" cy="262" rx="20" ry="12" fill="{EAR_INNER}" opacity="0.7"/>"""
+    # Laugh lines at each eye's outer corner: two short lines meeting near the eye, like a "<" pointing at it,
+    # each sagging a little so its outer end turns up. Given for the left eye; the right one is mirrored.
+    laugh_lines = [((943, 224), (938, 221), (929, 214)), ((943, 224), (937, 232), (928, 229))]
+    def laugh_path(mirror):
+        x = (lambda v: 2000 - v) if mirror else (lambda v: v)
+        return " ".join(f"M{x(a[0])} {a[1]} Q{x(c[0])} {c[1]} {x(b[0])} {b[1]}" for a, c, b in laugh_lines)
+    eye = dict(cut=14, cheek_rx=22, cheek_ry=15)
     layers["AlpacaEyes"] = f"""
   <!-- round eyes, curved up from below like the bear's, for a happy smile -->
-  <path d="{smiling_eye(962, 226)}" fill="{ALPACA_DARK}"/>
-  <path d="{smiling_eye(1038, 226)}" fill="{ALPACA_DARK}"/>
-  <circle cx="957" cy="219" r="5" fill="#FFFFFF" opacity="0.9"/>
-  <circle cx="1033" cy="219" r="5" fill="#FFFFFF" opacity="0.9"/>
-  <!-- three short lashes at each eye's outer corner -->
-  <path d="M948 220 L934 216 M948 228 L934 230 M1052 220 L1066 216 M1052 228 L1066 230"
-        stroke="{ALPACA_DARK}" stroke-width="4" stroke-linecap="round"/>"""
+  <path d="{smiling_eye(962, 226, **eye)}" fill="{ALPACA_DARK}"/>
+  <path d="{smiling_eye(1038, 226, **eye)}" fill="{ALPACA_DARK}"/>
+  <circle cx="957" cy="218" r="5" fill="#FFFFFF" opacity="0.9"/>
+  <circle cx="1033" cy="218" r="5" fill="#FFFFFF" opacity="0.9"/>
+  <!-- laugh lines at the outer corners -->
+  <path d="{laugh_path(False)} {laugh_path(True)}"
+        fill="none" stroke="{ALPACA_DARK}" stroke-width="4" stroke-linecap="round"/>"""
     # The whole alpaca stands a little to the left of where it's drawn, close to the bear.
     return {name: f'<g transform="translate({-ALPACA_SHIFT} 0)">{layer}\n  </g>' for name, layer in layers.items()}
 
