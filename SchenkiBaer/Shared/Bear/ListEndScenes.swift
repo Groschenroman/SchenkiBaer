@@ -1,0 +1,402 @@
+import SwiftUI
+
+/// A scene's canvas (see make_scenes.py) and where the bear stands on it: the bear's own canvas scaled to
+/// `bearScale`, its top left at `bearOrigin`.
+nonisolated struct SceneCanvas {
+    let size: CGSize
+    let bearOrigin: CGPoint
+    let bearScale: CGFloat
+
+    static let wrap = SceneCanvas(size: CGSize(width: 1200, height: 760), bearOrigin: CGPoint(x: 600 - 724 * 0.64 / 2, y: 24), bearScale: 0.64)
+    static let cafe = SceneCanvas(size: CGSize(width: 1400, height: 880), bearOrigin: CGPoint(x: 420 - 724 * 0.66 / 2, y: 120), bearScale: 0.66)
+
+    /// A point on the bear's canvas, on this one.
+    func fromBear(_ point: CGPoint) -> CGPoint {
+        CGPoint(x: bearOrigin.x + (point.x - BearCanvas.origin.x) * bearScale,
+                y: bearOrigin.y + (point.y - BearCanvas.origin.y) * bearScale)
+    }
+}
+
+/// Lays out a scene: its layers fill the view, the bear stands where the canvas says. `content` gets the
+/// factor from canvas units to points.
+private struct SceneStack<Content: View>: View {
+    let canvas: SceneCanvas
+    @ViewBuilder let content: (CGFloat) -> Content
+
+    var body: some View {
+        GeometryReader { geometry in
+            content(geometry.size.width / canvas.size.width)
+        }
+        .aspectRatio(canvas.size.width / canvas.size.height, contentMode: .fit)
+        // Decorative: a little scene at the end of a list.
+        .accessibilityHidden(true)
+    }
+}
+
+/// Plays a scene once it has scrolled into view, and keeps it alive afterwards (blinks, steam). `content` gets
+/// the time since then, or nil while the scene stands still: before it's seen, and always with Reduce Motion.
+private struct SceneClock<Content: View>: View {
+    @ViewBuilder let content: (TimeInterval?) -> Content
+    @State private var start: Date?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        Group {
+            if let start, !reduceMotion {
+                TimelineView(.animation) { context in
+                    content(context.date.timeIntervalSince(start))
+                }
+            } else {
+                content(nil)
+            }
+        }
+        .onScrollVisibilityChange(threshold: 0.6) { isVisible in
+            if isVisible, start == nil {
+                start = .now
+            }
+        }
+    }
+}
+
+/// One layer of a scene, filling the scene's frame.
+private func layer(_ resource: ImageResource) -> some View {
+    Image(resource)
+        .resizable()
+        .scaledToFit()
+}
+
+/// The bear placed on a scene's canvas.
+private struct PlacedBear: View {
+    let canvas: SceneCanvas
+    let pose: BearPose
+    let unit: CGFloat
+
+    var body: some View {
+        BearFigure(pose: pose)
+            .frame(width: BearCanvas.size.width * canvas.bearScale * unit,
+                   height: BearCanvas.size.height * canvas.bearScale * unit)
+            .offset(x: canvas.bearOrigin.x * unit, y: canvas.bearOrigin.y * unit)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+}
+
+/// Below the gifts: the bear behind a big present, pulling the ribbon tight into a bow. Once in view, it tugs
+/// twice, the loops bouncing, and smiles at its work.
+struct WrappingBearScene: View {
+    @State private var blinks = LivelyBear.naturalBlinks(after: Self.script.duration)
+
+    /// Paws up on both sides of the bow, gripping the ribbon's ends, eyes on the knot.
+    static let pulling: BearPose = {
+        var pose = BearPose.emptyPawed
+        pose.leftPaw = PawPose(dx: -150, dy: -330, angle: -30, size: 0.85)
+        pose.rightPaw = PawPose(dx: 150, dy: -330, angle: 30, size: 0.85)
+        pose.lookDown = 0.8
+        pose.squint = 0.01
+        pose.mouthTwist = 0.4
+        pose.headTilt = -4
+        return pose
+    }()
+
+    /// A tug: both paws out and up, fists tight.
+    private static let tugLeft = PawPose(dx: -190, dy: -352, angle: -40, size: 0.8)
+    private static let tugRight = PawPose(dx: 190, dy: -352, angle: 40, size: 0.8)
+
+    /// Two tugs on the ribbon, a bouncy let-go after each; then a pleased look up and a smile.
+    private static let script = KeyframeTimeline(initialValue: pulling) {
+        KeyframeTrack(\.leftPaw) {
+            LinearKeyframe(pulling.leftPaw, duration: 0.4)
+            CubicKeyframe(tugLeft, duration: 0.22)
+            SpringKeyframe(pulling.leftPaw, duration: 0.4, spring: .bouncy)
+            LinearKeyframe(pulling.leftPaw, duration: 0.1)
+            CubicKeyframe(tugLeft, duration: 0.22)
+            SpringKeyframe(pulling.leftPaw, duration: 0.4, spring: .bouncy)
+        }
+        KeyframeTrack(\.rightPaw) {
+            LinearKeyframe(pulling.rightPaw, duration: 0.4)
+            CubicKeyframe(tugRight, duration: 0.22)
+            SpringKeyframe(pulling.rightPaw, duration: 0.4, spring: .bouncy)
+            LinearKeyframe(pulling.rightPaw, duration: 0.1)
+            CubicKeyframe(tugRight, duration: 0.22)
+            SpringKeyframe(pulling.rightPaw, duration: 0.4, spring: .bouncy)
+        }
+        // Leaning back into each tug.
+        KeyframeTrack(\.headLift) {
+            LinearKeyframe(0, duration: 0.4)
+            CubicKeyframe(-0.01, duration: 0.22)
+            SpringKeyframe(0, duration: 0.4)
+            LinearKeyframe(0, duration: 0.1)
+            CubicKeyframe(-0.01, duration: 0.22)
+            SpringKeyframe(0, duration: 0.4)
+        }
+        KeyframeTrack(\.headTilt) {
+            LinearKeyframe(pulling.headTilt, duration: 2.0)
+            CubicKeyframe(4, duration: 0.45)
+        }
+        KeyframeTrack(\.lookDown) {
+            LinearKeyframe(pulling.lookDown, duration: 2.0)
+            CubicKeyframe(0.15, duration: 0.45)
+        }
+        KeyframeTrack(\.mouthTwist) {
+            LinearKeyframe(pulling.mouthTwist, duration: 2.0)
+            CubicKeyframe(0, duration: 0.45)
+        }
+        KeyframeTrack(\.squint) {
+            LinearKeyframe(pulling.squint, duration: 2.0)
+            CubicKeyframe(0.014, duration: 0.45)
+        }
+    }
+
+    /// How large the bow's loops are: pulled smaller with each tug, bouncing back when let go.
+    private static let loops = KeyframeTimeline(initialValue: CGFloat(1)) {
+        LinearKeyframe(1, duration: 0.4)
+        CubicKeyframe(0.84, duration: 0.22)
+        SpringKeyframe(1, duration: 0.5, spring: .bouncy(extraBounce: 0.2))
+        CubicKeyframe(0.84, duration: 0.22)
+        SpringKeyframe(1, duration: 0.6, spring: .bouncy(extraBounce: 0.2))
+    }
+
+    /// The knot the loops are tied in, as drawn by make_scenes.py.
+    private static let knot = UnitPoint(x: 600 / 1200, y: 436 / 760)
+
+    var body: some View {
+        SceneClock { time in
+            scene(pose: pose(at: time), loops: Self.loops.value(time: min(time ?? 0, Self.loops.duration)))
+        }
+    }
+
+    private func pose(at time: TimeInterval?) -> BearPose {
+        guard let time else { return Self.pulling }
+        var pose = Self.script.value(time: min(time, Self.script.duration))
+        pose.eyeOpenness = min(pose.eyeOpenness, LivelyBear.eyeOpenness(at: time, blinks: blinks))
+        return pose
+    }
+
+    /// The ribbon's ends follow the paws; the loops get narrower faster than they get lower.
+    private func scene(pose: BearPose, loops: CGFloat) -> some View {
+        SceneStack(canvas: .wrap) { unit in
+            ZStack {
+                layer(.wrapShadow)
+                PlacedBear(canvas: .wrap, pose: pose, unit: unit)
+                layer(.wrapBox)
+                RibbonEnds(pose: pose)
+                    .stroke(Self.honey, style: StrokeStyle(lineWidth: 30 * unit, lineCap: .round))
+                layer(.wrapBowLoops)
+                    .scaleEffect(x: loops, y: 0.5 + loops / 2, anchor: Self.knot)
+                layer(.wrapSpool)
+            }
+        }
+    }
+
+    private static let honey = Color(red: 0xE8 / 255, green: 0xA9 / 255, blue: 0x3C / 255)
+}
+
+/// The ribbon's two ends, from the knot on the lid up to the bear's paws, sagging a little.
+nonisolated private struct RibbonEnds: Shape {
+    let pose: BearPose
+    /// The knot on the lid, as drawn by make_scenes.py.
+    private static let knot = CGPoint(x: 600, y: 436)
+
+    func path(in rect: CGRect) -> Path {
+        let canvas = SceneCanvas.wrap
+        let scale = rect.width / canvas.size.width
+        func point(_ p: CGPoint) -> CGPoint { CGPoint(x: rect.minX + p.x * scale, y: rect.minY + p.y * scale) }
+        var path = Path()
+        for isLeft in [true, false] {
+            let paw = canvas.fromBear(BearFigure.pawPosition(isLeft: isLeft, in: pose))
+            // Ends at the paw's inner edge, so the paw seems to hold it rather than lie under it.
+            let end = CGPoint(x: paw.x + (isLeft ? 26 : -26), y: paw.y + 6)
+            let sag = CGPoint(x: (Self.knot.x + end.x) / 2, y: max(Self.knot.y, end.y) + 14)
+            path.move(to: point(Self.knot))
+            path.addQuadCurve(to: point(end), control: point(sag))
+        }
+        return path
+    }
+}
+
+/// Below the people: the bear and an alpaca at a café table, looking at a sketch of a present. Once in view,
+/// the bear taps the sketch and looks up at the alpaca, which nods twice; then both look at the sketch again.
+/// Steam keeps rising from the cups.
+struct CafeScene: View {
+    @State private var bearBlinks = LivelyBear.naturalBlinks(after: Self.bearScript.duration)
+    @State private var alpacaBlinks = [2.9] + LivelyBear.naturalBlinks(after: Self.alpacaScript.duration + 0.8)
+
+    /// One paw on the mug, the other pointing down at the sketch from just above the table, eyes on it. Both
+    /// paws stay above the table's edge: the bear sits behind the table, which covers whatever is lower.
+    static let pointing: BearPose = {
+        var pose = BearPose.emptyPawed
+        pose.leftPaw = PawPose(dx: 76, dy: -248, angle: 10, size: 0.85)
+        pose.rightPaw = PawPose(dx: 155, dy: -305, angle: 55, size: 0.8)
+        pose.look = 0.015
+        pose.lookDown = 0.45
+        pose.headTilt = 6
+        pose.squint = 0.006
+        return pose
+    }()
+
+    /// Taps the sketch twice, then looks up at the alpaca with a smile while it nods, and back down.
+    private static let bearScript = KeyframeTimeline(initialValue: pointing) {
+        KeyframeTrack(\.rightPaw) {
+            LinearKeyframe(pointing.rightPaw, duration: 0.4)
+            CubicKeyframe(tap, duration: 0.14)
+            CubicKeyframe(pointing.rightPaw, duration: 0.16)
+            CubicKeyframe(tap, duration: 0.14)
+            CubicKeyframe(pointing.rightPaw, duration: 0.16)
+        }
+        KeyframeTrack(\.look) {
+            LinearKeyframe(pointing.look, duration: 1.2)
+            CubicKeyframe(0.035, duration: 0.4)
+            LinearKeyframe(0.035, duration: 2.0)
+            CubicKeyframe(pointing.look, duration: 0.5)
+        }
+        KeyframeTrack(\.lookDown) {
+            LinearKeyframe(pointing.lookDown, duration: 1.2)
+            CubicKeyframe(0.05, duration: 0.4)
+            LinearKeyframe(0.05, duration: 2.0)
+            CubicKeyframe(pointing.lookDown, duration: 0.5)
+        }
+        KeyframeTrack(\.headTurn) {
+            LinearKeyframe(0, duration: 1.2)
+            CubicKeyframe(0.15, duration: 0.4)
+            LinearKeyframe(0.15, duration: 2.0)
+            CubicKeyframe(0, duration: 0.5)
+        }
+        KeyframeTrack(\.squint) {
+            LinearKeyframe(pointing.squint, duration: 1.5)
+            CubicKeyframe(0.014, duration: 0.3)
+            LinearKeyframe(0.014, duration: 1.8)
+            CubicKeyframe(pointing.squint, duration: 0.5)
+        }
+    }
+
+    /// The pointing paw, down on the sketch.
+    private static let tap = PawPose(dx: 155, dy: -290, angle: 58, size: 0.8)
+
+    /// The alpaca: turned toward the sketch, then to the bear, nodding twice, and back to the sketch.
+    private static let alpacaScript = KeyframeTimeline(initialValue: AlpacaPose.atSketch) {
+        KeyframeTrack(\.tilt) {
+            LinearKeyframe(-10, duration: 1.4)
+            CubicKeyframe(-4, duration: 0.4)
+            LinearKeyframe(-4, duration: 1.8)
+            CubicKeyframe(-10, duration: 0.5)
+        }
+        KeyframeTrack(\.gaze) {
+            LinearKeyframe(0, duration: 1.4)
+            CubicKeyframe(1, duration: 0.3)
+            LinearKeyframe(1, duration: 1.9)
+            CubicKeyframe(0, duration: 0.5)
+        }
+        // Two nods: the head dips and comes back up, a little bouncy.
+        KeyframeTrack(\.nod) {
+            LinearKeyframe(0, duration: 1.9)
+            CubicKeyframe(16, duration: 0.2)
+            SpringKeyframe(0, duration: 0.32, spring: .bouncy)
+            CubicKeyframe(16, duration: 0.2)
+            SpringKeyframe(0, duration: 0.32, spring: .bouncy)
+        }
+    }
+
+    /// The base of the alpaca's neck, which its head turns around.
+    private static let neckBase = UnitPoint(x: 1000 / 1400, y: 470 / 880)
+    /// The middle of the alpaca's eyes, where they close to blink.
+    private static let eyeLine = UnitPoint(x: 1000 / 1400, y: 228 / 880)
+    /// Steam rises this far, in canvas units, while it fades in and out, every this many seconds.
+    private static let steamRise: CGFloat = 36
+    private static let steamPeriod: TimeInterval = 2.6
+
+    var body: some View {
+        SceneClock { time in
+            scene(time: time)
+        }
+    }
+
+    private func scene(time: TimeInterval?) -> some View {
+        let now = time ?? 0
+        var bear = Self.bearScript.value(time: min(now, Self.bearScript.duration))
+        let alpaca = Self.alpacaScript.value(time: min(now, Self.alpacaScript.duration))
+        var alpacaEyes: CGFloat = 1
+        if time != nil {
+            bear.eyeOpenness = min(bear.eyeOpenness, LivelyBear.eyeOpenness(at: now, blinks: bearBlinks))
+            alpacaEyes = LivelyBear.eyeOpenness(at: now, blinks: alpacaBlinks)
+        }
+        // Eyes on the sketch, down and left, or on the bear, straight left.
+        let look = CGSize(width: -6 - 4 * alpaca.gaze, height: 6 - 7 * alpaca.gaze)
+        return SceneStack(canvas: .cafe) { unit in
+            ZStack {
+                layer(.cafeWall)
+                layer(.cafeLamp)
+                layer(.alpacaBody)
+                ZStack {
+                    layer(.alpacaHead)
+                    layer(.alpacaEyes)
+                        .scaleEffect(x: 1, y: max(alpacaEyes, 0.08), anchor: Self.eyeLine)
+                        .offset(x: look.width * unit, y: look.height * unit)
+                }
+                .offset(y: alpaca.nod * unit)
+                .rotationEffect(.degrees(alpaca.tilt), anchor: Self.neckBase)
+                PlacedBear(canvas: .cafe, pose: bear, unit: unit)
+                layer(.cafeTable)
+                layer(.cafeCups)
+                layer(.cafeSketch)
+                steam(time: time, unit: unit)
+            }
+        }
+    }
+
+    /// Still, the steam as drawn. Moving, two puffs of it rise and fade by turns, so there's always some.
+    @ViewBuilder
+    private func steam(time: TimeInterval?, unit: CGFloat) -> some View {
+        if let time {
+            ForEach(0..<2, id: \.self) { puff in
+                let phase = (time / Self.steamPeriod + Double(puff) / 2).truncatingRemainder(dividingBy: 1)
+                layer(.cafeSteam)
+                    .offset(y: (Self.steamRise / 2 - Self.steamRise * phase) * unit)
+                    .opacity(sin(phase * .pi))
+            }
+        } else {
+            layer(.cafeSteam)
+        }
+    }
+}
+
+/// How the alpaca's head moves: `tilt` in degrees around the base of its neck, `nod` how far the head dips,
+/// in canvas units, and `gaze` where its eyes look, from 0 (the sketch) to 1 (the bear).
+nonisolated private struct AlpacaPose: Animatable {
+    var tilt: Double
+    var nod: CGFloat
+    var gaze: CGFloat
+
+    static let atSketch = AlpacaPose(tilt: -10, nod: 0, gaze: 0)
+
+    var animatableData: AnimatablePair<Double, AnimatablePair<CGFloat, CGFloat>> {
+        get { AnimatablePair(tilt, AnimatablePair(nod, gaze)) }
+        set {
+            tilt = newValue.first
+            nod = newValue.second.first
+            gaze = newValue.second.second
+        }
+    }
+}
+
+extension View {
+    /// A scene as the last row of a list: centered, not too wide, on the list's background, and swiping on it
+    /// changes tabs like the background does.
+    func listEndScene() -> some View {
+        frame(maxWidth: 340)
+            .frame(maxWidth: .infinity)
+            .padding(.top, 8)
+            .padding(.bottom, 24)
+            .contentShape(Rectangle())
+            .swipesBetweenTabs()
+            .listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
+    }
+}
+
+#Preview {
+    VStack(spacing: 30) {
+        WrappingBearScene()
+        CafeScene()
+    }
+    .padding()
+    .background(Color.appBackground)
+}

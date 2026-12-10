@@ -634,3 +634,10 @@ private extension View {
     }
     .frame(height: 220)
 }
+
+extension BearFigure {
+    /// Where a paw is on the bear's canvas with `pose`, e.g. for a ribbon it holds (see ListEndScenes.swift).
+    nonisolated static func pawPosition(isLeft: Bool, in pose: BearPose) -> CGPoint {
+        (isLeft ? PawSide.left : PawSide.right).position(in: pose)
+    }
+}

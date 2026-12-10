@@ -50,6 +50,8 @@ struct GiftListView: View {
                 }
                 if !filteredGifts.isEmpty {
                     swipeHint
+                    WrappingBearScene()
+                        .listEndScene()
                 }
             }
             .listStyle(.plain)

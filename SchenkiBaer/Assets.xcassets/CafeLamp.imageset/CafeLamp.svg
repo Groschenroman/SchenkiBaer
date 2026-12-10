@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 880" width="1400" height="880">
+  <defs>
+    <radialGradient id="head" gradientUnits="userSpaceOnUse" cx="490" cy="470" r="560" fx="423" fy="369">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="icon" gradientUnits="userSpaceOnUse" cx="490" cy="470" r="720" fx="404" fy="340">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="body" gradientUnits="userSpaceOnUse" cx="470" cy="730" r="330" fx="430" fy="671">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="pawLeft" gradientUnits="userSpaceOnUse" cx="320" cy="840" r="130" fx="304" fy="817">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="pawRight" gradientUnits="userSpaceOnUse" cx="690" cy="840" r="130" fx="674" fy="817">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="footLeft" gradientUnits="userSpaceOnUse" cx="350" cy="1010" r="150" fx="332" fy="983">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="footRight" gradientUnits="userSpaceOnUse" cx="640" cy="1010" r="150" fx="622" fy="983">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="paw" gradientUnits="userSpaceOnUse" cx="250" cy="900" r="260" fx="219" fy="853">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="ear" gradientUnits="userSpaceOnUse" cx="240" cy="170" r="170" fx="220" fy="139">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="earRight" gradientUnits="userSpaceOnUse" cx="784" cy="170" r="170" fx="764" fy="139">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="iconEar" gradientUnits="userSpaceOnUse" cx="112" cy="102" r="150" fx="94" fy="75">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="iconEarRight" gradientUnits="userSpaceOnUse" cx="912" cy="102" r="150" fx="894" fy="75">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="muzzle" gradientUnits="userSpaceOnUse" cx="500" cy="540" r="240">
+      <stop offset="0" stop-color="#ECCBA6"/>
+      <stop offset="0.6" stop-color="#DDB58C"/>
+      <stop offset="1" stop-color="#C4976E"/>
+    </radialGradient>
+  </defs>
+  <!-- a pendant lamp: cord, honey shade, and its warm light -->
+  <!-- the glow stays inside the canvas, or its top would be cut off straight -->
+  <radialGradient id="glow" cx="700" cy="236" r="230" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#FFE3A3" stop-opacity="0.45"/>
+    <stop offset="1" stop-color="#FFE3A3" stop-opacity="0"/>
+  </radialGradient>
+  <circle cx="700" cy="236" r="230" fill="url(#glow)"/>
+  <rect x="696" y="-10" width="8" height="100" fill="#3C2717"/>
+  <path d="M620 160 C620 110 656 86 700 86 C744 86 780 110 780 160 Z" fill="#E8A93C"/>
+  <path d="M740 92 C766 104 780 128 780 160 L748 160 C748 132 744 108 740 92 Z" fill="#C98A22"/>
+  <ellipse cx="700" cy="160" rx="80" ry="12" fill="#C98A22"/>
+  <ellipse cx="700" cy="166" rx="26" ry="12" fill="#FFF3D6"/>
+</svg>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 880" width="1400" height="880">
+  <defs>
+    <radialGradient id="head" gradientUnits="userSpaceOnUse" cx="490" cy="470" r="560" fx="423" fy="369">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="icon" gradientUnits="userSpaceOnUse" cx="490" cy="470" r="720" fx="404" fy="340">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="body" gradientUnits="userSpaceOnUse" cx="470" cy="730" r="330" fx="430" fy="671">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="pawLeft" gradientUnits="userSpaceOnUse" cx="320" cy="840" r="130" fx="304" fy="817">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="pawRight" gradientUnits="userSpaceOnUse" cx="690" cy="840" r="130" fx="674" fy="817">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="footLeft" gradientUnits="userSpaceOnUse" cx="350" cy="1010" r="150" fx="332" fy="983">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="footRight" gradientUnits="userSpaceOnUse" cx="640" cy="1010" r="150" fx="622" fy="983">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="paw" gradientUnits="userSpaceOnUse" cx="250" cy="900" r="260" fx="219" fy="853">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="ear" gradientUnits="userSpaceOnUse" cx="240" cy="170" r="170" fx="220" fy="139">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="earRight" gradientUnits="userSpaceOnUse" cx="784" cy="170" r="170" fx="764" fy="139">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="iconEar" gradientUnits="userSpaceOnUse" cx="112" cy="102" r="150" fx="94" fy="75">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="iconEarRight" gradientUnits="userSpaceOnUse" cx="912" cy="102" r="150" fx="894" fy="75">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="muzzle" gradientUnits="userSpaceOnUse" cx="500" cy="540" r="240">
+      <stop offset="0" stop-color="#ECCBA6"/>
+      <stop offset="0.6" stop-color="#DDB58C"/>
+      <stop offset="1" stop-color="#C4976E"/>
+    </radialGradient>
+  </defs>
+  <!-- long woolly neck, from the body up to the head -->
+  <rect x="946" y="250" width="108" height="250" rx="54" fill="#EDDCC1"/>
+  <circle cx="948" cy="300" r="26" fill="#EDDCC1"/><circle cx="1052" cy="310" r="26" fill="#EDDCC1"/><circle cx="944" cy="360" r="26" fill="#EDDCC1"/><circle cx="1056" cy="370" r="26" fill="#EDDCC1"/><circle cx="946" cy="420" r="28" fill="#EDDCC1"/><circle cx="1054" cy="430" r="28" fill="#EDDCC1"/>
+  <rect x="1012" y="280" width="34" height="200" rx="17" fill="#D6BC96" opacity="0.6"/>
+  <!-- violet scarf where the neck meets the body, one end hanging down -->
+  <path d="M930 452 C960 476 1040 476 1070 452 L1076 492 C1040 514 960 514 924 492 Z" fill="#6E3FA3"/>
+  <path d="M1030 496 L1062 496 L1074 586 L1040 590 Z" fill="#56308A"/>
+  <path d="M1040 590 L1046 606 M1056 588 L1062 604 M1070 586 L1076 600" stroke="#56308A" stroke-width="7" stroke-linecap="round"/>
+  <!-- banana ears, tipped outward -->
+  <path d="M930 160 C900 120 896 60 914 40 C936 52 950 110 952 150 Z" fill="#D6BC96"/>
+  <path d="M928 140 C914 110 912 76 920 62 C932 76 938 110 938 136 Z" fill="#E7B8A0"/>
+  <path d="M1070 160 C1100 120 1104 60 1086 40 C1064 52 1050 110 1048 150 Z" fill="#D6BC96"/>
+  <path d="M1072 140 C1086 110 1088 76 1080 62 C1068 76 1062 110 1062 136 Z" fill="#E7B8A0"/>
+  <!-- head, a slightly long oval, and the muzzle -->
+  <ellipse cx="1000" cy="226" rx="92" ry="88" fill="#F8EEDF"/>
+  <ellipse cx="1000" cy="286" rx="62" ry="48" fill="#FFF8EE"/>
+  <!-- the fluffy topknot over the forehead -->
+  <circle cx="960" cy="150" r="34" fill="#EDDCC1"/><circle cx="1000" cy="132" r="38" fill="#EDDCC1"/><circle cx="1040" cy="150" r="34" fill="#EDDCC1"/><circle cx="980" cy="172" r="30" fill="#EDDCC1"/><circle cx="1022" cy="172" r="30" fill="#EDDCC1"/>
+  <!-- nose and mouth: a small dark split lip -->
+  <path d="M984 270 C990 262 1010 262 1016 270 C1010 278 990 278 984 270 Z" fill="#4E3F36"/>
+  <path d="M1000 276 L1000 296 M1000 296 C992 306 980 306 974 300 M1000 296 C1008 306 1020 306 1026 300"
+        fill="none" stroke="#4E3F36" stroke-width="6" stroke-linecap="round"/>
+  <!-- rosy cheeks -->
+  <ellipse cx="934" cy="262" rx="20" ry="12" fill="#E7B8A0" opacity="0.7"/>
+  <ellipse cx="1066" cy="262" rx="20" ry="12" fill="#E7B8A0" opacity="0.7"/>
+</svg>

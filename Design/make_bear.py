@@ -14,8 +14,6 @@ Regenerate the assets from the repository root:
 """
 import sys
 
-out = sys.argv[1]
-
 # Grizzly fur: a light tone where the forms bulge toward the viewer, a mid tone, shade and deep shade.
 # The same in light and dark mode, and the same as on the privacy policy page (romka.uber.space/SchenkiBaer).
 FUR = dict(light="#835939", fur="#69482E", shade="#533823", deep="#3C2717", volume="head")
@@ -298,13 +296,16 @@ def write_layers(catalog):
             f.write("\n")
 
 
-if out == "bear":
-    print(svg(BEAR_VIEWBOX, "".join(bear_parts().values())))
-elif out == "birthday":
-    print(svg(BIRTHDAY_VIEWBOX, "".join(birthday_parts().values())))
-elif out == "layers":
-    write_layers(sys.argv[2])
-elif out == "icon":
-    print(icon(FUR))
-elif out == "icon-rounded":
-    print(rounded(icon(FUR)))
+# Only when run as a script: Design/make_scenes.py imports the colors and shapes.
+if __name__ == "__main__":
+    out = sys.argv[1]
+    if out == "bear":
+        print(svg(BEAR_VIEWBOX, "".join(bear_parts().values())))
+    elif out == "birthday":
+        print(svg(BIRTHDAY_VIEWBOX, "".join(birthday_parts().values())))
+    elif out == "layers":
+        write_layers(sys.argv[2])
+    elif out == "icon":
+        print(icon(FUR))
+    elif out == "icon-rounded":
+        print(rounded(icon(FUR)))

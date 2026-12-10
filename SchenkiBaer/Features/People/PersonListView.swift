@@ -35,6 +35,10 @@ struct PersonListView: View {
                         .tint(.red)
                     }
                 }
+                if !visiblePeople.isEmpty {
+                    CafeScene()
+                        .listEndScene()
+                }
             }
             .listStyle(.plain)
             // The empty list and the search without results have their own bear.
