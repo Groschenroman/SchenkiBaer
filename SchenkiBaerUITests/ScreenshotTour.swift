@@ -116,4 +116,60 @@ final class ScreenshotTour: XCTestCase {
             app.terminate()
         }
     }
+
+    /// The gift list's filter and sort menus and the sorted lists, and the gift form with a quantity. Skipped
+    /// like the tour; run alone with `-only-testing:SchenkiBaerUITests/ScreenshotTour/testListOptions`.
+    @MainActor
+    func testListOptions() throws {
+        guard let folder = ProcessInfo.processInfo.environment["SCREENSHOT_DIR"] else {
+            throw XCTSkip("Set TEST_RUNNER_SCREENSHOT_DIR to take screenshots.")
+        }
+        for appearance in ["dark", "light"] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-uiTesting", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE", "-appearance", appearance]
+            app.launch()
+            func shoot(_ name: String, after delay: TimeInterval = 1) throws {
+                Thread.sleep(forTimeInterval: delay)
+                let url = URL(filePath: folder).appending(path: "\(appearance)-options-\(name).png")
+                try XCUIScreen.main.screenshot().pngRepresentation.write(to: url)
+            }
+
+            XCTAssertTrue(app.navigationBars["Geschenke"].waitForExistence(timeout: 5))
+            app.buttons["Filter"].tap()
+            try shoot("1-filter-menu")
+            app.buttons["Idee"].tap()
+            try shoot("2-filter-without-ideas")
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.9)).tap()
+            try shoot("3-list-without-ideas")
+            for status in ["Bestellt", "In Arbeit", "Bereit", "Verschenkt"] {
+                app.buttons["Filter"].tap()
+                app.buttons[status].tap()
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.9)).tap()
+            }
+            try shoot("4-nothing-selected", after: 2)
+            app.buttons["Alle anzeigen"].tap()
+
+            for (index, order) in ["Nächster Termin", "Person", "Anlass"].enumerated() {
+                app.buttons["Sortieren"].tap()
+                if index == 0 { try shoot("5-sort-menu") }
+                app.buttons[order].tap()
+                try shoot("\(6 + index)-sorted-by-\(order)")
+            }
+            app.buttons["Sortieren"].tap()
+            try shoot("9-sort-menu-alphabetical")
+            app.buttons["Z–A"].tap()
+            try shoot("10-occasions-z-a")
+
+            app.buttons["Neues Geschenk"].tap()
+            app.textFields["Titel"].typeText("Socken")
+            app.buttons["Anlass"].tap()
+            app.buttons["Weihnachten"].tap()
+            try shoot("11-form-christmas")
+            app.swipeUp()
+            app.staticTexts["Menge"].tap()
+            app.buttons["3"].tap()
+            try shoot("12-form-quantity")
+            app.terminate()
+        }
+    }
 }

@@ -30,15 +30,9 @@ struct GiftRow: View {
                     if gift.photoData != nil {
                         StatusIcon(status: gift.status, size: statusIconSize)
                     }
-                    Text(gift.status.title)
+                    statusAndDate
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
-                    // Given gifts keep the day they were given on their page; the card only shows what's ahead.
-                    if gift.status != .given, let due = gift.due() {
-                        Text(verbatim: "· \(due.shortText())")
-                            .foregroundStyle(.secondary)
-                            .lineLimit(1)
-                    }
                 }
                 .font(.caption)
                 if dynamicTypeSize.isAccessibilitySize {
@@ -52,6 +46,16 @@ struct GiftRow: View {
             if !dynamicTypeSize.isAccessibilitySize {
                 price
             }
+        }
+    }
+
+    /// "Idee · 14. März". Given gifts keep the day they were given on their page; the card only shows what's
+    /// ahead.
+    private var statusAndDate: Text {
+        if gift.status != .given, let due = gift.due() {
+            Text(gift.status.title) + Text(verbatim: " · \(due.shortText())")
+        } else {
+            Text(gift.status.title)
         }
     }
 

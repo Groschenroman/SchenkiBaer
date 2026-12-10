@@ -4,28 +4,49 @@ import SwiftUI
 struct GiftListView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \Gift.createdAt, order: .reverse) private var gifts: [Gift]
-    @State private var statusFilter: GiftStatus?
+    /// The statuses switched off in the filter (see `HiddenStatuses`). Kept until the user changes it.
+    @AppStorage(HiddenStatuses.storageKey) private var hiddenStatusesText = ""
+    @AppStorage(GiftSortOrder.storageKey) private var sortOrder = GiftSortOrder.created
+    @AppStorage(GiftSortOrder.descendingKey) private var sortsDescending = false
     @State private var searchText = ""
     /// The gift and people pages open in this tab.
     @State private var navigation = RouteNavigation()
     @State private var isAddingGift = false
     @State private var giftToDelete: Gift?
-    /// The gift whose status buttons are showing, if any.
-    @State private var revealedGift: Gift?
+    /// The row whose status buttons are showing, if any. A row rather than a gift: a gift for two people
+    /// has a row under each of them when sorted by person.
+    @State private var revealedRow: GiftSection.Entry.ID?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(BearStage.self) private var bearStage: BearStage?
     /// Lets a tapped card grow into the gift's page.
     @Namespace private var cardTransition
 
+    private var hiddenStatuses: Set<GiftStatus> {
+        HiddenStatuses.decode(hiddenStatusesText)
+    }
+
     private var filteredGifts: [Gift] {
-        gifts.filter { $0.matches(status: statusFilter, searchText: searchText) }
+        let hidden = hiddenStatuses
+        return gifts.filter { !hidden.contains($0.status) && $0.matches(status: nil, searchText: searchText) }
+    }
+
+    private var sections: [GiftSection] {
+        GiftListLayout.sections(for: filteredGifts, order: sortOrder, descending: sortsDescending)
     }
 
     var body: some View {
         NavigationStack(path: navigation.pathBinding) {
             List {
-                ForEach(filteredGifts) { gift in
-                    row(for: gift)
+                ForEach(sections) { section in
+                    Section {
+                        ForEach(section.entries) { entry in
+                            row(for: entry)
+                        }
+                    } header: {
+                        if let title = section.title {
+                            Text(title)
+                        }
+                    }
                 }
                 if !filteredGifts.isEmpty {
                     swipeHint
@@ -38,7 +59,7 @@ struct GiftListView: View {
             // active while a row is revealed: otherwise it would swallow the taps that open a gift.
             .simultaneousGesture(
                 TapGesture().onEnded { hideStatusButtons() },
-                including: revealedGift == nil ? .subviews : .all
+                including: revealedRow == nil ? .subviews : .all
             )
             .onScrollPhaseChange { _, phase in
                 if phase != .idle {
@@ -46,7 +67,8 @@ struct GiftListView: View {
                 }
             }
             .onChange(of: searchText) { hideStatusButtons() }
-            .onChange(of: statusFilter) { hideStatusButtons() }
+            .onChange(of: hiddenStatusesText) { hideStatusButtons() }
+            .onChange(of: sortOrder) { hideStatusButtons() }
             .warmListBackground()
             .navigationTitle("Geschenke")
             .routeDestinations(cardTransition: cardTransition)
@@ -57,8 +79,9 @@ struct GiftListView: View {
             )
             .overlay { emptyState }
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
+                ToolbarItemGroup(placement: .topBarLeading) {
                     filterMenu
+                    sortMenu
                 }
                 ToolbarItem(placement: .primaryAction) {
                     Button("Neues Geschenk", systemImage: "plus") {
@@ -85,14 +108,15 @@ struct GiftListView: View {
         .environment(navigation)
     }
 
-    private func row(for gift: Gift) -> some View {
-        let isRevealed = revealedGift == gift
+    private func row(for entry: GiftSection.Entry) -> some View {
+        let gift = entry.gift
+        let isRevealed = revealedRow == entry.id
         return HStack(spacing: 12) {
             if isRevealed {
                 StatusSwipeButtons(current: gift.status) { status in
                     withAnimation(.snappy) {
                         gift.status = status
-                        revealedGift = nil
+                        revealedRow = nil
                     }
                     bearStage?.play(BearStage.Act(status))
                 }
@@ -117,7 +141,7 @@ struct GiftListView: View {
         .gesture(
             StatusSwipeGesture(isRevealed: isRevealed) { action in
                 switch action {
-                case .reveal: withAnimation(.snappy) { revealedGift = gift }
+                case .reveal: withAnimation(.snappy) { revealedRow = entry.id }
                 case .hide: hideStatusButtons()
                 }
             }
@@ -166,29 +190,77 @@ struct GiftListView: View {
     }
 
     private func hideStatusButtons() {
-        guard revealedGift != nil else { return }
+        guard revealedRow != nil else { return }
         withAnimation(.snappy) {
-            revealedGift = nil
+            revealedRow = nil
         }
     }
 
+    /// A checkmark for each status: all are on at first, and switching some off hides their gifts. The menu
+    /// stays open, so several can be switched in one go.
     private var filterMenu: some View {
         Menu {
-            Picker("Status", selection: $statusFilter) {
-                Text("Alle").tag(GiftStatus?.none)
+            Section("Status") {
                 ForEach(GiftStatus.allCases) { status in
-                    status.label.tag(Optional(status))
+                    Toggle(isOn: isShown(status)) {
+                        status.label
+                    }
+                    .menuActionDismissBehavior(.disabled)
+                }
+            }
+            if !hiddenStatuses.isEmpty {
+                Button("Alle anzeigen", systemImage: "checklist.checked") {
+                    hiddenStatusesText = ""
                 }
             }
         } label: {
             Label(
                 "Filter",
-                systemImage: statusFilter == nil
+                systemImage: hiddenStatuses.isEmpty
                     ? "line.3.horizontal.decrease.circle"
                     : "line.3.horizontal.decrease.circle.fill"
             )
         }
-        .accessibilityValue(statusFilter.map { Text($0.title) } ?? Text("Alle"))
+        .accessibilityValue(filterDescription)
+    }
+
+    private func isShown(_ status: GiftStatus) -> Binding<Bool> {
+        Binding {
+            !hiddenStatuses.contains(status)
+        } set: { isShown in
+            var hidden = hiddenStatuses
+            if isShown { hidden.remove(status) } else { hidden.insert(status) }
+            withAnimation(.snappy) {
+                hiddenStatusesText = HiddenStatuses.encode(hidden)
+            }
+        }
+    }
+
+    /// E.g. "Alle" or "Idee und Bereit", for VoiceOver.
+    private var filterDescription: Text {
+        let shown = GiftStatus.allCases.filter { !hiddenStatuses.contains($0) }
+        if shown.count == GiftStatus.allCases.count { return Text("Alle") }
+        if shown.isEmpty { return Text("Keiner") }
+        return Text(shown.map { String(localized: $0.title) }.formatted(.list(type: .and)))
+    }
+
+    private var sortMenu: some View {
+        Menu {
+            Picker("Sortieren nach", selection: $sortOrder.animation(.snappy)) {
+                ForEach(GiftSortOrder.allCases) { order in
+                    Text(order.title).tag(order)
+                }
+            }
+            if sortOrder.isAlphabetical {
+                Picker("Reihenfolge", selection: $sortsDescending.animation(.snappy)) {
+                    Text("A–Z").tag(false)
+                    Text("Z–A").tag(true)
+                }
+            }
+        } label: {
+            Label("Sortieren", systemImage: "arrow.up.arrow.down")
+        }
+        .accessibilityValue(Text(sortOrder.title))
     }
 
     @ViewBuilder
@@ -208,12 +280,28 @@ struct GiftListView: View {
             }
         } else if filteredGifts.isEmpty, !searchText.isEmpty {
             SearchWithoutResults(searchText: searchText)
-        } else if filteredGifts.isEmpty {
+        } else if hiddenStatuses.isSuperset(of: GiftStatus.allCases) {
+            // Nothing can show: the pondering bear from the empty list.
             ContentUnavailableView {
-                BearLabel(title: Text("Keine Geschenke mit diesem Status"), scene: .noMatches)
+                BearLabel(title: Text("Kein Status ausgewählt"), scene: .gifts)
+            } description: {
+                Text("Wähle im Filter mindestens einen Status aus.")
             } actions: {
                 Button("Alle anzeigen") {
-                    statusFilter = nil
+                    hiddenStatusesText = ""
+                }
+            }
+        } else if filteredGifts.isEmpty {
+            ContentUnavailableView {
+                BearLabel(
+                    title: Text(hiddenStatuses.count == GiftStatus.allCases.count - 1
+                        ? "Keine Geschenke mit diesem Status"
+                        : "Keine Geschenke mit diesen Status"),
+                    scene: .noMatches
+                )
+            } actions: {
+                Button("Alle anzeigen") {
+                    hiddenStatusesText = ""
                 }
             }
         }

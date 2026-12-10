@@ -10,6 +10,10 @@ struct SchenkiBaerApp: App {
         #if DEBUG
         // UI tests get fresh samples in memory, so they never touch the real gifts.
         if CommandLine.arguments.contains("-uiTesting") {
+            // Every UI test starts with the list unfiltered and in its usual order, whatever an earlier one chose.
+            for key in [HiddenStatuses.storageKey, GiftSortOrder.storageKey, GiftSortOrder.descendingKey] {
+                UserDefaults.standard.removeObject(forKey: key)
+            }
             let container = try! ModelContainer(
                 for: Schema(AppSchema.models),
                 configurations: ModelConfiguration(isStoredInMemoryOnly: true)

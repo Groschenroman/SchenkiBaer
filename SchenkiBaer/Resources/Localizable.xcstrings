@@ -1430,6 +1430,122 @@
     },
     "%lld × %@ = %@" : {
       "shouldTranslate" : false
+    },
+    "Zuletzt hinzugefügt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recently Added"
+          }
+        }
+      }
+    },
+    "Nächster Termin" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next Date"
+          }
+        }
+      }
+    },
+    "Person" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Person"
+          }
+        }
+      }
+    },
+    "Ohne anstehenden Termin" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Upcoming Date"
+          }
+        }
+      }
+    },
+    "Ohne Person" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For No One Yet"
+          }
+        }
+      }
+    },
+    "Ohne Anlass" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Occasion"
+          }
+        }
+      }
+    },
+    "Keiner" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None"
+          }
+        }
+      }
+    },
+    "Reihenfolge" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Order"
+          }
+        }
+      }
+    },
+    "A–Z" : {
+      "shouldTranslate" : false
+    },
+    "Z–A" : {
+      "shouldTranslate" : false
+    },
+    "Kein Status ausgewählt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Status Selected"
+          }
+        }
+      }
+    },
+    "Wähle im Filter mindestens einen Status aus." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose at least one status in the filter."
+          }
+        }
+      }
+    },
+    "Keine Geschenke mit diesen Status" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Gifts with These Statuses"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
