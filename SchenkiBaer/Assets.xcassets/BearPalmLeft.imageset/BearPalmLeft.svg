@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 40 724 1090" width="724" height="1090">
+  <defs>
+    <radialGradient id="head" gradientUnits="userSpaceOnUse" cx="490" cy="470" r="560" fx="423" fy="369">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="icon" gradientUnits="userSpaceOnUse" cx="490" cy="470" r="720" fx="404" fy="340">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="body" gradientUnits="userSpaceOnUse" cx="470" cy="730" r="330" fx="430" fy="671">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="pawLeft" gradientUnits="userSpaceOnUse" cx="320" cy="840" r="130" fx="304" fy="817">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="pawRight" gradientUnits="userSpaceOnUse" cx="690" cy="840" r="130" fx="674" fy="817">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="footLeft" gradientUnits="userSpaceOnUse" cx="350" cy="1010" r="150" fx="332" fy="983">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="footRight" gradientUnits="userSpaceOnUse" cx="640" cy="1010" r="150" fx="622" fy="983">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="paw" gradientUnits="userSpaceOnUse" cx="250" cy="900" r="260" fx="219" fy="853">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="ear" gradientUnits="userSpaceOnUse" cx="240" cy="170" r="170" fx="220" fy="139">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="earRight" gradientUnits="userSpaceOnUse" cx="784" cy="170" r="170" fx="764" fy="139">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="iconEar" gradientUnits="userSpaceOnUse" cx="112" cy="102" r="150" fx="94" fy="75">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="iconEarRight" gradientUnits="userSpaceOnUse" cx="912" cy="102" r="150" fx="894" fy="75">
+      <stop offset="0" stop-color="#835939"/>
+      <stop offset="0.55" stop-color="#69482E"/>
+      <stop offset="1" stop-color="#533823"/>
+    </radialGradient>
+    <radialGradient id="muzzle" gradientUnits="userSpaceOnUse" cx="500" cy="540" r="240">
+      <stop offset="0" stop-color="#ECCBA6"/>
+      <stop offset="0.6" stop-color="#DDB58C"/>
+      <stop offset="1" stop-color="#C4976E"/>
+    </radialGradient>
+  </defs>
+  <path d="M 250 880 C 240 820 280 770 340 770 C 392 770 420 810 418 860 C 416 910 390 950 340 955 C 290 958 258 930 250 880 Z" transform="translate(0 14)" fill="#3C2717" opacity="0.55"/>
+  <path d="M 250 880 C 240 820 280 770 340 770 C 392 770 420 810 418 860 C 416 910 390 950 340 955 C 290 958 258 930 250 880 Z" fill="url(#pawLeft)"/>
+  <path d="M 298 900 C 294 870 316 852 334 852 C 352 852 374 870 370 900 C 368 922 350 930 334 922 C 318 930 300 922 298 900 Z" fill="#DDB58C"/>
+  <ellipse cx="288" cy="836" rx="15" ry="19" transform="rotate(-28 288 836)" fill="#DDB58C"/><ellipse cx="318" cy="810" rx="15" ry="19" transform="rotate(-10 318 810)" fill="#DDB58C"/><ellipse cx="352" cy="810" rx="15" ry="19" transform="rotate(10 352 810)" fill="#DDB58C"/><ellipse cx="382" cy="836" rx="15" ry="19" transform="rotate(28 382 836)" fill="#DDB58C"/>
+</svg>

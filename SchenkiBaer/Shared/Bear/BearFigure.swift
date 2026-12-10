@@ -87,6 +87,10 @@ nonisolated struct BearPose {
     var tongue: CGFloat = 0
     /// A sheet of paper, nearly folded into a paper hat, held in both paws at the belly, from 0 (none) to 1.
     var paperHatOpacity: CGFloat = 0
+    /// Turns the paws round, showing their palms with the pads instead of their backs, from 0 to 1.
+    var palms: CGFloat = 0
+    /// Eyes shut in delight, drawn as two arches curving up, like "^ ^", from 0 (open eyes) to 1.
+    var happyEyes: CGFloat = 0
 
     /// The bear without its present, paws resting on its belly.
     static let emptyPawed = BearPose(presentOpacity: 0)
@@ -123,7 +127,9 @@ nonisolated struct BearPose {
             hammerOpacity: hammerOpacity + other.hammerOpacity,
             bodyWiggle: bodyWiggle + other.bodyWiggle,
             tongue: tongue + other.tongue,
-            paperHatOpacity: paperHatOpacity + other.paperHatOpacity
+            paperHatOpacity: paperHatOpacity + other.paperHatOpacity,
+            palms: palms + other.palms,
+            happyEyes: happyEyes + other.happyEyes
         )
     }
 }
@@ -230,10 +236,12 @@ private struct BearHead: View {
                     .moved(y: pose.browLift + pose.browRightLift + 0.006 * pose.lookDown)
                     .opacity(turn > 0 ? farEyeOpacity : 1)
                 // Looking down, the eyes turn down, while the light they reflect stays nearly in place.
+                // Shut in delight, the eyes give way to arches (drawn in FaceDecorations).
+                let openEyes = Double(1 - min(1, pose.happyEyes))
                 eye(.bearEyeLeft, glints: .bearGlintsLeft, openness: pose.eyeOpenness * (1 - min(1, pose.wink)))
-                    .opacity(turn < 0 ? farEyeOpacity : 1)
+                    .opacity((turn < 0 ? farEyeOpacity : 1) * openEyes)
                 eye(.bearEyeRight, glints: .bearGlintsRight, openness: pose.eyeOpenness)
-                    .opacity(turn > 0 ? farEyeOpacity : 1)
+                    .opacity((turn > 0 ? farEyeOpacity : 1) * openEyes)
                 part(.bearCheeks)
                     .moved(y: -pose.squint)
                 FaceDecorations(pose: pose)
@@ -491,6 +499,21 @@ private struct FaceDecorations: View {
 
     var body: some View {
         Canvas { context, size in
+            if pose.happyEyes > 0 {
+                var arches = context
+                arches.opacity = Double(min(1, pose.happyEyes))
+                // Over each eye (centers 366 and 658, 424 in the head's box), as wide as it, curving up.
+                var path = Path()
+                for x in [366.0, 658.0] {
+                    let (startX, startY) = BearCanvas.head(x - 46, 440)
+                    let (topX, topY) = BearCanvas.head(x, 376)
+                    let (endX, endY) = BearCanvas.head(x + 46, 440)
+                    path.move(to: BearCanvas.point(startX, startY, in: size))
+                    path.addQuadCurve(to: BearCanvas.point(endX, endY, in: size), control: BearCanvas.point(topX, topY, in: size))
+                }
+                arches.stroke(path, with: .color(Color(red: 0x21 / 255, green: 0x1A / 255, blue: 0x16 / 255)),
+                              style: StrokeStyle(lineWidth: 18 * 0.62 / BearCanvas.size.width * size.width, lineCap: .round))
+            }
             if pose.blush > 0 {
                 var blushing = context
                 blushing.opacity = Double(min(1, pose.blush))
@@ -576,10 +599,19 @@ private struct BearPaw: View {
                 BearHammer()
                     .opacity(pose.hammerOpacity)
             }
-            Image(side == .left ? .bearPawLeft : .bearPawRight)
-                .resizable()
-                .scaledToFit()
-                .scaleEffect(paw.size * (1 + 0.16 * pose.reach), anchor: anchor)
+            ZStack {
+                Image(side == .left ? .bearPawLeft : .bearPawRight)
+                    .resizable()
+                    .scaledToFit()
+                // The palm has the paw's outline, so it covers its back completely.
+                if pose.palms > 0 {
+                    Image(side == .left ? .bearPalmLeft : .bearPalmRight)
+                        .resizable()
+                        .scaledToFit()
+                        .opacity(min(1, pose.palms))
+                }
+            }
+            .scaleEffect(paw.size * (1 + 0.16 * pose.reach), anchor: anchor)
         }
         // Paw and hammer turn as one, so the hammer stays firmly held.
         .rotationEffect(.degrees(paw.angle), anchor: anchor)

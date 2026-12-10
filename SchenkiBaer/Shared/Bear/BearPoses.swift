@@ -90,8 +90,24 @@ nonisolated enum BearPoseCatalog {
         return pose
     }()
 
+    /// Eyes shut in delight, a big smile, both paws held out to the sides, palms to the viewer, as in the
+    /// emoji 🤗.
+    static let openPaws: BearPose = {
+        var pose = BearPose.emptyPawed
+        pose.leftPaw = PawPose(dx: -150, dy: -260, angle: -18)
+        pose.rightPaw = PawPose(dx: 150, dy: -260, angle: 18)
+        pose.palms = 1
+        pose.reach = 0.5
+        pose.happyEyes = 1
+        pose.squint = 0.01
+        pose.browLift = -0.01
+        pose.headTilt = 3
+        return pose
+    }()
+
     static let all: [(String, BearPose)] = [
         ("0-clasped", clasped), ("1-rest", .emptyPawed), ("2-shrug", shrug), ("3-ponder", ponder), ("4-akimbo", akimbo),
         ("5-out-left", lookOutLeft), ("6-out-right", lookOutRight), ("7-salute", salute), ("8-wipe", wipe), ("9-blush", blush),
+        ("10-open-paws", openPaws),
     ]
 }

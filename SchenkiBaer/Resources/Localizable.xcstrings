@@ -1857,16 +1857,6 @@
         }
       }
     },
-    "Termine von selbst" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dates by Themselves"
-          }
-        }
-      }
-    },
     "Filtern und sortieren" : {
       "localizations" : {
         "en" : {
@@ -1913,16 +1903,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A few things are new. Swipe through, it won’t take long."
-          }
-        }
-      }
-    },
-    "Weihnachten, Ostern, Chanukka und die anderen Feiertage bekommen ihr nächstes Datum automatisch, Geburtstagsgeschenke den Geburtstag der beschenkten Person." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Christmas, Easter, Hanukkah and the other holidays get their next date automatically, and birthday gifts the birthday of the person receiving them."
           }
         }
       }
@@ -2049,6 +2029,26 @@
     },
     "%@ %@" : {
       "shouldTranslate" : false
+    },
+    "Termine ganz von selbst" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dates All by Themselves"
+          }
+        }
+      }
+    },
+    "Weihnachten, Chanukka, Zuckerfest und die anderen Feiertage bekommen ihr nächstes Datum automatisch, Geburtstagsgeschenke den Geburtstag der beschenkten Person." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Christmas, Hanukkah, Eid al-Fitr and the other holidays get their next date automatically, and birthday gifts the birthday of the person receiving them."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

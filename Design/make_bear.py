@@ -221,7 +221,43 @@ def bear_parts():
   <path d="M774 880 C784 820 744 770 684 770 C632 770 604 810 606 860 C608 910 634 950 684 955 C734 958 766 930 774 880 Z" fill="url(#pawRight)"/>
   <path d="M648 800 C624 812 612 832 610 852 M640 846 C620 858 610 878 612 898 M648 890 C630 902 624 922 628 940"
         fill="none" stroke="{CLAW}" stroke-width="11" stroke-linecap="round"/>"""
+    # The paws turned round, palms to the viewer: the same outline, a big pad and four toe beans instead of the
+    # claws. The app lays them over the paws when the bear shows its palms (BearPose.palms).
+    for name, mirrored in (("PalmLeft", False), ("PalmRight", True)):
+        parts[name] = palm(mirrored)
     return parts
+
+
+def palm(mirrored):
+    """The left paw's palm, or the right one's, mirrored around the bear's middle (x 512)."""
+    def x(value):
+        return 1024 - value if mirrored else value
+
+    def path(points):
+        """Absolute "M x y C x y x y x y … Z" with the x coordinates mirrored if need be."""
+        out, numbers = [], []
+        for token in points.split():
+            if token[0].isalpha():
+                out.append(token[0])
+                token = token[1:]
+                if not token:
+                    continue
+            numbers.append(float(token))
+            if len(numbers) == 2:
+                out.append(f"{x(numbers[0]):g} {numbers[1]:g}")
+                numbers = []
+        return " ".join(out)
+
+    outline = path("M250 880 C240 820 280 770 340 770 C392 770 420 810 418 860 C416 910 390 950 340 955 C290 958 258 930 250 880 Z")
+    pad = path("M298 900 C294 870 316 852 334 852 C352 852 374 870 370 900 C368 922 350 930 334 922 C318 930 300 922 298 900 Z")
+    toes = [(288, 836, -28), (318, 810, -10), (352, 810, 10), (382, 836, 28)]
+    beans = "".join(f'<ellipse cx="{x(cx)}" cy="{cy}" rx="15" ry="19" transform="rotate({-angle if mirrored else angle} {x(cx)} {cy})" fill="{MUZZLE}"/>'
+                    for cx, cy, angle in toes)
+    return f"""
+  <path d="{outline}" transform="translate(0 14)" fill="{FUR['deep']}" opacity="0.55"/>
+  <path d="{outline}" fill="url(#{'pawRight' if mirrored else 'pawLeft'})"/>
+  <path d="{pad}" fill="{MUZZLE}"/>
+  {beans}"""
 
 
 # The birthday bear: the head alone with a party hat, on a canvas with room above the ears for the hat.

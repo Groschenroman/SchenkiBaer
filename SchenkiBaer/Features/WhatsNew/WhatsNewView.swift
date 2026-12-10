@@ -91,7 +91,7 @@ struct WhatsNewView: View {
         var title: LocalizedStringResource {
             switch self {
             case .welcome: "Neu in SchenkiBär"
-            case .dates: "Termine von selbst"
+            case .dates: "Termine ganz von selbst"
             case .listOptions: "Filtern und sortieren"
             case .quantity: "Mehrere Stück"
             case .bear: "Mehr Bär"
@@ -104,7 +104,7 @@ struct WhatsNewView: View {
             case .welcome:
                 "Ein paar Dinge sind dazugekommen. Wisch dich durch, es dauert nicht lange."
             case .dates:
-                "Weihnachten, Ostern, Chanukka und die anderen Feiertage bekommen ihr nächstes Datum automatisch, Geburtstagsgeschenke den Geburtstag der beschenkten Person."
+                "Weihnachten, Chanukka, Zuckerfest und die anderen Feiertage bekommen ihr nächstes Datum automatisch, Geburtstagsgeschenke den Geburtstag der beschenkten Person."
             case .listOptions:
                 "Blende beliebige Status aus, sortiere nach dem nächsten Termin, nach Person oder nach Anlass, und zeig Geschenke und Personen als Liste oder als Kacheln. SchenkiBär merkt sich deine Wahl."
             case .quantity:
@@ -181,21 +181,44 @@ struct WhatsNewView: View {
                     }
                 }
             case .bear:
-                // The new scene at the end of the gift list, and the bear's poses for each status below it.
-                VStack(spacing: 12) {
-                    WrappingBearScene()
-                        .frame(maxHeight: .infinity)
-                    HStack(spacing: 8) {
-                        ForEach(GiftStatus.allCases) { status in
-                            StatusBear(status: status, framing: .upperBody)
-                                .frame(width: 44, height: 44)
-                                .background(StatusBackground(status: status))
-                                .clipShape(.rect(cornerRadius: 10))
+                // The bear in each status's pose, as on the cards of gifts without a photo: three, then two.
+                let statuses = Array(GiftStatus.allCases)
+                VStack(spacing: 10) {
+                    ForEach(statuses.chunked(into: 3), id: \.first) { row in
+                        HStack(spacing: 10) {
+                            ForEach(row) { status in
+                                // Smaller and without names at the largest text sizes, where the picture is lower.
+                                StatusTile(status: status, isSmall: dynamicTypeSize.isAccessibilitySize)
+                            }
                         }
                     }
                 }
+                .accessibilityHidden(true)
             case .reminders:
-                BearFigure(pose: BearPoseCatalog.salute)
+                BearFigure(pose: BearPoseCatalog.openPaws)
+            }
+        }
+
+        /// One status's bear on its color, with the status's name below.
+        private struct StatusTile: View {
+            let status: GiftStatus
+            var isSmall = false
+
+            var body: some View {
+                let size: CGFloat = isSmall ? 60 : 84
+                VStack(spacing: 4) {
+                    StatusBear(status: status, framing: .upperBody)
+                        .frame(width: size, height: size)
+                        .background(StatusBackground(status: status))
+                        .clipShape(.rect(cornerRadius: isSmall ? 10 : 14))
+                    if !isSmall {
+                        Text(status.title)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                    }
+                }
+                .frame(width: size)
             }
         }
 
