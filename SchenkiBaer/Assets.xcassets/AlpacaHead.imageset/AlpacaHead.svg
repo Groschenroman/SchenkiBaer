@@ -67,9 +67,7 @@
     </radialGradient>
   </defs>
   <!-- long woolly neck, from the body up to the head -->
-  <rect x="946" y="250" width="108" height="250" rx="54" fill="#EDDCC1"/>
-  <circle cx="948" cy="300" r="26" fill="#EDDCC1"/><circle cx="1052" cy="310" r="26" fill="#EDDCC1"/><circle cx="944" cy="360" r="26" fill="#EDDCC1"/><circle cx="1056" cy="370" r="26" fill="#EDDCC1"/><circle cx="946" cy="420" r="28" fill="#EDDCC1"/><circle cx="1054" cy="430" r="28" fill="#EDDCC1"/>
-  <rect x="1012" y="280" width="34" height="200" rx="17" fill="#D6BC96" opacity="0.6"/>
+  <rect x="946" y="250" width="108" height="250" rx="54" fill="#DFC9A7"/><circle cx="1052" cy="310" r="26" fill="#DFC9A7"/><circle cx="1056" cy="370" r="26" fill="#DFC9A7"/><circle cx="1054" cy="430" r="28" fill="#DFC9A7"/><rect x="946" y="250" width="90" height="250" rx="45.0" fill="#EDDCC1"/><circle cx="1034" cy="310" r="26" fill="#EDDCC1"/><circle cx="1038" cy="370" r="26" fill="#EDDCC1"/><circle cx="1036" cy="430" r="28" fill="#EDDCC1"/><circle cx="948" cy="300" r="26" fill="#EDDCC1"/><circle cx="944" cy="360" r="26" fill="#EDDCC1"/><circle cx="946" cy="420" r="28" fill="#EDDCC1"/>
   <!-- violet scarf where the neck meets the body, one end hanging down -->
   <path d="M930 452 C960 476 1040 476 1070 452 L1076 492 C1040 514 960 514 924 492 Z" fill="#6E3FA3"/>
   <path d="M1030 496 L1062 496 L1074 586 L1040 590 Z" fill="#56308A"/>

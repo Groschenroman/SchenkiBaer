@@ -66,16 +66,24 @@
       <stop offset="1" stop-color="#C4976E"/>
     </radialGradient>
   </defs>
-  <!-- two front legs, each on a split hoof, standing on the same floor as the bear's feet -->
-  <rect x="939" y="660" width="46" height="150" rx="23" fill="#D6BC96"/>
-  <rect x="945" y="680" width="18" height="118" rx="9" fill="#EDDCC1"/>
+  <!-- four legs, each on a split hoof: the hind ones behind, the front ones on the same floor as the bear's feet -->
+  <rect x="1089" y="640" width="46" height="156" rx="23" fill="#BC9F76"/>
+  <rect x="1095" y="660" width="18" height="134" rx="9" fill="#D6BC96"/>
+  <ellipse cx="1101" cy="797" rx="13" ry="9" fill="#4E3F36"/>
+  <ellipse cx="1123" cy="797" rx="13" ry="9" fill="#4E3F36"/>
+  <rect x="1149" y="640" width="46" height="156" rx="23" fill="#BC9F76"/>
+  <rect x="1155" y="660" width="18" height="134" rx="9" fill="#D6BC96"/>
+  <ellipse cx="1161" cy="797" rx="13" ry="9" fill="#4E3F36"/>
+  <ellipse cx="1183" cy="797" rx="13" ry="9" fill="#4E3F36"/>
+  <rect x="939" y="640" width="46" height="170" rx="23" fill="#D6BC96"/>
+  <rect x="945" y="660" width="18" height="148" rx="9" fill="#EDDCC1"/>
   <ellipse cx="951" cy="811" rx="13" ry="9" fill="#4E3F36"/>
   <ellipse cx="973" cy="811" rx="13" ry="9" fill="#4E3F36"/>
-  <rect x="1015" y="660" width="46" height="150" rx="23" fill="#D6BC96"/>
-  <rect x="1021" y="680" width="18" height="118" rx="9" fill="#EDDCC1"/>
+  <rect x="1015" y="640" width="46" height="170" rx="23" fill="#D6BC96"/>
+  <rect x="1021" y="660" width="18" height="148" rx="9" fill="#EDDCC1"/>
   <ellipse cx="1027" cy="811" rx="13" ry="9" fill="#4E3F36"/>
   <ellipse cx="1049" cy="811" rx="13" ry="9" fill="#4E3F36"/>
   <!-- woolly body: overlapping round tufts, the outer ones in shade -->
-  <circle cx="880" cy="600" r="105" fill="#D6BC96"/><circle cx="1120" cy="600" r="105" fill="#D6BC96"/><circle cx="900" cy="560" r="110" fill="#EDDCC1"/><circle cx="1000" cy="520" r="120" fill="#EDDCC1"/><circle cx="1100" cy="560" r="110" fill="#EDDCC1"/><circle cx="950" cy="616" r="112" fill="#EDDCC1"/><circle cx="1050" cy="616" r="112" fill="#EDDCC1"/><circle cx="1000" cy="636" r="104" fill="#EDDCC1"/>
+  <circle cx="880" cy="600" r="105" fill="#D6BC96"/><circle cx="1120" cy="600" r="105" fill="#D6BC96"/><circle cx="900" cy="560" r="110" fill="#EDDCC1"/><circle cx="1000" cy="520" r="120" fill="#EDDCC1"/><circle cx="1100" cy="560" r="110" fill="#EDDCC1"/><circle cx="950" cy="600" r="110" fill="#EDDCC1"/><circle cx="1050" cy="600" r="110" fill="#EDDCC1"/><circle cx="1000" cy="612" r="104" fill="#EDDCC1"/>
   <ellipse cx="1000" cy="500" rx="90" ry="30" fill="#BC9F76" opacity="0.45"/>
 </svg>

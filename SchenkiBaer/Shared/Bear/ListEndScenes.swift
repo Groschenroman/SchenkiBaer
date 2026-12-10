@@ -215,7 +215,7 @@ nonisolated private struct RibbonEnds: Shape {
 
 /// Below the people: the bear and an alpaca at a café table, looking at a sketch of a present. Once in view,
 /// the bear taps the sketch and looks up at the alpaca, which nods twice; then both look at the sketch again.
-/// Steam keeps rising from the cups.
+/// Steam keeps rising from the cups, swaying.
 struct CafeScene: View {
     @State private var bearBlinks = LivelyBear.naturalBlinks(after: Self.bearScript.duration)
     @State private var alpacaBlinks = [2.9] + LivelyBear.naturalBlinks(after: Self.alpacaScript.duration + 0.8)
@@ -299,9 +299,11 @@ struct CafeScene: View {
     private static let neckBase = UnitPoint(x: 1000 / 1400, y: 470 / 880)
     /// The middle of the alpaca's eyes, where they close to blink.
     private static let eyeLine = UnitPoint(x: 1000 / 1400, y: 228 / 880)
-    /// Steam rises this far, in canvas units, while it fades in and out, every this many seconds.
-    private static let steamRise: CGFloat = 36
-    private static let steamPeriod: TimeInterval = 2.6
+    /// How high the steam rises, in canvas units, the length of one of its bends, and how long a bend takes
+    /// to travel that far up.
+    private static let steamRise: CGFloat = 84
+    private static let steamWave: CGFloat = 60
+    private static let steamPeriod: TimeInterval = 1.8
 
     var body: some View {
         SceneClock { time in
@@ -337,25 +339,44 @@ struct CafeScene: View {
                 layer(.cafeTable)
                 layer(.cafeCups)
                 layer(.cafeSketch)
-                steam(time: time, unit: unit)
+                steam(time: time)
             }
         }
     }
 
-    /// Still, the steam as drawn. Moving, two puffs of it rise and fade by turns, so there's always some.
-    @ViewBuilder
-    private func steam(time: TimeInterval?, unit: CGFloat) -> some View {
-        if let time {
-            ForEach(0..<2, id: \.self) { puff in
-                let phase = (time / Self.steamPeriod + Double(puff) / 2).truncatingRemainder(dividingBy: 1)
-                layer(.cafeSteam)
-                    .offset(y: (Self.steamRise / 2 - Self.steamRise * phase) * unit)
-                    .opacity(sin(phase * .pi))
+    /// Wisps of steam above the cups. Moving, their bends travel upward, so they sway as they rise.
+    private func steam(time: TimeInterval?) -> some View {
+        Canvas { context, size in
+            let scale = size.width / SceneCanvas.cafe.size.width
+            for (index, base) in Self.steamBases.enumerated() {
+                // Each wisp a little out of step with the others.
+                let phase = (time ?? 0) / Self.steamPeriod * 2 * .pi + Double(index) * 1.7
+                var wisp = Path()
+                let steps = 24
+                for step in 0...steps {
+                    let rise = CGFloat(step) / CGFloat(steps) * Self.steamRise
+                    // Wider bends further up, as steam spreads.
+                    let amplitude = 4 + 8 * rise / Self.steamRise
+                    let x = base.x + amplitude * sin(rise / Self.steamWave * 2 * .pi - phase)
+                    let point = CGPoint(x: x * scale, y: (base.y - rise) * scale)
+                    if step == 0 { wisp.move(to: point) } else { wisp.addLine(to: point) }
+                }
+                // Faint where it leaves the cup, clearest a little above, gone at the top.
+                let shading = GraphicsContext.Shading.linearGradient(
+                    Gradient(stops: [.init(color: .white.opacity(0.15), location: 0),
+                                     .init(color: .white.opacity(0.6), location: 0.3),
+                                     .init(color: .white.opacity(0), location: 1)]),
+                    startPoint: CGPoint(x: base.x * scale, y: base.y * scale),
+                    endPoint: CGPoint(x: base.x * scale, y: (base.y - Self.steamRise) * scale))
+                context.stroke(wisp, with: shading, style: StrokeStyle(lineWidth: 9 * scale, lineCap: .round, lineJoin: .round))
             }
-        } else {
-            layer(.cafeSteam)
         }
+        .allowsHitTesting(false)
     }
+
+    /// Where the wisps start: two above the bear's mug, two above the alpaca's cup.
+    private static let steamBases = [CGPoint(x: 404, y: 486), CGPoint(x: 436, y: 482),
+                                     CGPoint(x: 966, y: 512), CGPoint(x: 996, y: 508)]
 }
 
 /// How the alpaca's head moves: `tilt` in degrees around the base of its neck, `nod` how far the head dips,

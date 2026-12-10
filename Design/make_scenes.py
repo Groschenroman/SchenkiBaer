@@ -47,6 +47,8 @@ COFFEE = "#5A3A22"
 WOOL = "#EDDCC1"
 WOOL_SHADE = "#D6BC96"
 WOOL_DEEP = "#BC9F76"
+# Shade on the neck: WOOL_SHADE at 60 % over WOOL, opaque so overlapping tufts don't double it.
+NECK_SHADE = "#DFC9A7"
 FACE = "#F8EEDF"
 MUZZLE = "#FFF8EE"
 ALPACA_DARK = "#4E3F36"
@@ -97,35 +99,45 @@ def wrap_layers():
 
 
 def alpaca_layers():
-    """The alpaca, seated behind the table on the right: body, head on its long neck (apart, to nod) and eyes
+    """The alpaca, standing behind the table on the right: body, head on its long neck (apart, to nod) and eyes
     (apart, to blink). The neck grows from (1000, 470); the head is centered near (1000, 220)."""
     layers = {}
     wool = "".join(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{fill}"/>' for cx, cy, r, fill in [
         (880, 600, 105, WOOL_SHADE), (1120, 600, 105, WOOL_SHADE),
         (900, 560, 110, WOOL), (1000, 520, 120, WOOL), (1100, 560, 110, WOOL),
-        (950, 616, 112, WOOL), (1050, 616, 112, WOOL), (1000, 636, 104, WOOL),
+        (950, 600, 110, WOOL), (1050, 600, 110, WOOL), (1000, 612, 104, WOOL),
     ])
-    legs = "".join(f"""
-  <rect x="{cx - 23}" y="660" width="46" height="150" rx="23" fill="{WOOL_SHADE}"/>
-  <rect x="{cx - 17}" y="680" width="18" height="118" rx="9" fill="{WOOL}"/>
-  <ellipse cx="{cx - 11}" cy="811" rx="13" ry="9" fill="{ALPACA_DARK}"/>
-  <ellipse cx="{cx + 11}" cy="811" rx="13" ry="9" fill="{ALPACA_DARK}"/>""" for cx in (962, 1038))
+    def leg(cx, sole, fill, front):
+        return f"""
+  <rect x="{cx - 23}" y="640" width="46" height="{sole - 650}" rx="23" fill="{fill}"/>
+  <rect x="{cx - 17}" y="660" width="18" height="{sole - 672}" rx="9" fill="{front}"/>
+  <ellipse cx="{cx - 11}" cy="{sole - 9}" rx="13" ry="9" fill="{ALPACA_DARK}"/>
+  <ellipse cx="{cx + 11}" cy="{sole - 9}" rx="13" ry="9" fill="{ALPACA_DARK}"/>"""
+    # The hind legs stand a little further back, so their hooves end a little higher, and lie in shade.
+    hind_legs = leg(1112, 806, WOOL_DEEP, WOOL_SHADE) + leg(1172, 806, WOOL_DEEP, WOOL_SHADE)
+    legs = leg(962, 820, WOOL_SHADE, WOOL) + leg(1038, 820, WOOL_SHADE, WOOL)
     layers["AlpacaBody"] = f"""
-  <!-- two front legs, each on a split hoof, standing on the same floor as the bear's feet -->{legs}
+  <!-- four legs, each on a split hoof: the hind ones behind, the front ones on the same floor as the bear's feet -->{hind_legs}{legs}
   <!-- woolly body: overlapping round tufts, the outer ones in shade -->
   {wool}
   <ellipse cx="1000" cy="500" rx="90" ry="30" fill="{WOOL_DEEP}" opacity="0.45"/>"""
-    tufts = "".join(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{WOOL}"/>' for cx, cy, r in [
-        (948, 300, 26), (1052, 310, 26), (944, 360, 26), (1056, 370, 26), (946, 420, 28), (1054, 430, 28),
-    ])
+    left_tufts = [(948, 300, 26), (944, 360, 26), (946, 420, 28)]
+    right_tufts = [(1052, 310, 26), (1056, 370, 26), (1054, 430, 28)]
+    def circles(tufts, fill, dx=0):
+        return "".join(f'<circle cx="{cx + dx}" cy="{cy}" r="{r}" fill="{fill}"/>' for cx, cy, r in tufts)
+    # The right side of the neck lies in shade. The shade follows the tufts' bulges: the whole neck is drawn
+    # in shade, then again in light wool with its right tufts moved left, which leaves a wavy band of shade.
+    shade = 18
+    neck = (f'<rect x="946" y="250" width="108" height="250" rx="54" fill="{NECK_SHADE}"/>'
+            + circles(right_tufts, NECK_SHADE)
+            + f'<rect x="946" y="250" width="{108 - shade}" height="250" rx="{(108 - shade) / 2}" fill="{WOOL}"/>'
+            + circles(right_tufts, WOOL, -shade) + circles(left_tufts, WOOL))
     topknot = "".join(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{WOOL}"/>' for cx, cy, r in [
         (960, 150, 34), (1000, 132, 38), (1040, 150, 34), (980, 172, 30), (1022, 172, 30),
     ])
     layers["AlpacaHead"] = f"""
   <!-- long woolly neck, from the body up to the head -->
-  <rect x="946" y="250" width="108" height="250" rx="54" fill="{WOOL}"/>
-  {tufts}
-  <rect x="1012" y="280" width="34" height="200" rx="17" fill="{WOOL_SHADE}" opacity="0.6"/>
+  {neck}
   <!-- violet scarf where the neck meets the body, one end hanging down -->
   <path d="M930 452 C960 476 1040 476 1070 452 L1076 492 C1040 514 960 514 924 492 Z" fill="{VIOLET}"/>
   <path d="M1030 496 L1062 496 L1074 586 L1040 590 Z" fill="{VIOLET_DARK}"/>
@@ -178,13 +190,15 @@ def smiling_eye(cx, cy, rx=15, ry=18, cheek_rx=26, cheek_ry=14, cut=10):
 
 def cafe_layers():
     """The café: a lamp above, the table in front of bear and alpaca, a sketch of a present between their
-    cups, and steam rising from them."""
+    cups. The steam rising from the cups is drawn by the app (CafeSteam in ListEndScenes.swift), so it can
+    sway."""
     layers = {}
     # A warm wall behind the two, see-through so it suits light and dark mode: it sets the cream alpaca apart
     # from the light background.
+    # It ends halfway down the table's pedestal, so the feet stand below it, as on a floor.
     layers["CafeWall"] = f"""
-  <rect x="150" y="40" width="1100" height="790" rx="120" fill="{FUR['light']}" opacity="0.13"/>
-  <rect x="150" y="40" width="1100" height="790" rx="120" fill="none" stroke="{FUR['light']}" stroke-opacity="0.12" stroke-width="10"/>"""
+  <rect x="150" y="40" width="1100" height="714" rx="120" fill="{FUR['light']}" opacity="0.13"/>
+  <rect x="150" y="40" width="1100" height="714" rx="120" fill="none" stroke="{FUR['light']}" stroke-opacity="0.12" stroke-width="10"/>"""
     layers["CafeLamp"] = f"""
   <!-- a pendant lamp: cord, honey shade, and its warm light -->
   <!-- the glow stays inside the canvas, or its top would be cut off straight -->
@@ -243,13 +257,6 @@ def cafe_layers():
   <path d="M930 526 L1030 526 C1030 560 1010 580 980 580 C950 580 930 560 930 526 Z" fill="{VIOLET_LIGHT}"/>
   <path d="M996 526 L1030 526 C1030 556 1016 576 996 579 Z" fill="{VIOLET}"/>
   <ellipse cx="980" cy="526" rx="50" ry="11" fill="{COFFEE}"/>"""
-    layers["CafeSteam"] = f"""
-  <g fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" opacity="0.55">
-    <path d="M404 480 C390 456 418 440 404 414"/>
-    <path d="M436 476 C422 452 450 436 436 410"/>
-    <path d="M966 506 C952 482 980 466 966 440"/>
-    <path d="M996 502 C982 478 1010 462 996 436"/>
-  </g>"""
     return layers
 
 
@@ -298,4 +305,4 @@ if __name__ == "__main__":
     elif out == "cafe":
         c, a = cafe_layers(), alpaca_layers()
         print(svg(CAFE_VIEWBOX, c["CafeWall"] + c["CafeLamp"] + a["AlpacaBody"] + a["AlpacaHead"] + a["AlpacaEyes"] + bear_at(CAFE_BEAR)
-                  + c["CafeTable"] + c["CafeCups"] + c["CafeSketch"] + c["CafeSteam"]))
+                  + c["CafeTable"] + c["CafeCups"] + c["CafeSketch"]))

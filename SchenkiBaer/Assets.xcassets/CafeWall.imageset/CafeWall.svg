@@ -66,6 +66,6 @@
       <stop offset="1" stop-color="#C4976E"/>
     </radialGradient>
   </defs>
-  <rect x="150" y="40" width="1100" height="790" rx="120" fill="#835939" opacity="0.13"/>
-  <rect x="150" y="40" width="1100" height="790" rx="120" fill="none" stroke="#835939" stroke-opacity="0.12" stroke-width="10"/>
+  <rect x="150" y="40" width="1100" height="714" rx="120" fill="#835939" opacity="0.13"/>
+  <rect x="150" y="40" width="1100" height="714" rx="120" fill="none" stroke="#835939" stroke-opacity="0.12" stroke-width="10"/>
 </svg>
