@@ -26,6 +26,8 @@ struct SettingsView: View {
                     Text("„Automatisch“ folgt der Einstellung deines iPhones.")
                 }
 
+                ReminderSettingsSection()
+
                 Section {
                     Button("Anlässe verwalten", systemImage: "arrow.up.arrow.down") {
                         isManagingOccasions = true

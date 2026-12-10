@@ -7,6 +7,8 @@ struct ContentView: View {
     /// How far the current tab's page is moved sideways while swiping to the neighboring tab.
     @State private var slide: CGFloat = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.modelContext) private var modelContext
 
     var body: some View {
         GeometryReader { geometry in
@@ -32,6 +34,12 @@ struct ContentView: View {
         .onAppear {
             if BearStageView.heldTime != nil {
                 bearStage.play(.blush)
+            }
+        }
+        // Coming to the front, the reminders catch up with the date; going to the back, with the changes made.
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .inactive {
+                Task { await ReminderScheduler.refresh(in: modelContext) }
             }
         }
     }

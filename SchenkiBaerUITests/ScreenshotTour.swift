@@ -176,4 +176,34 @@ final class ScreenshotTour: XCTestCase {
             app.terminate()
         }
     }
+
+    /// The reminder settings, switched on by a launch argument so iOS doesn't ask for permission. Skipped like
+    /// the tour; run alone with `-only-testing:SchenkiBaerUITests/ScreenshotTour/testReminderSettings`.
+    @MainActor
+    func testReminderSettings() throws {
+        guard let folder = ProcessInfo.processInfo.environment["SCREENSHOT_DIR"] else {
+            throw XCTSkip("Set TEST_RUNNER_SCREENSHOT_DIR to take screenshots.")
+        }
+        for appearance in ["dark", "light"] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-uiTesting", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE", "-appearance", appearance,
+                                   "-remindersEnabled", "YES"]
+            app.launch()
+            func shoot(_ name: String) throws {
+                Thread.sleep(forTimeInterval: 1)
+                let url = URL(filePath: folder).appending(path: "\(appearance)-reminders-\(name).png")
+                try XCUIScreen.main.screenshot().pngRepresentation.write(to: url)
+            }
+            app.buttons["Einstellungen"].tap()
+            try shoot("1-settings")
+            app.staticTexts["Zeitpunkt"].tap()
+            try shoot("2-lead-time")
+            app.buttons["2 Wochen vorher"].tap()
+            app.staticTexts["Anlässe"].firstMatch.tap()
+            try shoot("3-occasions")
+            app.swipeUp()
+            try shoot("4-occasions-bottom")
+            app.terminate()
+        }
+    }
 }
