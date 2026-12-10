@@ -83,6 +83,10 @@ nonisolated struct BearPose {
     var hammerOpacity: CGFloat = 0
     /// Rocks the whole bear from its feet, in degrees.
     var bodyWiggle: Double = 0
+    /// The tip of the tongue poking up out of the corner of the mouth, as when concentrating, from 0 to 1.
+    var tongue: CGFloat = 0
+    /// A sheet of paper, nearly folded into a paper hat, held in both paws at the belly, from 0 (none) to 1.
+    var paperHatOpacity: CGFloat = 0
 
     /// The bear without its present, paws resting on its belly.
     static let emptyPawed = BearPose(presentOpacity: 0)
@@ -117,7 +121,9 @@ nonisolated struct BearPose {
             leftPaw: leftPaw.adding(other.leftPaw),
             rightPaw: rightPaw.adding(other.rightPaw),
             hammerOpacity: hammerOpacity + other.hammerOpacity,
-            bodyWiggle: bodyWiggle + other.bodyWiggle
+            bodyWiggle: bodyWiggle + other.bodyWiggle,
+            tongue: tongue + other.tongue,
+            paperHatOpacity: paperHatOpacity + other.paperHatOpacity
         )
     }
 }
@@ -155,6 +161,11 @@ struct BearFigure: View {
                     .scaleEffect(pose.presentScale * (1 + 0.16 * pose.reach), anchor: Anchor.present)
                     .moved(y: pose.handsLift + pose.presentFloat - 0.03 * pose.reach)
                     .opacity(pose.presentOpacity)
+                if pose.paperHatOpacity > 0 {
+                    PaperHat()
+                        .moved(y: pose.handsLift)
+                        .opacity(pose.paperHatOpacity)
+                }
                 BearPaw(side: .left, pose: pose)
                 BearPaw(side: .right, pose: pose)
             }
@@ -234,6 +245,11 @@ private struct BearHead: View {
                 part(.bearMuzzle)
                 // Nose and mouth change shape as the head turns, from the front ones to the profile ones.
                 SnoutNose(profile: profile, facingRight: turn >= 0)
+                // The tongue behind the mouth's line, so it seems to come out of it.
+                if pose.tongue > 0 {
+                    Tongue()
+                        .scaleEffect(1.25 * pose.tongue, anchor: Self.mouthCorner)
+                }
                 SnoutMouth(profile: profile, facingRight: turn >= 0)
                     .scaleEffect(x: 1 - 0.25 * abs(pose.mouthTwist), anchor: Self.mouth)
                     .rotationEffect(.degrees(22 * pose.mouthTwist), anchor: Self.mouth)
@@ -247,6 +263,11 @@ private struct BearHead: View {
 
     /// The middle of the mouth, which it twists around.
     private static let mouth = BearCanvas.unitPoint(512, 437)
+    /// The right corner of the mouth (566, 622 in the head's box), where the tongue comes out.
+    private static let mouthCorner: UnitPoint = {
+        let (x, y) = BearCanvas.head(552, 640)
+        return BearCanvas.unitPoint(x, y)
+    }()
 
     private func eye(_ resource: ImageResource, glints: ImageResource, openness: CGFloat) -> some View {
         let anchor = UnitPoint(x: 0.5, y: 0.245)
@@ -374,6 +395,93 @@ nonisolated private enum SnoutGeometry {
     static func quad(_ p0: CGPoint, _ p1: CGPoint, _ p2: CGPoint, _ t: CGFloat) -> CGPoint {
         let u = 1 - t
         return CGPoint(x: u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x, y: u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y)
+    }
+}
+
+/// The tip of the tongue, poking up and out of the right corner of the mouth: concentrating hard. Drawn in the
+/// head's 1024 box (see BEAR_HEAD in make_bear.py).
+private struct Tongue: View {
+    var body: some View {
+        Canvas { context, size in
+            func point(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
+                let (cx, cy) = BearCanvas.head(x, y)
+                return BearCanvas.point(cx, cy, in: size)
+            }
+            let scale = size.width / BearCanvas.size.width * 0.62
+            var tongue = Path()
+            tongue.move(to: point(530, 654))
+            tongue.addCurve(to: point(586, 596), control1: point(526, 626), control2: point(552, 594))
+            tongue.addCurve(to: point(600, 640), control1: point(612, 598), control2: point(616, 622))
+            tongue.addCurve(to: point(530, 654), control1: point(586, 656), control2: point(556, 666))
+            tongue.closeSubpath()
+            context.fill(tongue, with: .color(Color(red: 0xE8 / 255, green: 0x7A / 255, blue: 0x8E / 255)))
+            context.stroke(tongue, with: .color(Color(red: 0x2A / 255, green: 0x21 / 255, blue: 0x1D / 255)),
+                           style: StrokeStyle(lineWidth: 10 * scale, lineJoin: .round))
+            // The groove down its middle.
+            var groove = Path()
+            groove.move(to: point(560, 640))
+            groove.addQuadCurve(to: point(586, 612), control: point(568, 620))
+            context.stroke(groove, with: .color(Color(red: 0xC2 / 255, green: 0x4E / 255, blue: 0x66 / 255)),
+                           style: StrokeStyle(lineWidth: 7 * scale, lineCap: .round))
+        }
+        .allowsHitTesting(false)
+    }
+}
+
+/// A sheet of paper, nearly folded into a paper hat: the peaked front with its printed lines and the brim's
+/// left half folded up, its right half still hanging down unfolded. Held in both paws at the belly; drawn on
+/// the bear's canvas, behind the paws, which hold its ends.
+private struct PaperHat: View {
+    var body: some View {
+        Canvas { context, size in
+            func point(_ x: CGFloat, _ y: CGFloat) -> CGPoint { BearCanvas.point(x, y, in: size) }
+            let unit = size.width / BearCanvas.size.width
+            let paper = Color(red: 0xFB / 255, green: 0xF7 / 255, blue: 0xEF / 255)
+            let shade = Color(red: 0xE4 / 255, green: 0xDA / 255, blue: 0xC8 / 255)
+            let crease = Color(red: 0xB9 / 255, green: 0xAD / 255, blue: 0x9C / 255)
+            let edge = Color(red: 0x8A / 255, green: 0x7E / 255, blue: 0x70 / 255)
+            func polygon(_ points: [(CGFloat, CGFloat)]) -> Path {
+                var path = Path()
+                path.addLines(points.map { point($0.0, $0.1) })
+                path.closeSubpath()
+                return path
+            }
+            // The back half, peeking out beside the front one's peak.
+            let back = polygon([(318, 872), (520, 628), (714, 872)])
+            // The front: a tall triangle up to the peak.
+            let front = polygon([(300, 884), (500, 636), (708, 884)])
+            // The brim folded up along the bottom, its left half done...
+            let brim = polygon([(290, 830), (516, 830), (516, 906), (298, 906)])
+            // ...its right half still hanging down flat, not yet folded up.
+            let flap = polygon([(516, 900), (690, 900), (672, 986), (528, 976)])
+            let style = StrokeStyle(lineWidth: 5 * unit, lineJoin: .round)
+            context.fill(back, with: .color(shade))
+            context.stroke(back, with: .color(edge), style: style)
+            context.fill(front, with: .color(paper))
+            context.stroke(front, with: .color(edge), style: style)
+            // Printed lines, as on a page of a newspaper, and the fold down the middle.
+            var print = Path()
+            for (y, half) in [(716.0, 40.0), (748, 66), (780, 92), (812, 118)] {
+                print.move(to: point(500 - half, y))
+                print.addLine(to: point(500 - 8, y))
+                print.move(to: point(500 + 8, y))
+                print.addLine(to: point(500 + half, y))
+            }
+            context.stroke(print, with: .color(crease.opacity(0.7)), style: StrokeStyle(lineWidth: 7 * unit, lineCap: .round))
+            var fold = Path()
+            fold.move(to: point(500, 652))
+            fold.addLine(to: point(500, 828))
+            context.stroke(fold, with: .color(crease), style: StrokeStyle(lineWidth: 4 * unit, lineCap: .round))
+            context.fill(flap, with: .color(shade))
+            context.stroke(flap, with: .color(edge), style: style)
+            context.fill(brim, with: .color(paper))
+            context.stroke(brim, with: .color(edge), style: style)
+            var brimFold = Path()
+            brimFold.move(to: point(298, 846))
+            brimFold.addLine(to: point(512, 846))
+            context.stroke(brimFold, with: .color(crease), style: StrokeStyle(lineWidth: 4 * unit, lineCap: .round))
+        }
+        .allowsHitTesting(false)
     }
 }
 

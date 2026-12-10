@@ -7,12 +7,16 @@ struct GiftRow: View {
     var showsRecipient = true
     /// Single-line texts and no price, for when the status buttons squeeze the row.
     var isCompact = false
+    /// Off on a card, which shows the photo or the bear itself, along its whole left edge.
+    var showsThumbnail = true
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ScaledMetric(relativeTo: .caption) private var statusIconSize: CGFloat = 11
 
     var body: some View {
         HStack(spacing: 12) {
-            GiftThumbnail(gift: gift)
+            if showsThumbnail {
+                GiftThumbnail(gift: gift)
+            }
 
             VStack(alignment: .leading, spacing: 2) {
                 title

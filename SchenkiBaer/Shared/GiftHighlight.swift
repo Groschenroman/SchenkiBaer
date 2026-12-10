@@ -1,8 +1,8 @@
 import SwiftUI
 
 /// The soft background that sets gifts not given yet apart from given ones: two tints from the app's warm
-/// palette, flowing into the card's color, with a thin border in the accent color. Each gift has its own mix,
-/// the same every time, picked by `seed`.
+/// palette, flowing into the card's color; `border(cornerRadius:)` adds a thin border in the accent color.
+/// Each gift has its own mix, the same every time, picked by `seed`.
 struct GiftHighlight: View {
     let seed: UInt64
     var cornerRadius: CGFloat = 18
@@ -25,9 +25,21 @@ struct GiftHighlight: View {
         MeshGradient(width: 3, height: 3, points: mix.points, colors: mix.slots.map(color))
             .background(Color.cardBackground)
             .clipShape(shape)
-            .overlay {
-                shape.strokeBorder(Color.accentColor.opacity(colorScheme == .dark ? 0.35 : 0.25), lineWidth: 1)
-            }
+    }
+
+    /// The thin accent border, drawn over whatever the card shows, so it also runs around a photo at its edge.
+    static func border(cornerRadius: CGFloat) -> some View {
+        Border(cornerRadius: cornerRadius)
+    }
+
+    private struct Border: View {
+        let cornerRadius: CGFloat
+        @Environment(\.colorScheme) private var colorScheme
+
+        var body: some View {
+            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                .strokeBorder(Color.accentColor.opacity(colorScheme == .dark ? 0.35 : 0.25), lineWidth: 1)
+        }
     }
 
     /// The tint in one of the mesh's nine points, or the card's own color when `nil`.

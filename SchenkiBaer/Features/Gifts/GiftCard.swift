@@ -1,29 +1,50 @@
 import SwiftData
 import SwiftUI
 
-/// A gift in the gift list: the row with its photo or status icon, on a card of its own.
+/// A gift in the gift list, on a card of its own: its photo, or the bear in its status's pose, along the
+/// whole left edge, and the row's texts beside it.
 struct GiftCard: View {
     let gift: Gift
     /// Single-line texts and no price, for when the status buttons squeeze the card.
     var isCompact = false
 
+    /// How wide the photo or bear is; it's as high as the card.
+    private static let thumbnailWidth: CGFloat = 84
+    private static let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
+
     var body: some View {
         // Only the background changes with the status, so the row keeps its identity and the status icon's
         // animation plays out.
-        GiftRow(gift: gift, isCompact: isCompact)
-            .padding(12)
-            .background {
-                // Plain while squeezed by the status buttons too: the status line then moves into the tints.
-                if gift.status == .given || isCompact {
-                    RoundedRectangle(cornerRadius: 18, style: .continuous)
-                        .fill(Color.cardBackground)
-                } else {
-                    // Not given yet: a soft gradient of its own, so the open gifts stand out.
-                    GiftHighlight(seed: gift.highlightSeed)
-                        .transition(.opacity)
-                }
+        HStack(spacing: 0) {
+            GiftThumbnail(gift: gift, size: nil)
+                .frame(width: Self.thumbnailWidth)
+                .frame(maxHeight: .infinity)
+            GiftRow(gift: gift, isCompact: isCompact, showsThumbnail: false)
+                .padding(12)
+        }
+        // As high as the texts need; the thumbnail stretches to it.
+        .fixedSize(horizontal: false, vertical: true)
+        .background {
+            // Plain while squeezed by the status buttons too: the status line then moves into the tints.
+            if isHighlighted {
+                // Not given yet: a soft gradient of its own, so the open gifts stand out.
+                GiftHighlight(seed: gift.highlightSeed)
+                    .transition(.opacity)
+            } else {
+                Self.shape.fill(Color.cardBackground)
             }
+        }
+        .clipShape(Self.shape)
+        // The highlight's border goes around the thumbnail too.
+        .overlay {
+            if isHighlighted {
+                GiftHighlight.border(cornerRadius: 18)
+                    .transition(.opacity)
+            }
+        }
     }
+
+    private var isHighlighted: Bool { gift.status != .given && !isCompact }
 }
 
 /// The top of the page of a gift without a photo: the whole bear in its status's pose, on its status's color.
