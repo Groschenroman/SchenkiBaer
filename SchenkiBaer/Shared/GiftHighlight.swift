@@ -57,14 +57,11 @@ struct GiftHighlight: View {
         var random = SplitMix64(seed: seed)
         let first = Int(random.next() % UInt64(palette.count))
         let second = (first + 1 + Int(random.next() % UInt64(palette.count - 1))) % palette.count
-        // Only along the top and the right edge, behind the title and the price: the gray status line at the
-        // bottom left stays on the card's plain color, where it reads well. The two tints don't touch.
-        let spots = [0, 1, 2, 5, 8]
-        let start = Int(random.next() % 3)
-        let gap = 2 + Int(random.next() % UInt64(spots.count - start - 2))
+        // Both along the right edge, at the top and in the middle, behind the end of the title and the price:
+        // the gray lines further left stay on the card's plain color, where they read well.
         var slots = [Int?](repeating: nil, count: 9)
-        slots[spots[start]] = first
-        slots[spots[start + gap]] = second
+        slots[2] = first
+        slots[5] = second
         func jitter() -> Float { Float(random.next() % 1000) / 1000 * 0.3 - 0.15 }
         let points: [SIMD2<Float>] = [
             [0, 0], [0.5, 0], [1, 0],

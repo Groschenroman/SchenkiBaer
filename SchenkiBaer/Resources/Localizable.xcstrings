@@ -1767,16 +1767,6 @@
         }
       }
     },
-    "SchenkiBär erinnert dich um 9 Uhr an alle Geburtstage und an Anlässe mit Datum, für die noch Geschenke offen sind." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "At 9 a.m., SchenkiBär reminds you of every birthday and of dated occasions with gifts still open."
-          }
-        }
-      }
-    },
     "Mitteilungen sind ausgeschaltet" : {
       "localizations" : {
         "en" : {
@@ -1937,16 +1927,6 @@
         }
       }
     },
-    "Blende beliebige Status aus und sortiere nach dem nächsten Termin, nach Person oder nach Anlass. SchenkiBär merkt sich deine Wahl." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hide any statuses and sort by next date, by person or by occasion. SchenkiBär remembers your choice."
-          }
-        }
-      }
-    },
     "Drei Paar Socken? Gib eine Menge an, und SchenkiBär rechnet den Gesamtpreis aus." : {
       "localizations" : {
         "en" : {
@@ -1963,16 +1943,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gifts without a photo show the bear in the pose of their status, open gifts glow softly, and a little scene waits at the end of the lists."
-          }
-        }
-      }
-    },
-    "SchenkiBär kann dich an Geburtstage und Anlässe erinnern, eine Woche vorher um 9 Uhr. Den Zeitpunkt und die Anlässe wählst du in den Einstellungen." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SchenkiBär can remind you of birthdays and occasions, a week ahead at 9 a.m. You choose when and for which occasions in Settings."
           }
         }
       }
@@ -2006,6 +1976,79 @@
           }
         }
       }
+    },
+    "Uhrzeit" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time"
+          }
+        }
+      }
+    },
+    "SchenkiBär erinnert dich an alle Geburtstage und an Anlässe mit Datum, für die noch Geschenke offen sind." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SchenkiBär reminds you of every birthday and of dated occasions with gifts still open."
+          }
+        }
+      }
+    },
+    "SchenkiBär kann dich an Geburtstage und Anlässe erinnern, zum Beispiel eine Woche vorher um 10 Uhr. Wann genau und für welche Anlässe, wählst du in den Einstellungen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SchenkiBär can remind you of birthdays and occasions, say a week ahead at 10 a.m. You choose exactly when, and for which occasions, in Settings."
+          }
+        }
+      }
+    },
+    "Blende beliebige Status aus, sortiere nach dem nächsten Termin, nach Person oder nach Anlass, und zeig Geschenke und Personen als Liste oder als Kacheln. SchenkiBär merkt sich deine Wahl." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide any statuses, sort by next date, by person or by occasion, and show gifts and people as a list or as tiles. SchenkiBär remembers your choice."
+          }
+        }
+      }
+    },
+    "Als Kacheln anzeigen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show as Tiles"
+          }
+        }
+      }
+    },
+    "Als Liste anzeigen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show as List"
+          }
+        }
+      }
+    },
+    "Lange drücken, um den Status zu ändern oder zu löschen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touch and hold to change the status or delete"
+          }
+        }
+      }
+    },
+    "%@ %@" : {
+      "shouldTranslate" : false
     }
   },
   "version" : "1.0"

@@ -10,6 +10,8 @@ struct PersonListView: View {
     @State private var navigation = RouteNavigation()
     @State private var isAddingPerson = false
     @State private var personToDelete: Person?
+    @AppStorage(ListLayout.peopleKey) private var layout = ListLayout.list
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var visiblePeople: [Person] {
         Person.sorted(people.filter { $0.matches(searchText: searchText) }, by: sortOrder)
@@ -18,22 +20,9 @@ struct PersonListView: View {
     var body: some View {
         NavigationStack(path: navigation.pathBinding) {
             List {
-                ForEach(visiblePeople) { person in
-                    NavigationLink(value: Route.person(person)) {
-                        PersonRow(person: person)
-                            // Stretched, so every card is as wide as the list.
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .card()
-                    }
-                    .navigationLinkIndicatorVisibility(.hidden)
-                    .cardRow()
-                    .swipeActions {
-                        // No destructive role: that would remove the row before the user confirms.
-                        Button("Löschen", systemImage: "trash") {
-                            personToDelete = person
-                        }
-                        .tint(.red)
-                    }
+                switch layout {
+                case .list: rows
+                case .grid: tileRows
                 }
                 if !visiblePeople.isEmpty {
                     CafeScene()
@@ -53,7 +42,7 @@ struct PersonListView: View {
             )
             .overlay { emptyState }
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
+                ToolbarItemGroup(placement: .topBarLeading) {
                     Menu {
                         Picker("Sortieren nach", selection: $sortOrder) {
                             ForEach(PersonSortOrder.allCases) { order in
@@ -63,6 +52,7 @@ struct PersonListView: View {
                     } label: {
                         Label("Sortieren", systemImage: "arrow.up.arrow.down")
                     }
+                    ListLayoutButton(layout: $layout)
                 }
                 ToolbarItem(placement: .primaryAction) {
                     Button("Neue Person", systemImage: "plus") {
@@ -89,6 +79,64 @@ struct PersonListView: View {
         // Only on the list itself; on a person's or gift's page, swiping right goes back.
         .swipesBetweenTabs(isEnabled: navigation.path.isEmpty)
         .environment(navigation)
+    }
+
+    private var rows: some View {
+        ForEach(visiblePeople) { person in
+            NavigationLink(value: Route.person(person)) {
+                PersonRow(person: person)
+                    // Stretched, so every card is as wide as the list.
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .card()
+            }
+            .navigationLinkIndicatorVisibility(.hidden)
+            .cardRow()
+            .swipeActions {
+                // No destructive role: that would remove the row before the user confirms.
+                Button("Löschen", systemImage: "trash") {
+                    personToDelete = person
+                }
+                .tint(.red)
+            }
+        }
+    }
+
+    private var columns: Int { ListLayout.columns(for: dynamicTypeSize) }
+
+    /// The people as tiles, as many side by side as fit; holding one offers deleting it.
+    private var tileRows: some View {
+        ForEach(visiblePeople.chunked(into: columns), id: \.first?.id) { row in
+            HStack(alignment: .top, spacing: 10) {
+                ForEach(row) { person in
+                    Button {
+                        navigation.pathBinding.wrappedValue = navigation.path + [.person(person)]
+                    } label: {
+                        PersonTile(person: person)
+                            .frame(maxHeight: .infinity, alignment: .top)
+                    }
+                    // A button of its own in the list's row, which holds two.
+                    .buttonStyle(.plain)
+                    .frame(maxWidth: .infinity)
+                    .contextMenu {
+                        Button("Löschen", systemImage: "trash", role: .destructive) {
+                            personToDelete = person
+                        }
+                    }
+                    .accessibilityActions {
+                        Button("Löschen") {
+                            personToDelete = person
+                        }
+                    }
+                }
+                // The last row keeps the tiles' width when it isn't full.
+                ForEach(row.count..<columns, id: \.self) { _ in
+                    Color.clear
+                        .frame(maxWidth: .infinity)
+                }
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            .cardRow()
+        }
     }
 
     @ViewBuilder

@@ -2,49 +2,72 @@ import SwiftData
 import SwiftUI
 
 /// A gift in the gift list, on a card of its own: its photo, or the bear in its status's pose, along the
-/// whole left edge, and the row's texts beside it.
+/// whole left edge, and the row's texts beside it. Given gifts take less room: a narrower picture and one line
+/// less, on a background of faint confetti (see `giftCardStyle`).
 struct GiftCard: View {
     let gift: Gift
     /// Single-line texts and no price, for when the status buttons squeeze the card.
     var isCompact = false
 
-    /// How wide the photo or bear is; it's as high as the card.
-    private static let thumbnailWidth: CGFloat = 84
-    private static let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var isGiven: Bool { gift.status == .given && !isCompact }
 
     var body: some View {
         // Only the background changes with the status, so the row keeps its identity and the status icon's
         // animation plays out.
         HStack(spacing: 0) {
             GiftThumbnail(gift: gift, size: nil)
-                .frame(width: Self.thumbnailWidth)
+                .frame(width: isGiven ? 64 : 84)
                 .frame(maxHeight: .infinity)
-            GiftRow(gift: gift, isCompact: isCompact, showsThumbnail: false)
-                .padding(12)
+            GiftRow(
+                gift: gift,
+                isCompact: isCompact,
+                showsThumbnail: false,
+                // At the largest text sizes, the names would be cut down to a lone "…" behind the status.
+                mergesStatusLine: isGiven && !dynamicTypeSize.isAccessibilitySize
+            )
+            .padding(12)
         }
         // As high as the texts need; the thumbnail stretches to it.
         .fixedSize(horizontal: false, vertical: true)
-        .background {
-            // Plain while squeezed by the status buttons too: the status line then moves into the tints.
-            if isHighlighted {
-                // Not given yet: a soft gradient of its own, so the open gifts stand out.
-                GiftHighlight(seed: gift.highlightSeed)
-                    .transition(.opacity)
-            } else {
-                Self.shape.fill(Color.cardBackground)
-            }
-        }
-        .clipShape(Self.shape)
-        // The highlight's border goes around the thumbnail too.
-        .overlay {
-            if isHighlighted {
-                GiftHighlight.border(cornerRadius: 18)
-                    .transition(.opacity)
-            }
-        }
+        .giftCardStyle(for: gift, isPlain: isCompact)
     }
+}
 
-    private var isHighlighted: Bool { gift.status != .given && !isCompact }
+/// A gift in the gift list's grid: its photo or the bear on top, the texts below. Given gifts have one line
+/// less; their picture stays as high as the others', as the tiles in a row are as high as each other anyway.
+struct GiftTile: View {
+    let gift: Gift
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var isGiven: Bool { gift.status == .given && !dynamicTypeSize.isAccessibilitySize }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            GiftThumbnail(gift: gift, size: nil)
+                .aspectRatio(1.15, contentMode: .fit)
+            VStack(alignment: .leading, spacing: 3) {
+                gift.listTitle
+                    .font(.headline)
+                    .lineLimit(2)
+                if !isGiven, let details = gift.listDetails() {
+                    Text(details)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+                GiftStatusLine(gift: gift, details: isGiven ? gift.listDetails() : nil)
+                    .font(.caption)
+                GiftPrice(gift: gift)
+                    .padding(.top, 2)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(10)
+            Spacer(minLength: 0)
+        }
+        .giftCardStyle(for: gift)
+    }
 }
 
 /// The top of the page of a gift without a photo: the whole bear in its status's pose, on its status's color.
@@ -76,7 +99,8 @@ struct StatusBackground: View {
     private static func colors(for status: GiftStatus) -> (darker: Color, brighter: Color) {
         switch status {
         case .idea:
-            (Color(light: 0xF5C842, dark: 0x4D3C00), Color(light: 0xFFE68A, dark: 0x665400))
+            // Honey gold, warm in both modes: a deep yellow turns olive in the dark.
+            (Color(light: 0xE8A317, dark: 0x5C3D00), Color(light: 0xF9D77E, dark: 0x8A5E0A))
         case .ordered:
             (Color(light: 0xF4A9C4, dark: 0x4A1630), Color(light: 0xFBD3E2, dark: 0x7A2950))
         case .inProgress:

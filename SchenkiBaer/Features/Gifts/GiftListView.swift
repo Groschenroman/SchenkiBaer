@@ -8,6 +8,8 @@ struct GiftListView: View {
     @AppStorage(HiddenStatuses.storageKey) private var hiddenStatusesText = ""
     @AppStorage(GiftSortOrder.storageKey) private var sortOrder = GiftSortOrder.created
     @AppStorage(GiftSortOrder.descendingKey) private var sortsDescending = false
+    @AppStorage(ListLayout.giftsKey) private var layout = ListLayout.list
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var searchText = ""
     /// The gift and people pages open in this tab.
     @State private var navigation = RouteNavigation()
@@ -39,8 +41,15 @@ struct GiftListView: View {
             List {
                 ForEach(sections) { section in
                     Section {
-                        ForEach(section.entries) { entry in
-                            row(for: entry)
+                        switch layout {
+                        case .list:
+                            ForEach(section.entries) { entry in
+                                row(for: entry)
+                            }
+                        case .grid:
+                            ForEach(section.entries.chunked(into: columns), id: \.first?.id) { entries in
+                                tileRow(entries)
+                            }
                         }
                     } header: {
                         if let title = section.title {
@@ -49,7 +58,7 @@ struct GiftListView: View {
                     }
                 }
                 if !filteredGifts.isEmpty {
-                    swipeHint
+                    hint
                     WrappingBearScene()
                         .listEndScene()
                 }
@@ -71,6 +80,7 @@ struct GiftListView: View {
             .onChange(of: searchText) { hideStatusButtons() }
             .onChange(of: hiddenStatusesText) { hideStatusButtons() }
             .onChange(of: sortOrder) { hideStatusButtons() }
+            .onChange(of: layout) { hideStatusButtons() }
             .warmListBackground()
             .navigationTitle("Geschenke")
             .routeDestinations(cardTransition: cardTransition)
@@ -84,6 +94,7 @@ struct GiftListView: View {
                 ToolbarItemGroup(placement: .topBarLeading) {
                     filterMenu
                     sortMenu
+                    ListLayoutButton(layout: $layout)
                 }
                 ToolbarItem(placement: .primaryAction) {
                     Button("Neues Geschenk", systemImage: "plus") {
@@ -170,12 +181,85 @@ struct GiftListView: View {
         }
     }
 
-    /// A quiet reminder below the cards of what swiping does. VoiceOver users change and delete through the
-    /// cards' actions instead, so it's hidden from them.
-    private var swipeHint: some View {
+    private var columns: Int { ListLayout.columns(for: dynamicTypeSize) }
+
+    /// One row of the grid: as many tiles as fit side by side, all as high as the highest.
+    private func tileRow(_ entries: [GiftSection.Entry]) -> some View {
+        HStack(alignment: .top, spacing: 10) {
+            ForEach(entries) { entry in
+                tile(for: entry.gift)
+            }
+            // The last row keeps the tiles' width when it isn't full.
+            ForEach(entries.count..<columns, id: \.self) { _ in
+                Color.clear
+                    .frame(maxWidth: .infinity)
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .cardRow()
+    }
+
+    /// A tile opens the gift's page; held, it offers the statuses and deleting.
+    private func tile(for gift: Gift) -> some View {
+        Button {
+            navigation.pathBinding.wrappedValue = navigation.path + [.gift(gift)]
+        } label: {
+            GiftTile(gift: gift)
+                .frame(maxHeight: .infinity, alignment: .top)
+                .matchedTransitionSource(id: gift.persistentModelID, in: cardTransition)
+        }
+        // A button of its own in the list's row, which holds two.
+        .buttonStyle(.plain)
+        .frame(maxWidth: .infinity)
+        .contextMenu {
+            Picker("Status", selection: statusBinding(for: gift)) {
+                ForEach(GiftStatus.allCases) { status in
+                    status.label.tag(status)
+                }
+            }
+            .pickerStyle(.inline)
+            Button("Löschen", systemImage: "trash", role: .destructive) {
+                giftToDelete = gift
+            }
+        }
+        .accessibilityActions {
+            ForEach(GiftStatus.allCases.filter { $0 != gift.status }) { status in
+                Button {
+                    gift.status = status
+                    bearStage?.play(BearStage.Act(status))
+                } label: {
+                    Text("Status: \(Text(status.title))")
+                }
+            }
+            Button("Löschen") {
+                giftToDelete = gift
+            }
+        }
+    }
+
+    private func statusBinding(for gift: Gift) -> Binding<GiftStatus> {
+        Binding {
+            gift.status
+        } set: { status in
+            guard status != gift.status else { return }
+            withAnimation(.snappy) {
+                gift.status = status
+            }
+            bearStage?.play(BearStage.Act(status))
+        }
+    }
+
+    /// A quiet reminder below the cards of what swiping, or in the grid holding, does. VoiceOver users change
+    /// and delete through the cards' actions instead, so it's hidden from them.
+    private var hint: some View {
         VStack(spacing: 6) {
-            Label("Nach rechts wischen, um den Status zu ändern", systemImage: "arrow.right")
-            Label("Nach links wischen, um zu löschen", systemImage: "arrow.left")
+            switch layout {
+            case .list:
+                Label("Nach rechts wischen, um den Status zu ändern", systemImage: "arrow.right")
+                Label("Nach links wischen, um zu löschen", systemImage: "arrow.left")
+            case .grid:
+                Label("Lange drücken, um den Status zu ändern oder zu löschen", systemImage: "hand.tap")
+            }
         }
         .labelStyle(SpacedLabelStyle(spacing: 6))
         .font(.footnote)

@@ -12,11 +12,11 @@ The app is in German and English. All data stays on the device.
 
 - **Gifts** with photo, link, price, quantity, notes and occasion. Sixteen built-in occasions, from birthdays to Hanukkah and Eid, plus your own, in an order you choose.
 - **Dates by themselves:** a holiday gift falls on the holiday's next day (Christmas Eve, Western Easter Sunday, the first day of Hanukkah, Purim and the Eids, Newroz), a birthday gift on its recipient's next birthday, unless it has a date of its own.
-- **Reminders** of every birthday and of dated occasions with gifts still open, from the day itself to four weeks ahead, switchable per occasion.
+- **Reminders** of every birthday and of dated occasions with gifts still open, from the day itself to four weeks ahead, at a time of your choice (10 a.m. at first), switchable per occasion.
 - **A status for every gift:** Idee, Bestellt, In Arbeit, Bereit, Verschenkt (idea, ordered, in progress, ready, given). Swipe a gift to the right to change it; each status icon has its own small animation.
 - **People** with birthday, address and notes, entered by hand or taken from Contacts. A person's page lists their gift ideas and what they received, year by year.
 - **Gifts given together:** a gift has one recipient and any number of people chipping in.
-- **Search** with suggestions, a filter for any mix of statuses, and sorting by date added, next date, person or occasion; both are kept.
+- **Search** with suggestions, a filter for any mix of statuses, sorting by date added, next date, person or occasion, and a list or grid of tiles for gifts and people; all are kept.
 - **A bear** that lives in the app: it breathes and blinks on empty screens, giggles when tapped, cheers new gifts, hands over given ones, shrugs at searches without results, and wears a party hat for upcoming birthdays. Gifts without a photo show it in their status's pose; at the end of the lists it wraps a present, or sits in a café with an alpaca.
 - **What's new:** a short slideshow on the first launch of a new version, for people who used the app before.
 - **Dark and light appearance**, Dynamic Type up to the largest sizes, VoiceOver support, and calmer fades instead of motion when Reduce Motion is on.

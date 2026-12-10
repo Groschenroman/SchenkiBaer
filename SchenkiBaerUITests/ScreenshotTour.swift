@@ -234,6 +234,33 @@ final class ScreenshotTour: XCTestCase {
         }
     }
 
+    /// Both overviews as tiles (the launch arguments fix the layout, so the button can't switch it back here).
+    /// Skipped like the tour; run alone with `-only-testing:SchenkiBaerUITests/ScreenshotTour/testLayouts`.
+    @MainActor
+    func testLayouts() throws {
+        guard let folder = ProcessInfo.processInfo.environment["SCREENSHOT_DIR"] else {
+            throw XCTSkip("Set TEST_RUNNER_SCREENSHOT_DIR to take screenshots.")
+        }
+        for appearance in ["dark", "light"] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-uiTesting", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE", "-appearance", appearance,
+                                   "-giftListLayout", "grid", "-personListLayout", "grid"]
+            app.launch()
+            func shoot(_ name: String, after delay: TimeInterval = 1.2) throws {
+                Thread.sleep(forTimeInterval: delay)
+                let url = URL(filePath: folder).appending(path: "\(appearance)-layout-\(name).png")
+                try XCUIScreen.main.screenshot().pngRepresentation.write(to: url)
+            }
+            XCTAssertTrue(app.navigationBars["Geschenke"].waitForExistence(timeout: 5))
+            try shoot("1-gift-tiles")
+            app.swipeUp()
+            try shoot("2-gift-tiles-end", after: 3)
+            app.buttons["Personen"].tap()
+            try shoot("3-people-tiles")
+            app.terminate()
+        }
+    }
+
     /// Every page of the what's-new slideshow. Skipped like the tour; run alone with
     /// `-only-testing:SchenkiBaerUITests/ScreenshotTour/testWhatsNew`.
     @MainActor

@@ -69,6 +69,8 @@ final class AssignmentTests: XCTestCase {
         app.buttons["Bestellt"].tap()
         XCTAssertEqual(app.buttons["Status"].value as? String, "Bestellt")
         app.buttons["Sichern"].tap()
-        XCTAssertTrue(app.cells.containing(.staticText, identifier: "Teekanne").staticTexts["Bestellt"].waitForExistence(timeout: 2))
+        // The status line reads "Bestellt", followed by the date if the gift has one.
+        let status = app.cells.containing(.staticText, identifier: "Teekanne").staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Bestellt")).firstMatch
+        XCTAssertTrue(status.waitForExistence(timeout: 2))
     }
 }

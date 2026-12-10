@@ -106,13 +106,13 @@ struct WhatsNewView: View {
             case .dates:
                 "Weihnachten, Ostern, Chanukka und die anderen Feiertage bekommen ihr nächstes Datum automatisch, Geburtstagsgeschenke den Geburtstag der beschenkten Person."
             case .listOptions:
-                "Blende beliebige Status aus und sortiere nach dem nächsten Termin, nach Person oder nach Anlass. SchenkiBär merkt sich deine Wahl."
+                "Blende beliebige Status aus, sortiere nach dem nächsten Termin, nach Person oder nach Anlass, und zeig Geschenke und Personen als Liste oder als Kacheln. SchenkiBär merkt sich deine Wahl."
             case .quantity:
                 "Drei Paar Socken? Gib eine Menge an, und SchenkiBär rechnet den Gesamtpreis aus."
             case .bear:
                 "Geschenke ohne Foto zeigen den Bären in der Pose ihres Status, offene Geschenke leuchten dezent, und am Ende der Listen wartet eine kleine Szene."
             case .reminders:
-                "SchenkiBär kann dich an Geburtstage und Anlässe erinnern, eine Woche vorher um 9 Uhr. Den Zeitpunkt und die Anlässe wählst du in den Einstellungen."
+                "SchenkiBär kann dich an Geburtstage und Anlässe erinnern, zum Beispiel eine Woche vorher um 10 Uhr. Wann genau und für welche Anlässe, wählst du in den Einstellungen."
             }
         }
     }
