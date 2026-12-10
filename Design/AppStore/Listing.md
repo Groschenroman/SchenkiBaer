@@ -65,6 +65,30 @@ Kein Konto. Kein Tracking. Keine Tricks. Und auch keine Werbung. Alles, was du e
 geschenkideen,geschenk,geburtstag,wunschliste,ideen,weihnachten,anlass,geschenkliste,schenken,liste
 ```
 
+**Neuigkeiten in dieser Version** (4000, für 1.1)
+
+```
+SchenkiBär 1.1 bringt viel Neues – und noch mehr Bär.
+
+TERMINE GANZ VON SELBST
+Weihnachten, Chanukka, Zuckerfest und die anderen Feiertage bekommen ihr nächstes Datum automatisch, Geburtstagsgeschenke den Geburtstag der beschenkten Person. Ein eigenes Datum geht immer vor.
+
+NICHTS MEHR VERPASSEN
+Auf Wunsch erinnert dich SchenkiBär an Geburtstage und an Anlässe, für die noch Geschenke offen sind. Wie lange vorher und um welche Uhrzeit, wählst du in den Einstellungen.
+
+FILTERN, SORTIEREN, ANORDNEN
+Blende beliebige Status aus und sortiere nach dem nächsten Termin, nach Person oder nach Anlass. Geschenke und Personen gibt es jetzt auch als Kacheln; lange drücken ändert dort den Status. SchenkiBär merkt sich deine Wahl.
+
+MEHRERE STÜCK
+Drei Paar Socken? Gib eine Menge an, und SchenkiBär rechnet den Gesamtpreis aus.
+
+MEHR BÄR
+Geschenke ohne Foto zeigen den Bären in der Pose ihres Status: mit Glühbirne, Kalender, Papierhut, Geschenk oder Herz. Offene Geschenke leuchten dezent, verschenkte feiern mit Konfetti. Und am Ende der Listen wartet eine kleine Szene: Der Bär packt ein Geschenk ein oder sitzt mit einem Alpaka im Café.
+
+AUSSERDEM
+Das Status-Symbol steht jetzt auf jeder Karte, große Schrift ist noch besser lesbar, und das Fastenbrechen heißt jetzt Zuckerfest.
+```
+
 ## English
 
 **Subtitle** (30)
@@ -110,6 +134,30 @@ No account. No tracking. No tricks. And no ads either. Everything you enter stay
 
 ```
 gift ideas,gifts,birthday,wishlist,present,christmas,occasion,gift list,planner,reminder,family
+```
+
+**What's New in This Version** (4000, for 1.1)
+
+```
+SchenkiBär 1.1 brings lots of new things – and even more bear.
+
+DATES ALL BY THEMSELVES
+Christmas, Hanukkah, Eid al-Fitr and the other holidays get their next date automatically, and birthday gifts the birthday of the person receiving them. A date you set yourself always comes first.
+
+NEVER MISS A THING
+If you like, SchenkiBär reminds you of birthdays and of occasions with gifts still to get. How far ahead and at what time, you choose in Settings.
+
+FILTER, SORT, ARRANGE
+Hide any statuses you like and sort by the next date, by person or by occasion. Gifts and people now also come as tiles; touch and hold one to change its status. SchenkiBär remembers your choice.
+
+SEVERAL PIECES
+Three pairs of socks? Enter a quantity, and SchenkiBär works out the total price.
+
+MORE BEAR
+Gifts without a photo show the bear in the pose of their status: with a light bulb, a calendar, a paper hat, a present or a heart. Open gifts glow softly, given ones celebrate with confetti. And at the end of the lists, a little scene awaits: the bear wraps a present, or sits in a café with an alpaca.
+
+ALSO
+The status icon now shows on every card, and large text reads even better.
 ```
 
 ## Screenshots
