@@ -1377,6 +1377,36 @@
           }
         }
       }
+    },
+    "ca. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "approx. %@"
+          }
+        }
+      }
+    },
+    "Nächstes %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next %@"
+          }
+        }
+      }
+    },
+    "Ohne eigenes Datum gilt automatisch der %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without a date of its own, the gift is due on %@."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

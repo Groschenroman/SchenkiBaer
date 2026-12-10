@@ -42,6 +42,10 @@ struct GiftEditView: View {
                     if draft.hasGiftDate {
                         DatePicker("Datum", selection: $draft.giftDate, displayedComponents: .date)
                     }
+                } footer: {
+                    if !draft.hasGiftDate, draft.status != .given, let due = automaticDue {
+                        Text("Ohne eigenes Datum gilt automatisch der \(due.longText).")
+                    }
                 }
 
                 Section("Personen") {
@@ -102,6 +106,12 @@ struct GiftEditView: View {
             .navigationTitle(gift == nil ? "Neues Geschenk" : "Bearbeiten")
             .navigationBarTitleDisplayMode(.inline)
             .interactiveDismissDisabled(draft != originalDraft)
+            .onChange(of: draft.hasGiftDate) { _, hasDate in
+                // Setting a date of one's own starts from the automatic one, which is usually close.
+                if hasDate, gift?.giftDate == nil, let due = automaticDue {
+                    draft.giftDate = due.date
+                }
+            }
             .onAppear {
                 // A new gift starts with typing its title.
                 if gift == nil {
@@ -120,6 +130,11 @@ struct GiftEditView: View {
                 }
             }
         }
+    }
+
+    /// The date the gift gets without one of its own: its recipients' next birthday or its holiday's next day.
+    private var automaticDue: GiftDue? {
+        Gift.automaticDue(occasion: draft.occasion?.builtIn, recipients: Array(draft.recipients))
     }
 
     private func names(of people: Set<Person>) -> String? {

@@ -38,3 +38,10 @@ nonisolated enum OccasionChoice: Hashable {
         return .custom(occasion)
     }
 }
+
+extension OccasionChoice {
+    /// The built-in occasion, or `nil` for a custom one.
+    var builtIn: Occasion? {
+        if case .builtIn(let occasion) = self { occasion } else { nil }
+    }
+}

@@ -33,6 +33,12 @@ struct GiftRow: View {
                     Text(gift.status.title)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
+                    // Given gifts keep the day they were given on their page; the card only shows what's ahead.
+                    if gift.status != .given, let due = gift.due() {
+                        Text(verbatim: "· \(due.shortText())")
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                    }
                 }
                 .font(.caption)
                 if dynamicTypeSize.isAccessibilitySize {

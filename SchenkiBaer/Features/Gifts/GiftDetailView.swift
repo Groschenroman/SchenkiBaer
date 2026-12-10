@@ -61,9 +61,15 @@ struct GiftDetailView: View {
                         Text(price, format: .currency(code: "EUR"))
                     }
                 }
-                if let giftDate = gift.giftDate {
-                    LabeledContent(gift.status == .given ? "Verschenkt am" : "Datum") {
-                        Text(giftDate, format: .dateTime.day().month(.wide).year())
+                if let due = gift.due() {
+                    LabeledContent {
+                        Text(due.longText)
+                    } label: {
+                        Text(gift.status == .given ? "Verschenkt am" : "Datum")
+                        // Says where a date the user didn't set comes from.
+                        if let source = due.sourceTitle {
+                            Text(source)
+                        }
                     }
                 }
                 personLinks("Für", to: gift.sortedRecipients)
