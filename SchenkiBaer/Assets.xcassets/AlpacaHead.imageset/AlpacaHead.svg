@@ -65,7 +65,7 @@
       <stop offset="0.6" stop-color="#DDB58C"/>
       <stop offset="1" stop-color="#C4976E"/>
     </radialGradient>
-  </defs>
+  </defs><g transform="translate(-60 0)">
   <!-- long woolly neck, from the body up to the head -->
   <rect x="946" y="250" width="108" height="250" rx="54" fill="#DFC9A7"/><circle cx="1052" cy="310" r="26" fill="#DFC9A7"/><circle cx="1056" cy="370" r="26" fill="#DFC9A7"/><circle cx="1054" cy="430" r="28" fill="#DFC9A7"/><rect x="946" y="250" width="90" height="250" rx="45.0" fill="#EDDCC1"/><circle cx="1034" cy="310" r="26" fill="#EDDCC1"/><circle cx="1038" cy="370" r="26" fill="#EDDCC1"/><circle cx="1036" cy="430" r="28" fill="#EDDCC1"/><circle cx="948" cy="300" r="26" fill="#EDDCC1"/><circle cx="944" cy="360" r="26" fill="#EDDCC1"/><circle cx="946" cy="420" r="28" fill="#EDDCC1"/>
   <!-- violet scarf where the neck meets the body, one end hanging down -->
@@ -89,4 +89,5 @@
   <!-- rosy cheeks -->
   <ellipse cx="934" cy="262" rx="20" ry="12" fill="#E7B8A0" opacity="0.7"/>
   <ellipse cx="1066" cy="262" rx="20" ry="12" fill="#E7B8A0" opacity="0.7"/>
+  </g>
 </svg>

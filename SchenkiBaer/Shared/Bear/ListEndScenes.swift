@@ -33,27 +33,46 @@ private struct SceneStack<Content: View>: View {
     }
 }
 
+/// The moment a scene is drawn at, once it moves: when it first came into view, and now.
+private struct SceneTime {
+    let start: Date
+    let now: Date
+
+    var elapsed: TimeInterval { now.timeIntervalSince(start) }
+}
+
 /// Plays a scene once it has scrolled into view, and keeps it alive afterwards (blinks, steam). `content` gets
-/// the time since then, or nil while the scene stands still: before it's seen, and always with Reduce Motion.
+/// the time, or nil while the scene stands still: before it's seen, and always with Reduce Motion.
+/// `onVisibilityChange` hears whether the scene is in view and on screen, as long as it can move.
 private struct SceneClock<Content: View>: View {
-    @ViewBuilder let content: (TimeInterval?) -> Content
+    var onVisibilityChange: (Bool) -> Void = { _ in }
+    @ViewBuilder let content: (SceneTime?) -> Content
     @State private var start: Date?
+    @State private var isInView = false
+    /// False while another tab or page covers the list.
+    @State private var isOnScreen = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         Group {
             if let start, !reduceMotion {
                 TimelineView(.animation) { context in
-                    content(context.date.timeIntervalSince(start))
+                    content(SceneTime(start: start, now: context.date))
                 }
             } else {
                 content(nil)
             }
         }
         .onScrollVisibilityChange(threshold: 0.6) { isVisible in
+            isInView = isVisible
             if isVisible, start == nil {
                 start = .now
             }
+        }
+        .onAppear { isOnScreen = true }
+        .onDisappear { isOnScreen = false }
+        .onChange(of: isInView && isOnScreen && !reduceMotion, initial: true) { _, isVisible in
+            onVisibilityChange(isVisible)
         }
     }
 }
@@ -65,25 +84,29 @@ private func layer(_ resource: ImageResource) -> some View {
         .scaledToFit()
 }
 
-/// The bear placed on a scene's canvas.
+/// The bear placed on a scene's canvas, `lift` canvas units higher, e.g. in a jump.
 private struct PlacedBear: View {
     let canvas: SceneCanvas
     let pose: BearPose
     let unit: CGFloat
+    var lift: CGFloat = 0
 
     var body: some View {
         BearFigure(pose: pose)
             .frame(width: BearCanvas.size.width * canvas.bearScale * unit,
                    height: BearCanvas.size.height * canvas.bearScale * unit)
-            .offset(x: canvas.bearOrigin.x * unit, y: canvas.bearOrigin.y * unit)
+            .offset(x: canvas.bearOrigin.x * unit, y: (canvas.bearOrigin.y - lift) * unit)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 }
 
 /// Below the gifts: the bear behind a big present, pulling the ribbon tight into a bow. Once in view, it tugs
-/// twice, the loops bouncing, and smiles at its work.
+/// twice, the loops bouncing, and smiles at its work. While it's in view, it also jumps for joy when a gift is
+/// added or changes its status, in place of the bear that would rise at the bottom of the screen (see
+/// `BearStage`): twice for a gift given away.
 struct WrappingBearScene: View {
     @State private var blinks = LivelyBear.naturalBlinks(after: Self.script.duration)
+    @Environment(BearStage.self) private var stage: BearStage?
 
     /// Paws up on both sides of the bow, gripping the ribbon's ends, eyes on the knot.
     static let pulling: BearPose = {
@@ -159,26 +182,61 @@ struct WrappingBearScene: View {
     private static let knot = UnitPoint(x: 600 / 1200, y: 436 / 760)
 
     var body: some View {
-        SceneClock { time in
-            scene(pose: pose(at: time), loops: Self.loops.value(time: min(time ?? 0, Self.loops.duration)))
+        SceneClock(onVisibilityChange: { stage?.sceneIsVisible = $0 }) { time in
+            let jump = jump(at: time)
+            scene(
+                pose: pose(at: time, jumping: jump.joy),
+                loops: Self.loops.value(time: min(time?.elapsed ?? 0, Self.loops.duration)) * jump.loops,
+                lift: jump.lift
+            )
         }
     }
 
-    private func pose(at time: TimeInterval?) -> BearPose {
+    private func pose(at time: SceneTime?, jumping joy: CGFloat) -> BearPose {
         guard let time else { return Self.pulling }
-        var pose = Self.script.value(time: min(time, Self.script.duration))
-        pose.eyeOpenness = min(pose.eyeOpenness, LivelyBear.eyeOpenness(at: time, blinks: blinks))
+        var pose = Self.script.value(time: min(time.elapsed, Self.script.duration))
+        pose.eyeOpenness = min(pose.eyeOpenness, LivelyBear.eyeOpenness(at: time.elapsed, blinks: blinks))
+        // A beaming face while jumping.
+        pose.squint = max(pose.squint, 0.014 * joy)
+        pose.browLift -= 0.01 * joy
+        pose.lookDown *= 1 - 0.7 * joy
+        pose.mouthTwist *= 1 - joy
         return pose
     }
 
+    /// The jump for the latest act, if it's still going on: how high the bear is, how big the loops (they
+    /// bounce), and how much it beams, from 0 to 1.
+    private func jump(at time: SceneTime?) -> (lift: CGFloat, loops: CGFloat, joy: CGFloat) {
+        guard let time, let cue = stage?.sceneCue else { return (0, 1, 0) }
+        let elapsed = time.now.timeIntervalSince(cue.start)
+        let hops = cue.act == .giveAway ? Self.doubleHop : Self.hop
+        guard elapsed >= 0, elapsed < hops.duration + 0.4 else { return (0, 1, 0) }
+        let lift = hops.value(time: min(elapsed, hops.duration))
+        let joy = CGFloat(min(1, elapsed / 0.15, max(0, (hops.duration + 0.4 - elapsed) / 0.3)))
+        return (lift, 1 + lift / 600, joy)
+    }
+
+    /// A jump for joy: up, and down again with a little bounce, in canvas units.
+    private static let hop = KeyframeTimeline(initialValue: CGFloat(0)) {
+        CubicKeyframe(70, duration: 0.2)
+        SpringKeyframe(0, duration: 0.55, spring: .bouncy)
+    }
+
+    private static let doubleHop = KeyframeTimeline(initialValue: CGFloat(0)) {
+        CubicKeyframe(70, duration: 0.2)
+        CubicKeyframe(0, duration: 0.2)
+        CubicKeyframe(90, duration: 0.22)
+        SpringKeyframe(0, duration: 0.6, spring: .bouncy)
+    }
+
     /// The ribbon's ends follow the paws; the loops get narrower faster than they get lower.
-    private func scene(pose: BearPose, loops: CGFloat) -> some View {
+    private func scene(pose: BearPose, loops: CGFloat, lift: CGFloat) -> some View {
         SceneStack(canvas: .wrap) { unit in
             ZStack {
                 layer(.wrapShadow)
-                PlacedBear(canvas: .wrap, pose: pose, unit: unit)
+                PlacedBear(canvas: .wrap, pose: pose, unit: unit, lift: lift)
                 layer(.wrapBox)
-                RibbonEnds(pose: pose)
+                RibbonEnds(pose: pose, lift: lift)
                     .stroke(Self.honey, style: StrokeStyle(lineWidth: 30 * unit, lineCap: .round))
                 layer(.wrapBowLoops)
                     .scaleEffect(x: loops, y: 0.5 + loops / 2, anchor: Self.knot)
@@ -193,6 +251,8 @@ struct WrappingBearScene: View {
 /// The ribbon's two ends, from the knot on the lid up to the bear's paws, sagging a little.
 nonisolated private struct RibbonEnds: Shape {
     let pose: BearPose
+    /// How far the bear is lifted, in canvas units.
+    var lift: CGFloat = 0
     /// The knot on the lid, as drawn by make_scenes.py.
     private static let knot = CGPoint(x: 600, y: 436)
 
@@ -202,7 +262,8 @@ nonisolated private struct RibbonEnds: Shape {
         func point(_ p: CGPoint) -> CGPoint { CGPoint(x: rect.minX + p.x * scale, y: rect.minY + p.y * scale) }
         var path = Path()
         for isLeft in [true, false] {
-            let paw = canvas.fromBear(BearFigure.pawPosition(isLeft: isLeft, in: pose))
+            var paw = canvas.fromBear(BearFigure.pawPosition(isLeft: isLeft, in: pose))
+            paw.y -= lift
             // Ends at the paw's inner edge, so the paw seems to hold it rather than lie under it.
             let end = CGPoint(x: paw.x + (isLeft ? 26 : -26), y: paw.y + 6)
             let sag = CGPoint(x: (Self.knot.x + end.x) / 2, y: max(Self.knot.y, end.y) + 14)
@@ -295,10 +356,11 @@ struct CafeScene: View {
         }
     }
 
-    /// The base of the alpaca's neck, which its head turns around.
-    private static let neckBase = UnitPoint(x: 1000 / 1400, y: 470 / 880)
+    /// The base of the alpaca's neck, which its head turns around; the alpaca stands 60 units left of where
+    /// make_scenes.py draws it (ALPACA_SHIFT).
+    private static let neckBase = UnitPoint(x: (1000 - 60) / 1400, y: 470 / 880)
     /// The middle of the alpaca's eyes, where they close to blink.
-    private static let eyeLine = UnitPoint(x: 1000 / 1400, y: 228 / 880)
+    private static let eyeLine = UnitPoint(x: (1000 - 60) / 1400, y: 228 / 880)
     /// How high the steam rises, in canvas units, the length of one of its bends, and how long a bend takes
     /// to travel that far up.
     private static let steamRise: CGFloat = 84
@@ -307,7 +369,7 @@ struct CafeScene: View {
 
     var body: some View {
         SceneClock { time in
-            scene(time: time)
+            scene(time: time?.elapsed)
         }
     }
 

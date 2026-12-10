@@ -65,7 +65,7 @@
       <stop offset="0.6" stop-color="#DDB58C"/>
       <stop offset="1" stop-color="#C4976E"/>
     </radialGradient>
-  </defs>
+  </defs><g transform="translate(-60 0)">
   <!-- round eyes, curved up from below like the bear's, for a happy smile -->
   <path d="M949.4 235.8 A15 18 0 1 1 974.6 235.8 A26 14 0 0 0 949.4 235.8 Z" fill="#4E3F36"/>
   <path d="M1025.4 235.8 A15 18 0 1 1 1050.6 235.8 A26 14 0 0 0 1025.4 235.8 Z" fill="#4E3F36"/>
@@ -74,4 +74,5 @@
   <!-- three short lashes at each eye's outer corner -->
   <path d="M948 220 L934 216 M948 228 L934 230 M1052 220 L1066 216 M1052 228 L1066 230"
         stroke="#4E3F36" stroke-width="4" stroke-linecap="round"/>
+  </g>
 </svg>

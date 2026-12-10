@@ -31,9 +31,21 @@ final class BearStage {
 
     private(set) var performance: (act: Act, start: Date)?
 
-    /// Plays `act`, after `delay` (e.g. for a sheet to close first).
+    /// Whether the scene at the end of the gift list is in view (and can move). Its bear then reacts to an act
+    /// in place of the stage's, so there's never a second bear rising next to it.
+    var sceneIsVisible = false
+    /// The latest act for the scene's bear to react to (see `WrappingBearScene`).
+    private(set) var sceneCue: (act: Act, start: Date)?
+
+    /// Plays `act`, after `delay` (e.g. for a sheet to close first): at the bottom of the screen, or, while
+    /// the scene at the end of the gift list is in view, by the bear in it.
     func play(_ act: Act, after delay: TimeInterval = 0) {
-        performance = (act, .now.addingTimeInterval(delay))
+        let start = Date.now.addingTimeInterval(delay)
+        if sceneIsVisible {
+            sceneCue = (act, start)
+        } else {
+            performance = (act, start)
+        }
     }
 
     fileprivate func finish(startedAt start: Date) {

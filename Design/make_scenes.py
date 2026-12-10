@@ -43,10 +43,12 @@ CUP_WHITE = "#F6F1EA"
 CUP_SHADE = "#DCD3C6"
 COFFEE = "#5A3A22"
 
+# How far the alpaca is moved left from where alpaca_layers() draws it (see ListEndScenes.swift).
+ALPACA_SHIFT = 60
+
 # The alpaca: cream wool in three tones, a lighter face and muzzle, and a violet scarf to match the app.
 WOOL = "#EDDCC1"
 WOOL_SHADE = "#D6BC96"
-WOOL_DEEP = "#BC9F76"
 # Shade on the neck: WOOL_SHADE at 60 % over WOOL, opaque so overlapping tufts don't double it.
 NECK_SHADE = "#DFC9A7"
 FACE = "#F8EEDF"
@@ -99,28 +101,11 @@ def wrap_layers():
 
 
 def alpaca_layers():
-    """The alpaca, standing behind the table on the right: body, head on its long neck (apart, to nod) and eyes
-    (apart, to blink). The neck grows from (1000, 470); the head is centered near (1000, 220)."""
+    """The alpaca, standing behind the table on the right: head on its long neck (apart from the body, to nod) and
+    eyes (apart, to blink). Its body, on four legs, is drawn by hand in the asset AlpacaBody.svg, already moved
+    ALPACA_SHIFT to the left; the previews take it from there. The neck grows from (1000, 470); the head is
+    centered near (1000, 220), before both are moved ALPACA_SHIFT to the left."""
     layers = {}
-    wool = "".join(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{fill}"/>' for cx, cy, r, fill in [
-        (880, 600, 105, WOOL_SHADE), (1120, 600, 105, WOOL_SHADE),
-        (900, 560, 110, WOOL), (1000, 520, 120, WOOL), (1100, 560, 110, WOOL),
-        (950, 600, 110, WOOL), (1050, 600, 110, WOOL), (1000, 612, 104, WOOL),
-    ])
-    def leg(cx, sole, fill, front):
-        return f"""
-  <rect x="{cx - 23}" y="640" width="46" height="{sole - 650}" rx="23" fill="{fill}"/>
-  <rect x="{cx - 17}" y="660" width="18" height="{sole - 672}" rx="9" fill="{front}"/>
-  <ellipse cx="{cx - 11}" cy="{sole - 9}" rx="13" ry="9" fill="{ALPACA_DARK}"/>
-  <ellipse cx="{cx + 11}" cy="{sole - 9}" rx="13" ry="9" fill="{ALPACA_DARK}"/>"""
-    # The hind legs stand a little further back, so their hooves end a little higher, and lie in shade.
-    hind_legs = leg(1112, 806, WOOL_DEEP, WOOL_SHADE) + leg(1172, 806, WOOL_DEEP, WOOL_SHADE)
-    legs = leg(962, 820, WOOL_SHADE, WOOL) + leg(1038, 820, WOOL_SHADE, WOOL)
-    layers["AlpacaBody"] = f"""
-  <!-- four legs, each on a split hoof: the hind ones behind, the front ones on the same floor as the bear's feet -->{hind_legs}{legs}
-  <!-- woolly body: overlapping round tufts, the outer ones in shade -->
-  {wool}
-  <ellipse cx="1000" cy="500" rx="90" ry="30" fill="{WOOL_DEEP}" opacity="0.45"/>"""
     left_tufts = [(948, 300, 26), (944, 360, 26), (946, 420, 28)]
     right_tufts = [(1052, 310, 26), (1056, 370, 26), (1054, 430, 28)]
     def circles(tufts, fill, dx=0):
@@ -168,7 +153,8 @@ def alpaca_layers():
   <!-- three short lashes at each eye's outer corner -->
   <path d="M948 220 L934 216 M948 228 L934 230 M1052 220 L1066 216 M1052 228 L1066 230"
         stroke="{ALPACA_DARK}" stroke-width="4" stroke-linecap="round"/>"""
-    return layers
+    # The whole alpaca stands a little to the left of where it's drawn, close to the bear.
+    return {name: f'<g transform="translate({-ALPACA_SHIFT} 0)">{layer}\n  </g>' for name, layer in layers.items()}
 
 
 def smiling_eye(cx, cy, rx=15, ry=18, cheek_rx=26, cheek_ry=14, cut=10):
@@ -281,6 +267,14 @@ def scene_layers():
         [(name, svg(CAFE_VIEWBOX, part)) for name, part in alpaca.items()]
 
 
+def hand_edited(name):
+    """A hand-edited layer's asset file as an SVG nested in a preview: its shapes, styles and viewBox."""
+    catalog = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "SchenkiBaer", "Assets.xcassets")
+    with open(os.path.join(catalog, name + ".imageset", name + ".svg")) as f:
+        content = f.read()
+    return "\n" + content[content.index("<svg"):]
+
+
 def write_layers(catalog):
     for name, content in scene_layers():
         folder = os.path.join(catalog, name + ".imageset")
@@ -304,5 +298,5 @@ if __name__ == "__main__":
         print(svg(WRAP_VIEWBOX, w["Shadow"] + bear_at(WRAP_BEAR) + w["Box"] + w["BowLoops"] + w["Spool"]))
     elif out == "cafe":
         c, a = cafe_layers(), alpaca_layers()
-        print(svg(CAFE_VIEWBOX, c["CafeWall"] + c["CafeLamp"] + a["AlpacaBody"] + a["AlpacaHead"] + a["AlpacaEyes"] + bear_at(CAFE_BEAR)
+        print(svg(CAFE_VIEWBOX, c["CafeWall"] + c["CafeLamp"] + hand_edited("AlpacaBody") + a["AlpacaHead"] + a["AlpacaEyes"] + bear_at(CAFE_BEAR)
                   + c["CafeTable"] + c["CafeCups"] + c["CafeSketch"]))
