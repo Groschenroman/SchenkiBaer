@@ -55,7 +55,6 @@ FACE = "#F8EEDF"
 MUZZLE = "#FFF8EE"
 ALPACA_DARK = "#4E3F36"
 EAR_INNER = "#E7B8A0"
-TONGUE = "#E87A8E"  # the bear's tongue's pink
 
 
 def wrap_layers():
@@ -138,19 +137,17 @@ def alpaca_layers():
   <ellipse cx="1000" cy="286" rx="62" ry="48" fill="{MUZZLE}"/>
   <!-- the fluffy topknot over the forehead -->
   {topknot}
-  <!-- nose, the split lip below it, and an open, laughing mouth with the tongue showing -->
+  <!-- nose and mouth: a small dark split lip, smiling -->
   <path d="M984 270 C990 262 1010 262 1016 270 C1010 278 990 278 984 270 Z" fill="{ALPACA_DARK}"/>
-  <path d="M1000 276 L1000 294" fill="none" stroke="{ALPACA_DARK}" stroke-width="6" stroke-linecap="round"/>
-  <path d="M979 292 C989 298 1011 298 1021 292 C1021 308 1012 318 1000 318 C988 318 979 308 979 292 Z"
-        fill="{ALPACA_DARK}" stroke="{ALPACA_DARK}" stroke-width="4" stroke-linejoin="round"/>
-  <path d="M989 312 C992 305 1008 305 1011 312 C1007 316 993 316 989 312 Z" fill="{TONGUE}"/>
+  <path d="M1000 276 L1000 296 M1000 296 C991 307 977 307 970 300 M1000 296 C1009 307 1023 307 1030 300"
+        fill="none" stroke="{ALPACA_DARK}" stroke-width="6" stroke-linecap="round"/>
   <!-- rosy cheeks -->
   <ellipse cx="934" cy="262" rx="20" ry="12" fill="{EAR_INNER}" opacity="0.7"/>
   <ellipse cx="1066" cy="262" rx="20" ry="12" fill="{EAR_INNER}" opacity="0.7"/>"""
     # Laugh lines at each eye's outer corner: two short lines meeting near the eye, like a "<" pointing at it,
     # each sagging a little so its outer end turns up. Given for the left eye; the right one is mirrored.
-    # They touch the eye at its widest point.
-    laugh_lines = [((946, 226), (941, 223), (932, 216)), ((946, 226), (940, 234), (931, 231))]
+    # They touch the eye at its outer, lowest corner.
+    laugh_lines = [((946.5, 234), (941.5, 231), (932.5, 224)), ((946.5, 234), (940.5, 242), (931.5, 239))]
     def laugh_path(mirror):
         x = (lambda v: 2000 - v) if mirror else (lambda v: v)
         return " ".join(f"M{x(a[0])} {a[1]} Q{x(c[0])} {c[1]} {x(b[0])} {b[1]}" for a, c, b in laugh_lines)

@@ -72,7 +72,7 @@
   <circle cx="957" cy="218" r="5" fill="#FFFFFF" opacity="0.9"/>
   <circle cx="1033" cy="218" r="5" fill="#FFFFFF" opacity="0.9"/>
   <!-- laugh lines at the outer corners -->
-  <path d="M946 226 Q941 223 932 216 M946 226 Q940 234 931 231 M1054 226 Q1059 223 1068 216 M1054 226 Q1060 234 1069 231"
+  <path d="M946.5 234 Q941.5 231 932.5 224 M946.5 234 Q940.5 242 931.5 239 M1053.5 234 Q1058.5 231 1067.5 224 M1053.5 234 Q1059.5 242 1068.5 239"
         fill="none" stroke="#4E3F36" stroke-width="4" stroke-linecap="round"/>
   </g>
 </svg>
